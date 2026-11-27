@@ -24,7 +24,7 @@
   .product-photo {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     position: absolute;
     inset: 0;
     border-radius: inherit;
@@ -79,12 +79,36 @@
   <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event)"><aside class="drawer" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="drawer-head"><h2>Tu pedido 🛒</h2><button class="close" onclick="closeCart()" aria-label="Cerrar">×</button></div><div id="cartItems"></div><div id="checkout" style="display:none"><div class="total"><span>Total</span><span id="cartTotal">$0</span></div><div class="field"><label for="customer">Tu nombre</label><input id="customer" placeholder="Ej: Laura Gómez" /></div><div class="field"><label for="address">Dirección de entrega</label><input id="address" placeholder="Barrio, dirección y referencia" /></div><div class="field"><label for="payment">Método de pago</label><select id="payment"><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></div><div class="field"><label for="notes">Notas del pedido (opcional)</label><textarea id="notes" placeholder="Indicaciones para tu pedido"></textarea></div><button class="primary full" onclick="sendOrder()">✅ Confirmar por WhatsApp</button><p class="notice">Al continuar se abrirá WhatsApp con el resumen de tu pedido. La disponibilidad y el domicilio se confirman por ese medio.</p></div></aside></div>
   <div class="toast" id="toast">Agregado a tu pedido</div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // CONEXIÓN SUPABASE
+const SUPABASE_URL = "https://lfsrjxdrylcaaujgbnct.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hv6jxs38fZBGMWcvG2IJDg_pOpD8t7c";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+// PRUEBA DE CONEXIÓN CON SUPABASE
+async function probarSupabase() {
+    const { data, error } = await supabaseClient
+        .from('products')
+        .select('id, name, price, active')
+        .limit(3);
+
+    if (error) {
+        console.error("Error de Supabase:", error.message);
+    } else {
+        console.log("GUANABOOM conectado correctamente:", data);
+    }
+}
+
+probarSupabase();
     // Aqui se reemplaza el número de WhatsApp de GUANABOOM para recibir pedidos,esto queda pendiente de configuración en el código,
     // Toca hacer pruebas con un numero de whatsapp
     const WHATSAPP_NUMBER = "573143108729";
     const products = [
-      {id:1,name:"GUANA CLÁSICO",price:15000,desc:"El sabor que lo empezó todo.",ingredients:"Granizado de guanábana · Pulpa natural · Trozos de guanábana · Leche condensada · Milo",type:"cremoso",emoji:"🍈",tag:"El original"},
+      {id:1,name:"GUANA CLÁSICO",price:15000,desc:"El sabor que lo empezó todo.",ingredients:"Granizado de guanábana · Pulpa natural · Trozos de guanábana · Leche condensada · Milo",type:"cremoso",emoji:"🍈",tag:"El original",image:"./imagenes/guana-clásico.jpeg"},
       {id:2,name:"GUANA ROSITA",price:17000,desc:"Una combinación frutal, cremosa y deliciosa.",ingredients:"Guanábana · Fresas · Salsa de fresa · Leche condensada · Chantilly · Milo · Barquillo · Cereza",type:"frutal",emoji:"🍓"},
       {id:3,name:"GUANA COCO",price:16000,desc:"Un toque tropical con mucho sabor.",ingredients:"Guanábana · Coco tostado · Leche condensada",type:"frutal",emoji:"🥥",image:"./imagenes/guana-coco.jpeg"},
       {id:4,name:"GUANA TROPICAL",price:16000,desc:"Una mezcla refrescante llena de sabor.",ingredients:"Guanábana · Mango · Salsa de maracuyá · Maracuyá · Leche condensada",type:"frutal",emoji:"🥭"},

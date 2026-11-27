@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUANABOOM | Administración</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8ef;
+    color: #204f2d;
+    min-height: 100vh;
+}
+
+header {
+    background: #204f2d;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    color: #c9f000;
+}
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.login, .dashboard {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px #00000012;
+}
+
+.login {
+    max-width: 420px;
+    margin: 50px auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #204f2d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #347440;
+}
+
+.login button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#error {
+    color: #c62828;
+    margin-top: 12px;
+}
+
+.dashboard {
+    display: none;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #f0f8d9;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.card p {
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    font-size: 25px;
+    margin: 0;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#status {
+    margin-top: 15px;
+    color: #347440;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>GUANABOOM</h1>
+    <p>Panel administrativo y contabilidad</p>
+</header>
+
+<div class="container">
+
+    <!-- INICIO DE SESIÓN -->
+
+    <section class="login" id="login">
+
+        <h2>Acceso administrativo</h2>
+
+        <p>Ingresa con tu cuenta autorizada.</p>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Correo electrónico"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Contraseña"
+        >
+
+        <button onclick="iniciarSesion()">
+            Iniciar sesión
+        </button>
+
+        <p id="error"></p>
+
+    </section>
+
+
+    <!-- PANEL PRINCIPAL -->
+
+    <section class="dashboard" id="dashboard">
+
+        <div class="top">
+            <div>
+                <h2>Panel de control</h2>
+                <p>Bienvenido a GUANABOOM</p>
+            </div>
+
+            <button onclick="cerrarSesion()">
+                Cerrar sesión
+            </button>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Ventas del día</p>
+                <h2 id="ventasDia">$0</h2>
+            </div>
+
+            <div class="card">
+                <p>Ventas del mes</p>
+                <h2 id="ventasMes">$0</h2>
+            </div>
+
+            <div class="card">
+                <p>Total de ventas</p>
+                <h2 id="totalVentas">0</h2>
+            </div>
+
+        </div>
+
+        <p id="status">
+            Sesión administrativa iniciada.
+        </p>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// CONFIGURACIÓN DE SUPABASE
+
+const SUPABASE_URL = "https://lfsrjxdrylcaaujgbnct.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_hv6jxs38fZBGMWcvG2IJDg_pOpD8t7c";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+// INICIAR SESIÓN
+
+async function iniciarSesion() {
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    error.textContent = "";
+
+    const { data, error: loginError } =
+        await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+        });
+
+    if (loginError) {
+        error.textContent = loginError.message;
+        return;
+    }
+
+    mostrarPanel();
+
+}
+
+
+// MOSTRAR PANEL
+
+function mostrarPanel() {
+
+    document.getElementById("login").style.display = "none";
+
+    document.getElementById("dashboard").style.display = "block";
+
+}
+
+
+// CERRAR SESIÓN
+
+async function cerrarSesion() {
+
+    await supabaseClient.auth.signOut();
+
+    document.getElementById("dashboard").style.display = "none";
+
+    document.getElementById("login").style.display = "block";
+
+}
+
+
+// VERIFICAR SESIÓN EXISTENTE
+
+async function verificarSesion() {
+
+    const { data } = await supabaseClient.auth.getSession();
+
+    if (data.session) {
+        mostrarPanel();
+    }
+
+}
+
+verificarSesion();
+
+</script>
+
+</body>
+</html>
