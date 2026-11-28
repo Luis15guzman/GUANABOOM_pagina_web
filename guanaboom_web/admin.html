@@ -55,8 +55,23 @@ main{max-width:1300px;margin:auto;padding:30px 20px}.welcome{margin-bottom:25px}
       <input type="text" id="username" placeholder="Usuario (admin, empleado1 o empleado3)" autocomplete="username" autocapitalize="none" required>
       <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password" required>
       <button type="submit" id="loginButton">Iniciar sesión</button>
+      <button type="button" id="forgotPasswordButton" class="secondary" style="width:100%;margin-top:10px">Olvidé mi contraseña</button>
     </form>
     <p id="loginMessage" role="status"></p>
+    <p id="resetRequestMessage" class="message" role="status"></p>
+  </div>
+</section>
+
+<section id="passwordResetScreen" class="hidden" style="min-height:100vh;place-items:center;padding:20px">
+  <div class="login">
+    <h1>🍈 GUANABOOM</h1>
+    <p>Crear nueva contraseña</p>
+    <form id="passwordResetForm">
+      <input type="password" id="newPassword" placeholder="Nueva contraseña" autocomplete="new-password" minlength="8" required>
+      <input type="password" id="confirmNewPassword" placeholder="Confirmar nueva contraseña" autocomplete="new-password" minlength="8" required>
+      <button type="submit" id="saveNewPasswordButton">Guardar nueva contraseña</button>
+    </form>
+    <p id="passwordResetMessage" class="message" role="status"></p>
   </div>
 </section>
 
@@ -274,6 +289,7 @@ function emailForUsername(username) {
 }
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let isPasswordRecovery = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
 let currentUser = null;
 let products = [];
 let visibleSales = [];
@@ -297,7 +313,15 @@ function showDashboard() {
 }
 function showLogin() {
   document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("passwordResetScreen").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
+}
+function showPasswordReset() {
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+  const screen = document.getElementById("passwordResetScreen");
+  screen.classList.remove("hidden");
+  screen.style.display = "grid";
 }
 function setMessage(element, text, type = "") {
   element.textContent = text;
@@ -307,6 +331,70 @@ function setMessage(element, text, type = "") {
 // =========================================
 // AUTENTICACIÓN
 // =========================================
+// =========================================
+ // RECUPERACIÓN Y CAMBIO DE CONTRASEÑA
+ // =========================================
+document.getElementById("forgotPasswordButton").addEventListener("click", async () => {
+  const username = document.getElementById("username").value.trim().toLowerCase();
+  const email = emailForUsername(username);
+  const message = document.getElementById("resetRequestMessage");
+  if (!email) {
+    setMessage(message, "Escribe primero el usuario admin para enviar el enlace a su correo.", "error");
+    return;
+  }
+  const button = document.getElementById("forgotPasswordButton");
+  button.disabled = true;
+  setMessage(message, "Enviando enlace de recuperación...", "");
+  try {
+    const redirectTo = window.location.origin + window.location.pathname;
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
+    if (error) throw error;
+    setMessage(message, "Enlace enviado. Abre el correo más reciente para crear una contraseña nueva.", "success");
+  } catch (error) {
+    setMessage(message, "No se pudo enviar el enlace: " + error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("passwordResetForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const password = document.getElementById("newPassword").value;
+  const confirmation = document.getElementById("confirmNewPassword").value;
+  const message = document.getElementById("passwordResetMessage");
+  const button = document.getElementById("saveNewPasswordButton");
+  if (password.length < 8) {
+    setMessage(message, "La contraseña debe tener al menos 8 caracteres.", "error");
+    return;
+  }
+  if (password !== confirmation) {
+    setMessage(message, "Las contraseñas no coinciden.", "error");
+    return;
+  }
+  button.disabled = true;
+  setMessage(message, "Actualizando contraseña...", "");
+  try {
+    const { error } = await supabaseClient.auth.updateUser({ password });
+    if (error) throw error;
+    await supabaseClient.auth.signOut();
+    isPasswordRecovery = false;
+    document.getElementById("passwordResetForm").reset();
+    showLogin();
+    setMessage(document.getElementById("loginMessage"), "Contraseña actualizada. Ya puedes iniciar sesión con tu nueva contraseña.", "success");
+  } catch (error) {
+    setMessage(message, "No se pudo actualizar la contraseña: " + error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    isPasswordRecovery = true;
+    showPasswordReset();
+  }
+});
+
 document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   const button = document.getElementById("loginButton");
@@ -333,7 +421,9 @@ async function checkSession() {
     const { data, error } = await supabaseClient.auth.getSession();
     if (error) throw error;
     const user = data.session?.user;
-    if (user) {
+    if (isPasswordRecovery) {
+      showPasswordReset();
+    } else if (user) {
       currentUser = user;
       showDashboard();
       await loadDashboard();
