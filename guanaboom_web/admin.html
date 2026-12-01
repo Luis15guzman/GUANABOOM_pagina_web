@@ -44,6 +44,17 @@ main{max-width:1300px;margin:auto;padding:30px 20px}.welcome{margin-bottom:25px}
 @media(max-width:850px){.form-grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.form-grid,.module-grid,.module-grid.two{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.module-nav{gap:6px}.module-nav a{font-size:12px;padding:9px 11px}}
 
+
+/* GUANABOOM ADMIN — consola de operación */
+:root{--green:#20552e;--green-dark:#12391d;--bg:#f4f6ef;--text:#203c28;--muted:#7b867b;--line:#e6ebdf;--white:#fff;--shadow:0 12px 34px #173b2010}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6ef;color:#243d2a}#dashboard{min-height:100vh}#dashboard>header{height:78px;padding:0 34px 0 292px;background:#fff;color:#1d4228;border-bottom:1px solid #e8ecdf;box-shadow:0 5px 22px #15391b08;position:sticky;top:0;z-index:20}#dashboard>header h2{font-size:19px;font-weight:850;letter-spacing:-.03em}#dashboard>header button{background:#f0f6e7;color:#24522b;border:1px solid #dce8ce;border-radius:11px;padding:11px 16px}#dashboard>main{max-width:none;margin:0;padding:34px 38px 70px 318px}.welcome{margin-bottom:25px}.welcome h2{font-size:29px;letter-spacing:-.045em;color:#193e24;margin:0}.welcome p{font-size:14px;color:#849080;margin-top:7px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}.card,.panel{border:1px solid #e9eddf;border-radius:18px;box-shadow:0 10px 30px #183d2009;background:#fff}.card{padding:23px;position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;background:#edf7d9;right:-25px;top:-28px}.card span{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:#7c8879}.card h2{font-size:30px;color:#1c4a29;letter-spacing:-.04em;margin:14px 0 0}.panel{padding:25px;margin-bottom:22px}.panel h3{font-size:17px;letter-spacing:-.02em;color:#20482b;margin:0 0 18px}.small-note{color:#7d887b;line-height:1.6}.primary{background:#24552f;border-radius:10px;padding:12px 17px;box-shadow:none}.primary:hover{background:#163d22}.secondary{border-radius:10px;border-color:#dce5d4}.field label,.filter-field label{color:#566653;font-size:12px;font-weight:750;letter-spacing:.01em}.field input,.field select,.filter-field input,.filter-field select,.form-grid .field input,.form-grid .field select{border:1px solid #dfe6d9;border-radius:10px;background:#fff;min-height:45px;padding:11px 13px;color:#263d2b;outline:none}.field input:focus,.field select:focus,.filter-field input:focus,.filter-field select:focus{border-color:#9bc66b;box-shadow:0 0 0 3px #b9e78a35}.sale-form{gap:14px}table{border-collapse:separate;border-spacing:0;min-width:780px}th,td{padding:14px 13px;border-bottom:1px solid #edf0e8;font-size:13px}th{background:#f7f9f3;color:#62715f;font-size:11px;text-transform:uppercase;letter-spacing:.07em}tr:last-child td{border-bottom:0}.table-wrap{border:1px solid #edf0e8;border-radius:13px}.summary-strip{background:#f7faF2;border-color:#e8efdf;border-radius:12px}.module-grid{gap:12px}.module-card{border-radius:13px;background:#f8faf4;border-color:#e8eddf;padding:17px}.module-card strong{font-size:23px}.module-nav{display:none!important}.gb-sidebar{position:fixed;z-index:30;left:0;top:0;bottom:0;width:258px;padding:25px 17px;background:linear-gradient(180deg,#173f24,#102f1a);color:#fff;display:flex;flex-direction:column;box-shadow:8px 0 30px #173b2012}.gb-side-brand{display:flex;align-items:center;gap:11px;padding:2px 9px 27px;border-bottom:1px solid #ffffff20;margin-bottom:22px}.gb-brand-mark{width:42px;height:42px;border-radius:14px;background:#d6f36c;color:#1c4727;display:grid;place-items:center;font-size:24px}.gb-side-brand strong{display:block;font-size:17px;letter-spacing:.04em}.gb-side-brand small{display:block;color:#b9d0b6;font-size:10px;letter-spacing:.14em;margin-top:3px}.gb-side-label{font-size:10px;letter-spacing:.16em;color:#a5c3a4;font-weight:800;padding:0 12px 10px}.gb-sidebar .module-nav{display:flex!important;flex-direction:column;gap:6px;margin:0}.gb-sidebar .module-nav a{display:flex;align-items:center;gap:12px;border:0;border-radius:11px;padding:12px 13px;background:transparent;color:#dce9d9;font-size:13px;font-weight:650;transition:.18s}.gb-sidebar .module-nav a:before{content:attr(data-icon);width:22px;text-align:center;font-size:16px}.gb-sidebar .module-nav a:hover,.gb-sidebar .module-nav a.active{background:#ffffff18;color:#e0f879}.gb-sidebar .module-nav a.active{box-shadow:inset 3px 0 #d4f36b}.gb-side-foot{margin-top:auto;padding:16px 10px 5px;border-top:1px solid #ffffff20;color:#b5cbb3;font-size:11px;line-height:1.6}.gb-side-foot b{display:block;color:#fff;font-size:12px}.section-anchor{scroll-margin-top:100px}.login{border:1px solid #e6eddf;border-radius:24px;box-shadow:0 24px 70px #143c1d17;padding:38px}.login h1{color:#20552e;letter-spacing:-.05em}.login input{border:1px solid #dfe6d9!important;border-radius:11px!important}.login button{border-radius:11px!important}
+@media(max-width:900px){#dashboard>header{padding-left:22px}#dashboard>main{padding:25px 22px 100px}.gb-sidebar{top:auto;right:0;bottom:0;width:auto;height:72px;padding:7px 9px;background:#143b20;box-shadow:0 -8px 25px #102f1920}.gb-side-brand,.gb-side-label,.gb-side-foot{display:none}.gb-sidebar .module-nav{height:100%;flex-direction:row;justify-content:space-around;align-items:center;gap:3px}.gb-sidebar .module-nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:7px 3px;font-size:9px;text-align:center;white-space:nowrap}.gb-sidebar .module-nav a:before{font-size:17px}.gb-sidebar .module-nav a.active{box-shadow:inset 0 -3px #d4f36b}}
+@media(max-width:600px){#dashboard>header{height:66px;padding:0 14px}#dashboard>header h2{font-size:15px}#dashboard>header button{font-size:11px;padding:9px 10px}#dashboard>main{padding:22px 12px 95px}.welcome h2{font-size:24px}.cards{grid-template-columns:1fr;gap:11px}.card{padding:18px}.card h2{font-size:26px}.panel{padding:17px;border-radius:15px}.form-grid,.module-grid,.module-grid.two{grid-template-columns:1fr}.module-grid .module-card{padding:13px}.filter-actions{gap:7px}.filter-actions button{font-size:12px}.gb-sidebar{height:68px}.gb-sidebar .module-nav a{font-size:8px}}
+
+
+/* Módulo de insumos y recetas GUANABOOM */
+.insumo-box{background:#f5faf5;border:1px solid #dce9dc;border-radius:14px;padding:18px;margin:18px 0}.insumo-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;align-items:end}.recipe-box{background:#f4f8fb;border:1px solid #dbe7ef;border-radius:14px;padding:18px;margin-top:18px}.recipe-row{display:grid;grid-template-columns:minmax(180px,2fr) 1fr auto auto;gap:10px;align-items:center;margin:9px 0}.recipe-row input,.recipe-row select{width:100%;min-height:42px;padding:10px;border:1px solid #d6e0dc;border-radius:8px}.cost-preview{font-weight:bold;color:#20552e}.ingredient-actions{display:flex;gap:8px;flex-wrap:wrap}.danger-button{border:1px solid #c94b68;color:#b4234a;background:#fff;border-radius:8px;padding:8px 12px;font-weight:bold}.subtle{color:#737b73;font-size:13px}@media(max-width:760px){.insumo-grid,.recipe-row{grid-template-columns:1fr}.recipe-row{padding:10px;border:1px solid #e2e8e2;border-radius:10px}}
+
 </style>
 </head>
 <body>
@@ -156,7 +167,7 @@ main{max-width:1300px;margin:auto;padding:30px 20px}.welcome{margin-bottom:25px}
     </section>
 
     <nav class="module-nav" aria-label="Módulos administrativos">
-      <a href="#pedidos">Pedidos web</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#inventario">Inventario</a><a href="#gastos">Gastos</a><a href="#reportes">Reportes</a>
+      <a href="#pedidos">Pedidos web</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#insumos">Insumos</a><a href="#inventario">Inventario</a><a href="#gastos">Gastos</a><a href="#reportes">Reportes</a>
     </nav>
 
     <!-- PRODUCTOS -->
@@ -177,6 +188,13 @@ main{max-width:1300px;margin:auto;padding:30px 20px}.welcome{margin-bottom:25px}
           <button class="primary" type="submit" id="saveProductButton">Guardar producto</button>
           <button class="secondary" type="button" id="cancelProductEdit">Limpiar</button>
         </div>
+        <div class="recipe-box">
+          <h4>🧾 Receta del producto <span class="subtle">(opcional: calcula el costo por vaso)</span></h4>
+          <div id="recipeRows"></div>
+          <button class="secondary" type="button" id="addRecipeIngredient">+ Agregar insumo</button>
+          <p class="subtle">Indica la cantidad del insumo que lleva un vaso, en la unidad configurada (g, ml o unidades).</p>
+          <div class="module-grid"><div class="module-card"><small>Costo calculado</small><strong id="recipeCost">$0</strong></div><div class="module-card"><small>Utilidad por vaso</small><strong id="recipeProfit">$0</strong></div><div class="module-card"><small>Margen</small><strong id="recipeMargin">—</strong></div></div>
+        </div>
         <p id="productMessage" class="message" role="status"></p>
       </form>
       <div class="table-wrap">
@@ -185,6 +203,47 @@ main{max-width:1300px;margin:auto;padding:30px 20px}.welcome{margin-bottom:25px}
           <tbody id="productsTable"><tr><td colspan="7" class="empty">Cargando productos...</td></tr></tbody>
         </table>
       </div>
+    </section>
+
+
+    <!-- INSUMOS Y COSTOS DE RECETAS -->
+    <section class="panel section-anchor" id="insumos">
+      <h3>🥭 Insumos y costos de preparación</h3>
+      <p class="small-note">Registra lo que compras para preparar tus productos. El sistema calcula automáticamente el costo por gramo, mililitro o unidad y permite usarlo en las recetas.</p>
+      <div class="insumo-box">
+        <h4>Nuevo insumo</h4>
+        <form id="ingredientForm">
+          <input type="hidden" id="ingredientId">
+          <div class="insumo-grid">
+            <div class="field"><label for="ingredientName">Insumo</label><input id="ingredientName" maxlength="100" required placeholder="Ej. fresas"></div>
+            <div class="field"><label for="ingredientQuantity">Cantidad que trae</label><input id="ingredientQuantity" type="number" min="0.001" step="any" required placeholder="5000"></div>
+            <div class="field"><label for="ingredientUnit">Unidad</label><select id="ingredientUnit"><option value="g">gramos (g)</option><option value="ml">mililitros (ml)</option><option value="unidad">unidades</option></select></div>
+            <div class="field"><label for="ingredientPrice">Precio que pagaste (COP)</label><input id="ingredientPrice" type="number" min="1" step="1" required placeholder="50000"></div>
+            <div class="field"><label for="ingredientLowStockThreshold">Alerta de stock bajo</label><input id="ingredientLowStockThreshold" type="number" min="0" step="any" value="0" required></div>
+          </div>
+          <p class="subtle" id="ingredientCostPreview">Costo por unidad: —</p>
+          <div class="ingredient-actions"><button class="primary" type="submit" id="saveIngredientButton">Guardar insumo</button><button class="secondary" type="button" id="cancelIngredientEdit">Limpiar</button></div>
+          <p id="ingredientMessage" class="message" role="status"></p>
+        </form>
+      </div>
+      <div class="insumo-box">
+        <h4>📦 Registrar entrada de inventario</h4>
+        <p class="subtle">Cada compra nueva aumenta las existencias del insumo y queda guardada en el historial.</p>
+        <form id="ingredientPurchaseForm">
+          <div class="insumo-grid">
+            <div class="field"><label for="purchaseIngredient">Insumo</label><select id="purchaseIngredient" required><option value="">Seleccionar insumo</option></select></div>
+            <div class="field"><label for="purchaseQuantity">Cantidad que ingresó</label><input id="purchaseQuantity" type="number" min="0.001" step="any" required placeholder="Ej. 5000"></div>
+            <div class="field"><label for="purchaseUnitCost">Costo total (COP, opcional)</label><input id="purchaseUnitCost" type="number" min="0" step="1" placeholder="Ej. 50000"></div>
+            <div class="field"><label for="purchaseNote">Observación</label><input id="purchaseNote" maxlength="180" placeholder="Proveedor o factura"></div>
+          </div>
+          <button class="primary" type="submit" id="saveIngredientPurchase">Registrar entrada</button>
+          <p id="ingredientPurchaseMessage" class="message" role="status"></p>
+        </form>
+      </div>
+      <h4>Tus insumos y existencias</h4>
+      <div class="table-wrap"><table class="table-compact"><thead><tr><th>Insumo</th><th>Compra base</th><th>Precio base</th><th>Costo por unidad</th><th>Existencia</th><th>Se usa en</th><th>Acciones</th></tr></thead><tbody id="ingredientsTable"><tr><td colspan="7" class="empty">Cargando insumos...</td></tr></tbody></table></div>
+      <h4>Historial de movimientos de insumos</h4>
+      <div class="table-wrap"><table class="table-compact"><thead><tr><th>Fecha</th><th>Insumo</th><th>Movimiento</th><th>Cantidad</th><th>Existencia después</th><th>Detalle</th></tr></thead><tbody id="ingredientMovementsTable"><tr><td colspan="6" class="empty">Cargando movimientos...</td></tr></tbody></table></div>
     </section>
 
     <!-- INVENTARIO -->
@@ -236,11 +295,18 @@ main{max-width:1300px;margin:auto;padding:30px 20px}.welcome{margin-bottom:25px}
         <button class="primary" type="submit" id="saveExpenseButton">Registrar gasto</button>
         <p id="expenseMessage" class="message" role="status"></p>
       </form>
+      <div class="expense-filters" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;margin:20px 0 12px">
+        <div class="filter-field"><label for="expensePeriod">Periodo de gastos</label><select id="expensePeriod"><option value="all" selected>Todos los registros</option><option value="today">Hoy</option><option value="yesterday">Ayer</option><option value="7days">Últimos 7 días</option><option value="month">Este mes</option><option value="custom">Personalizado</option></select></div>
+        <div class="filter-field hidden" id="expenseCustomDates"><label>Rango personalizado</label><div class="date-range"><input type="date" id="expenseDateFrom" aria-label="Fecha inicial de gastos"><input type="date" id="expenseDateTo" aria-label="Fecha final de gastos"></div></div>
+        <div class="filter-field"><label for="expenseCategoryFilter">Categoría</label><select id="expenseCategoryFilter"><option value="all">Todas las categorías</option><option>Insumos</option><option>Arriendo</option><option>Servicios públicos</option><option>Transporte</option><option>Nómina</option><option>Empaques</option><option>Mantenimiento</option><option>Publicidad</option><option>Otros</option></select></div>
+        <div class="filter-field"><label for="expenseSearch">Buscar compra o detalle</label><input type="search" id="expenseSearch" placeholder="Ej. fruta, vasos, proveedor..."></div>
+        <div class="filter-field"><button type="button" class="secondary" id="clearExpenseFilters">Limpiar filtros</button></div>
+      </div>
       <div class="summary-strip"><span>Gastos del periodo mostrado: <strong id="expensesTotal">$0</strong></span><span>Registros: <strong id="expensesCount">0</strong></span></div>
       <div class="table-wrap">
         <table class="table-compact">
-          <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Valor</th><th>Pago</th><th>Acciones</th></tr></thead>
-          <tbody id="expensesTable"><tr><td colspan="6" class="empty">Cargando gastos...</td></tr></tbody>
+          <thead><tr><th>Fecha</th><th>Descripción / producto</th><th>Categoría</th><th>Valor</th><th>Pago</th><th>Observaciones / detalles</th><th>Acciones</th></tr></thead>
+          <tbody id="expensesTable"><tr><td colspan="7" class="empty">Cargando gastos...</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -933,6 +999,76 @@ document.getElementById("exportExcel").addEventListener("click", () => {
 
 
 // =========================================
+// INSUMOS Y RECETAS
+// Requiere las tablas ingredients y product_recipes (SQL de migración adjunto).
+// =========================================
+let ingredientCache = [];
+let recipeDraft = [];
+const ingredientUnitLabel = u => u === 'g' ? 'g' : u === 'ml' ? 'ml' : 'unidades';
+const ingredientCost = i => Number(i.purchase_price || 0) / Math.max(Number(i.purchase_quantity || 0), 0.000001);
+function updateIngredientPreview(){
+  const q=Number(document.getElementById('ingredientQuantity').value), p=Number(document.getElementById('ingredientPrice').value);
+  document.getElementById('ingredientCostPreview').textContent=q>0&&p>=0?`Costo por ${document.getElementById('ingredientUnit').value}: ${money(p/q)} · por 100 ${document.getElementById('ingredientUnit').value}: ${money(p/q*100)}`:'Costo por unidad: —';
+}
+['ingredientQuantity','ingredientPrice','ingredientUnit'].forEach(id=>document.getElementById(id).addEventListener('input',updateIngredientPreview));
+async function loadIngredients(){
+  const {data,error}=await supabaseClient.from('ingredients').select('id,name,purchase_quantity,unit,purchase_price,stock_quantity,low_stock_threshold,created_at').order('name');
+  if(error) throw new Error('No se pudieron cargar los insumos: '+error.message);
+  ingredientCache=data||[];
+  const body=document.getElementById('ingredientsTable'); body.innerHTML='';
+  if(!ingredientCache.length){body.innerHTML='<tr><td colspan="7" class="empty">Todavía no hay insumos registrados.</td></tr>';}
+  for(const item of ingredientCache){
+    const {data:uses,error:useError}=await supabaseClient.from('product_recipes').select('products(name)').eq('ingredient_id',item.id);
+    if(useError) throw useError;
+    const tr=document.createElement('tr');
+    const stock=Number(item.stock_quantity||0), low=Number(item.low_stock_threshold||0);
+    const values=[item.name,`${Number(item.purchase_quantity).toLocaleString('es-CO')} ${ingredientUnitLabel(item.unit)}`,money(item.purchase_price),money(ingredientCost(item))+' / '+ingredientUnitLabel(item.unit),`${stock.toLocaleString('es-CO')} ${ingredientUnitLabel(item.unit)}`,(uses||[]).map(x=>x.products?.name).filter(Boolean).join(', ')||'—'];
+    values.forEach((v,index)=>{const td=document.createElement('td');td.textContent=v;if(index===4&&stock<=low)td.className='low-stock';tr.appendChild(td);});
+    const td=document.createElement('td'),edit=document.createElement('button'),del=document.createElement('button');
+    edit.type='button';edit.className='action-button';edit.textContent='Editar';edit.onclick=()=>{document.getElementById('ingredientId').value=item.id;document.getElementById('ingredientName').value=item.name;document.getElementById('ingredientQuantity').value=item.purchase_quantity;document.getElementById('ingredientUnit').value=item.unit;document.getElementById('ingredientPrice').value=item.purchase_price;document.getElementById('ingredientLowStockThreshold').value=item.low_stock_threshold??0;document.getElementById('saveIngredientButton').textContent='Actualizar insumo';updateIngredientPreview();document.getElementById('insumos').scrollIntoView({behavior:'smooth'});};
+    del.type='button';del.className='danger-button';del.textContent='Borrar';del.onclick=async()=>{if(!confirm(`¿Borrar el insumo "${item.name}"? Si tiene recetas o movimientos asociados, no se podrá borrar.`))return;const {error}=await supabaseClient.from('ingredients').delete().eq('id',item.id);if(error){alert('No se pudo borrar: '+error.message);return;}await loadIngredients();};
+    td.append(edit,del);tr.appendChild(td);body.appendChild(tr);
+  }
+  const purchaseSelect=document.getElementById('purchaseIngredient');
+  const selected=purchaseSelect.value;
+  purchaseSelect.innerHTML='<option value="">Seleccionar insumo</option>'+ingredientCache.map(i=>`<option value="${i.id}">${escapeHtml(i.name)} (${ingredientUnitLabel(i.unit)})</option>`).join('');
+  if(ingredientCache.some(i=>String(i.id)===selected))purchaseSelect.value=selected;
+  const {data:movements,error:movementError}=await supabaseClient.from('ingredient_stock_movements').select('id,ingredient_id,movement_type,quantity,stock_after,note,created_at,ingredients(name,unit)').order('created_at',{ascending:false}).limit(60);
+  if(movementError)throw new Error('No se pudo cargar el historial de insumos: '+movementError.message);
+  const movementBody=document.getElementById('ingredientMovementsTable');movementBody.innerHTML='';
+  const labels={purchase_in:'Compra / entrada',sale_out:'Consumo por venta',sale_return:'Reintegro por anulación',manual_in:'Entrada manual',manual_out:'Salida manual'};
+  (movements||[]).forEach(m=>{const tr=document.createElement('tr');[new Date(m.created_at).toLocaleString('es-CO'),m.ingredients?.name||'Insumo',labels[m.movement_type]||m.movement_type,`${Number(m.quantity).toLocaleString('es-CO')} ${ingredientUnitLabel(m.ingredients?.unit)}`,`${Number(m.stock_after).toLocaleString('es-CO')} ${ingredientUnitLabel(m.ingredients?.unit)}`,m.note||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td);});movementBody.appendChild(tr);});
+  if(!movements?.length)movementBody.innerHTML='<tr><td colspan="6" class="empty">Todavía no hay movimientos de insumos.</td></tr>';
+  refreshRecipeIngredientOptions();
+}
+
+function resetIngredientForm(){document.getElementById('ingredientForm').reset();document.getElementById('ingredientLowStockThreshold').value=0;document.getElementById('ingredientId').value='';document.getElementById('saveIngredientButton').textContent='Guardar insumo';updateIngredientPreview();}
+document.getElementById('ingredientForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('saveIngredientButton'),msg=document.getElementById('ingredientMessage');btn.disabled=true;try{
+ const id=document.getElementById('ingredientId').value;const payload={name:document.getElementById('ingredientName').value.trim(),purchase_quantity:Number(document.getElementById('ingredientQuantity').value),unit:document.getElementById('ingredientUnit').value,purchase_price:Number(document.getElementById('ingredientPrice').value),low_stock_threshold:Number(document.getElementById('ingredientLowStockThreshold').value)};
+ if(!payload.name||payload.purchase_quantity<=0||payload.purchase_price<=0||payload.low_stock_threshold<0)throw new Error('Verifica el nombre, la cantidad y el precio.');
+ const result=id?await supabaseClient.from('ingredients').update(payload).eq('id',id):await supabaseClient.from('ingredients').insert({...payload,stock_quantity:payload.purchase_quantity});
+ if(result.error)throw result.error;setMessage(msg,id?'Insumo actualizado. Los costos de las recetas se recalcularán.':'Insumo guardado correctamente.','success');resetIngredientForm();await loadIngredients();await recalculateAllRecipeCosts();
+ }catch(err){setMessage(msg,'Error: '+err.message,'error');}finally{btn.disabled=false;}});
+document.getElementById('cancelIngredientEdit').addEventListener('click',resetIngredientForm);
+document.getElementById('ingredientPurchaseForm').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=document.getElementById('saveIngredientPurchase'),msg=document.getElementById('ingredientPurchaseMessage');btn.disabled=true;
+ try{const ingredientId=Number(document.getElementById('purchaseIngredient').value),quantity=Number(document.getElementById('purchaseQuantity').value),totalCost=document.getElementById('purchaseUnitCost').value===''?null:Number(document.getElementById('purchaseUnitCost').value),note=document.getElementById('purchaseNote').value.trim();
+  if(!ingredientId||!Number.isFinite(quantity)||quantity<=0)throw new Error('Selecciona un insumo e indica una cantidad válida.');
+  const {error}=await supabaseClient.rpc('admin_register_ingredient_purchase',{p_ingredient_id:ingredientId,p_quantity:quantity,p_unit_cost:totalCost,p_note:note||'Compra de insumo'});if(error)throw error;
+  document.getElementById('ingredientPurchaseForm').reset();setMessage(msg,'Entrada registrada y existencias actualizadas.','success');await loadIngredients();
+ }catch(err){setMessage(msg,'Error: '+err.message,'error');}finally{btn.disabled=false;}
+});
+function refreshRecipeIngredientOptions(){document.querySelectorAll('.recipe-ingredient').forEach(sel=>{const old=sel.value;sel.innerHTML='<option value="">Seleccionar insumo</option>'+ingredientCache.map(i=>`<option value="${i.id}">${escapeHtml(i.name)} (${ingredientUnitLabel(i.unit)})</option>`).join('');if(ingredientCache.some(i=>String(i.id)===old))sel.value=old;});}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderRecipeRows(){const host=document.getElementById('recipeRows');host.innerHTML='';recipeDraft.forEach((r,index)=>{const row=document.createElement('div');row.className='recipe-row';const sel=document.createElement('select');sel.className='recipe-ingredient';sel.innerHTML='<option value="">Seleccionar insumo</option>'+ingredientCache.map(i=>`<option value="${i.id}">${escapeHtml(i.name)} (${ingredientUnitLabel(i.unit)})</option>`).join('');sel.value=r.ingredient_id||'';sel.addEventListener('change',()=>{r.ingredient_id=sel.value;updateRecipeSummary();});const qty=document.createElement('input');qty.type='number';qty.min='0.001';qty.step='any';qty.placeholder='Cantidad por vaso';qty.value=r.quantity??'';qty.addEventListener('input',()=>{r.quantity=qty.value;updateRecipeSummary();});const cost=document.createElement('span');cost.className='subtle';const ing=ingredientCache.find(i=>String(i.id)===String(r.ingredient_id));cost.textContent=ing?money(ingredientCost(ing)*Number(r.quantity||0)):'—';const remove=document.createElement('button');remove.type='button';remove.className='danger-button';remove.textContent='×';remove.onclick=()=>{recipeDraft.splice(index,1);renderRecipeRows();updateRecipeSummary();};row.append(sel,qty,cost,remove);host.appendChild(row);});updateRecipeSummary();}
+function updateRecipeSummary(){const cost=recipeDraft.reduce((sum,r)=>{const i=ingredientCache.find(x=>String(x.id)===String(r.ingredient_id));return sum+(i?ingredientCost(i)*Number(r.quantity||0):0);},0);const price=Number(document.getElementById('newProductPrice').value||0),profit=price-cost;document.getElementById('recipeCost').textContent=money(cost);document.getElementById('recipeProfit').textContent=money(profit);document.getElementById('recipeMargin').textContent=price>0?(profit/price*100).toFixed(1)+'%':'—';if(recipeDraft.length)document.getElementById('newProductCost').value=Math.round(cost);}
+document.getElementById('newProductPrice').addEventListener('input',updateRecipeSummary);
+document.getElementById('addRecipeIngredient').addEventListener('click',()=>{recipeDraft.push({ingredient_id:'',quantity:''});renderRecipeRows();});
+async function loadProductRecipe(productId){const {data,error}=await supabaseClient.from('product_recipes').select('ingredient_id,quantity').eq('product_id',productId);if(error)throw error;recipeDraft=(data||[]).map(x=>({ingredient_id:String(x.ingredient_id),quantity:x.quantity}));renderRecipeRows();}
+async function saveProductRecipe(productId){const rows=recipeDraft.filter(r=>r.ingredient_id&&Number(r.quantity)>0).map(r=>({product_id:productId,ingredient_id:Number(r.ingredient_id),quantity:Number(r.quantity)}));const {error:delError}=await supabaseClient.from('product_recipes').delete().eq('product_id',productId);if(delError)throw delError;if(rows.length){const {error}=await supabaseClient.from('product_recipes').insert(rows);if(error)throw error;}const cost=rows.reduce((sum,r)=>{const i=ingredientCache.find(x=>Number(x.id)===r.ingredient_id);return sum+(i?ingredientCost(i)*r.quantity:0);},0);const {error:updateError}=await supabaseClient.from('products').update({cost_price:Math.round(cost)}).eq('id',productId);if(updateError)throw updateError;}
+async function recalculateAllRecipeCosts(){const {data:recipes,error}=await supabaseClient.from('product_recipes').select('product_id,ingredient_id,quantity');if(error)throw error;const totals={};(recipes||[]).forEach(r=>{const i=ingredientCache.find(x=>Number(x.id)===Number(r.ingredient_id));if(i)totals[r.product_id]=(totals[r.product_id]||0)+ingredientCost(i)*Number(r.quantity);});for(const [id,cost] of Object.entries(totals)){const {error}=await supabaseClient.from('products').update({cost_price:Math.round(cost)}).eq('id',id);if(error)throw error;}await loadProductManagement();}
+
+// =========================================
 // PRODUCTOS: CONSULTAR, CREAR Y EDITAR
 // =========================================
 async function loadProductManagement() {
@@ -972,6 +1108,7 @@ async function loadProductManagement() {
       document.getElementById("newProductActive").value = String(!!product.active);
       document.getElementById("saveProductButton").textContent = "Actualizar producto";
       document.getElementById("productMessage").textContent = "Editando producto. Para cambiar existencias usa Inventario.";
+      recipeDraft=[]; loadProductRecipe(product.id).catch(e=>alert('No se pudo cargar la receta: '+e.message));
       document.getElementById("productos").scrollIntoView({ behavior: "smooth" });
     });
     action.appendChild(edit);
@@ -990,6 +1127,7 @@ function resetProductForm() {
   document.getElementById("newProductCost").value = 0;
   document.getElementById("newProductActive").value = "true";
   document.getElementById("saveProductButton").textContent = "Guardar producto";
+  recipeDraft=[]; renderRecipeRows();
 }
 
 document.getElementById("productForm").addEventListener("submit", async event => {
@@ -1015,12 +1153,14 @@ document.getElementById("productForm").addEventListener("submit", async event =>
     if (id) {
       const { error } = await supabaseClient.from("products").update(payload).eq("id", id);
       if (error) throw error;
+      if(recipeDraft.length) await saveProductRecipe(id);
       setMessage(message, "Producto actualizado correctamente.", "success");
     } else {
       const { data, error } = await supabaseClient.from("products")
         .insert({ ...payload, stock_quantity: 0 })
         .select("id").single();
       if (error) throw error;
+      if(recipeDraft.length) await saveProductRecipe(data.id);
       if (initialStock > 0) {
         const { error: stockError } = await supabaseClient.rpc("admin_adjust_stock", {
           p_product_id: data.id, p_delta: initialStock, p_note: "Existencia inicial"
@@ -1135,8 +1275,37 @@ function defaultExpenseDate() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
+function getExpenseDateRange() {
+  const period = document.getElementById("expensePeriod")?.value || "all";
+  if (period === "all") return { from: null, toExclusive: null };
+  const today = localDateStart(new Date());
+  let from = null, toExclusive = null;
+  if (period === "today") {
+    from = today; toExclusive = new Date(today); toExclusive.setDate(toExclusive.getDate() + 1);
+  } else if (period === "yesterday") {
+    toExclusive = today; from = new Date(today); from.setDate(from.getDate() - 1);
+  } else if (period === "7days") {
+    from = new Date(today); from.setDate(from.getDate() - 6);
+    toExclusive = new Date(today); toExclusive.setDate(toExclusive.getDate() + 1);
+  } else if (period === "month") {
+    from = new Date(today.getFullYear(), today.getMonth(), 1);
+    toExclusive = new Date(today); toExclusive.setDate(toExclusive.getDate() + 1);
+  } else if (period === "custom") {
+    const fromValue = document.getElementById("expenseDateFrom").value;
+    const toValue = document.getElementById("expenseDateTo").value;
+    if (!fromValue || !toValue) throw new Error("Selecciona las dos fechas para consultar los gastos.");
+    from = dateInputToLocal(fromValue);
+    const to = dateInputToLocal(toValue);
+    if (from > to) throw new Error("La fecha inicial de gastos no puede ser posterior a la fecha final.");
+    toExclusive = new Date(to); toExclusive.setDate(toExclusive.getDate() + 1);
+  }
+  return { from, toExclusive };
+}
+
 async function loadExpenses() {
-  const { from, toExclusive } = getSelectedDateRange();
+  const body = document.getElementById("expensesTable");
+  body.innerHTML = '<tr><td colspan="7" class="empty">Cargando gastos...</td></tr>';
+  const { from, toExclusive } = getExpenseDateRange();
   let query = supabaseClient.from("expenses")
     .select("id,description,category,amount,expense_date,payment_method,notes")
     .order("expense_date", { ascending: false }).order("id", { ascending: false });
@@ -1147,28 +1316,39 @@ async function loadExpenses() {
   }
   const { data, error } = await query;
   if (error) throw error;
-  const expenses = data || [];
-  document.getElementById("expensesTotal").textContent = money(expenses.reduce((s,e) => s + Number(e.amount || 0), 0));
+  const category = document.getElementById("expenseCategoryFilter")?.value || "all";
+  const search = (document.getElementById("expenseSearch")?.value || "").trim().toLocaleLowerCase("es");
+  const expenses = (data || []).filter(expense => {
+    const categoryMatch = category === "all" || expense.category === category;
+    const searchable = [expense.description, expense.category, expense.payment_method, expense.notes]
+      .filter(Boolean).join(" ").toLocaleLowerCase("es");
+    return categoryMatch && (!search || searchable.includes(search));
+  });
+  document.getElementById("expensesTotal").textContent = money(expenses.reduce((sum, expense) => sum + Number(expense.amount || 0), 0));
   document.getElementById("expensesCount").textContent = expenses.length;
-  const body = document.getElementById("expensesTable"); body.innerHTML = "";
+  body.innerHTML = "";
   expenses.forEach(expense => {
     const tr = document.createElement("tr");
     [new Date(expense.expense_date + "T12:00:00").toLocaleDateString("es-CO"),
-     expense.description, expense.category, money(expense.amount), expense.payment_method || "—"]
-      .forEach(value => { const td = document.createElement("td"); td.textContent = value; tr.appendChild(td); });
+     expense.description || "—", expense.category || "—", money(expense.amount),
+     expense.payment_method || "—", expense.notes || "Sin observaciones"].forEach(value => {
+      const td = document.createElement("td"); td.textContent = String(value); tr.appendChild(td);
+    });
     const action = document.createElement("td");
     const del = document.createElement("button"); del.type = "button"; del.className = "action-button cancel"; del.textContent = "Eliminar";
     del.addEventListener("click", async () => {
       if (!confirm("¿Eliminar este gasto? Esta acción no se puede deshacer.")) return;
+      del.disabled = true;
       const { error: deleteError } = await supabaseClient.from("expenses").delete().eq("id", expense.id);
-      if (deleteError) { alert("No se pudo eliminar el gasto: " + deleteError.message); return; }
+      if (deleteError) { alert("No se pudo eliminar el gasto: " + deleteError.message); del.disabled = false; return; }
       await refreshOperationalModules();
       await loadMonthlyReport();
     });
     action.appendChild(del); tr.appendChild(action); body.appendChild(tr);
   });
-  if (!expenses.length) body.innerHTML = '<tr><td colspan="6" class="empty">No hay gastos registrados para este periodo.</td></tr>';
+  if (!expenses.length) body.innerHTML = '<tr><td colspan="7" class="empty">No hay gastos que coincidan con estos filtros. Prueba «Todos los registros» o limpia los filtros.</td></tr>';
 }
+
 function defaultDateString(date) {
   return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
 }
@@ -1296,6 +1476,7 @@ document.getElementById("exportReport").addEventListener("click", () => {
 async function refreshOperationalModules() {
   await loadCustomerOrders();
   await loadProducts();
+  await loadIngredients();
   await loadProductManagement();
   await loadInventory();
   await loadExpenses();
@@ -1312,14 +1493,29 @@ loadDashboard = async function() {
       "\nVerifica que hayas ejecutado el archivo SQL de configuración.");
   }
 };
-document.getElementById("datePreset").addEventListener("change", () => {
-  setTimeout(() => loadExpenses().catch(error => console.error("Error cargando gastos:", error)), 0);
+document.getElementById("expensePeriod").addEventListener("change", () => {
+  const custom = document.getElementById("expensePeriod").value === "custom";
+  document.getElementById("expenseCustomDates").classList.toggle("hidden", !custom);
+  if (custom) {
+    const today = defaultExpenseDate();
+    if (!document.getElementById("expenseDateFrom").value) document.getElementById("expenseDateFrom").value = today;
+    if (!document.getElementById("expenseDateTo").value) document.getElementById("expenseDateTo").value = today;
+  } else {
+    loadExpenses().catch(error => alert("Error cargando gastos: " + error.message));
+  }
 });
-document.getElementById("applyFilters").addEventListener("click", () => {
+document.getElementById("expenseDateFrom").addEventListener("change", () => loadExpenses().catch(error => alert(error.message)));
+document.getElementById("expenseDateTo").addEventListener("change", () => loadExpenses().catch(error => alert(error.message)));
+document.getElementById("expenseCategoryFilter").addEventListener("change", () => loadExpenses().catch(error => alert(error.message)));
+document.getElementById("expenseSearch").addEventListener("input", () => loadExpenses().catch(error => console.error(error)));
+document.getElementById("clearExpenseFilters").addEventListener("click", () => {
+  document.getElementById("expensePeriod").value = "all";
+  document.getElementById("expenseCustomDates").classList.add("hidden");
+  document.getElementById("expenseDateFrom").value = "";
+  document.getElementById("expenseDateTo").value = "";
+  document.getElementById("expenseCategoryFilter").value = "all";
+  document.getElementById("expenseSearch").value = "";
   loadExpenses().catch(error => alert("Error cargando gastos: " + error.message));
-});
-document.getElementById("clearFilters").addEventListener("click", () => {
-  setTimeout(() => loadExpenses().catch(error => console.error(error)), 0);
 });
 
 
@@ -1339,6 +1535,29 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
 
 checkSession();
 </script>
+
+<script>
+(function(){
+  const setup=()=>{
+    const dash=document.getElementById('dashboard'); if(!dash||dash.dataset.redesignReady)return; dash.dataset.redesignReady='1';
+    const nav=dash.querySelector('.module-nav'); if(!nav)return;
+    const icons={'pedidos':'📥','ventas':'💳','productos':'🍧','insumos':'🥭','inventario':'📦','gastos':'💸','reportes':'📊'};
+    nav.querySelectorAll('a').forEach(a=>{const id=(a.getAttribute('href')||'').slice(1);a.dataset.icon=icons[id]||'•';});
+    const side=document.createElement('aside');side.className='gb-sidebar';side.setAttribute('aria-label','Navegación principal');
+    side.innerHTML='<div class="gb-side-brand"><div class="gb-brand-mark">🍈</div><div><strong>GUANABOOM</strong><small>CONTROL CENTER</small></div></div><div class="gb-side-label">GESTIÓN DEL NEGOCIO</div>';
+    side.appendChild(nav);
+    const foot=document.createElement('div');foot.className='gb-side-foot';foot.innerHTML='<b>Más fruta. Más sabor. Más BOOM.</b>Panel administrativo · Neiva';side.appendChild(foot);
+    dash.insertBefore(side,dash.firstChild);
+    const links=[...nav.querySelectorAll('a')];
+    const activate=()=>{let current='pedidos';for(const a of links){const sec=document.getElementById(a.hash.slice(1));if(sec&&sec.getBoundingClientRect().top<180)current=sec.id;}links.forEach(a=>a.classList.toggle('active',a.hash==='#'+current));};
+    window.addEventListener('scroll',activate,{passive:true});links.forEach(a=>a.addEventListener('click',()=>{links.forEach(x=>x.classList.remove('active'));a.classList.add('active');}));activate();
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+  const observer=new MutationObserver(()=>{if(!document.getElementById('dashboard')?.classList.contains('hidden'))setup();});
+  observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+})();
+</script>
+
 </body>
 </html>
  // FIN
