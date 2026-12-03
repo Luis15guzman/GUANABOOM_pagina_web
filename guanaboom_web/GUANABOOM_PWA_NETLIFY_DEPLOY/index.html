@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#24522b" />
+  <meta name="description" content="GUANABOOM: granizados y postres fríos de guanábana. ¡Un BOOM de sabor! Pide el tuyo en Neiva." />
+  <title>GUANABOOM | ¡Un BOOM de sabor!</title>
+  <style>
+    :root{--lime:#b9ee00;--yellow:#ede51a;--green:#24522b;--deep:#12391d;--cream:#fffceb;--ink:#19351e;--muted:#687568;--white:#fff;--shadow:0 14px 38px #173b2018}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topline{background:var(--green);color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.09em;font-weight:800}.topline span{color:var(--lime)}
+    header{position:sticky;top:0;z-index:20;background:#fffdf0ed;backdrop-filter:blur(14px);border-bottom:1px solid #24522b18}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:1000;color:var(--green);letter-spacing:-.04em}.brand img{width:112px;height:58px;object-fit:contain}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:800}.navlinks a:hover{color:#6d9b00}.cart-btn,.primary{border:0;background:var(--green);color:white;border-radius:999px;padding:13px 19px;font-weight:900;box-shadow:0 7px 0 #153b20;transition:.18s}.cart-btn:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 9px 0 #153b20}.cart-count{display:inline-grid;place-items:center;background:var(--lime);color:var(--deep);border-radius:50%;width:22px;height:22px;margin-left:5px;font-size:12px}
+    .hero{position:relative;overflow:hidden;padding:66px 0 78px;background:radial-gradient(circle at 80% 15%,#dfff83 0 12%,transparent 12.5%),linear-gradient(120deg,#faffdf 0%,#fffceb 55%,#f2f9c9 100%)}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:300px;height:300px;border:38px solid #b9ee0033;right:-100px;bottom:-150px}.hero:after{width:110px;height:110px;background:#ede51a55;left:-45px;top:40px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#eaf8b9;color:var(--green);border:1px solid #b9ee0070;border-radius:99px;padding:8px 13px;font-size:11px;font-weight:1000;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.065em;color:var(--green);margin:20px 0 17px;font-weight:1000}.hero h1 em{font-style:normal;color:#a8d900;text-shadow:2px 3px 0 var(--green)}.hero p{max-width:520px;color:#536653;font-size:17px;line-height:1.7}.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:27px}.secondary{border:2px solid var(--green);color:var(--green);border-radius:999px;padding:11px 18px;font-weight:900}.secondary:hover{background:#eaf8b9}.hero-note{margin-top:23px;font-size:12px;color:#75806f;font-weight:700}.hero-art{position:relative;display:grid;place-items:center;min-height:390px}.hero-logo{width:min(100%,460px);filter:drop-shadow(0 22px 18px #244f2925);transform:rotate(-3deg)}.fruit-sticker{position:absolute;right:2%;bottom:5%;background:var(--yellow);border:5px solid white;border-radius:50%;width:116px;height:116px;display:grid;place-items:center;text-align:center;font-weight:1000;color:var(--green);font-size:15px;line-height:1.1;transform:rotate(10deg);box-shadow:var(--shadow)}
+    .steps{background:var(--green);color:white;padding:17px 0}.steps-row{display:flex;justify-content:center;align-items:center;gap:clamp(16px,5vw,65px);font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.steps b{color:var(--lime);font-size:18px;margin-right:6px}
+    section{scroll-margin-top:90px}.section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 35px}.kicker{color:#78a500;font-size:11px;font-weight:1000;letter-spacing:.18em;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.05em;color:var(--green);margin:10px 0}.section-head p{color:var(--muted);line-height:1.65;margin:0}.menu-tools{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:28px}.filter{border:1px solid #24522b33;background:#fff;border-radius:99px;padding:9px 16px;color:var(--green);font-weight:850;font-size:12px}.filter.active,.filter:hover{background:var(--green);color:white}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.product{background:#fff;border:1px solid #24522b12;border-radius:23px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s}.product:hover{transform:translateY(-5px)}.product-visual{height:175px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#e9f8ae,#fff5a9)}.product:nth-child(3n+2) .product-visual{background:linear-gradient(135deg,#ffe2df,#fff0ad)}.product:nth-child(3n) .product-visual{background:linear-gradient(135deg,#d8f1bd,#fff2c2)}.cup{width:95px;height:115px;border:5px solid #ffffffd9;border-top:8px solid #ffffffed;border-radius:13px 13px 25px 25px;background:linear-gradient(180deg,#fff8 0 12%,#c9ef68 13% 53%,#fff 54% 59%,#f5d84a 60%);box-shadow:0 15px 22px #294d2922;transform:rotate(-5deg);position:relative}.cup:before{content:"";position:absolute;top:-15px;left:-7px;width:99px;height:13px;border-radius:9px;background:#fff;border:2px solid #d9e7c6}.cup:after{content:"GUANA";position:absolute;left:5px;right:5px;top:53px;background:var(--green);color:var(--lime);font-size:9px;font-weight:1000;text-align:center;padding:4px 0;border-radius:4px}.product-emoji{position:absolute;font-size:36px;right:calc(50% - 68px);top:22px;filter:drop-shadow(0 4px 4px #234c2933)}.tag{position:absolute;top:14px;left:14px;background:var(--lime);color:var(--green);border-radius:99px;padding:6px 10px;font-size:10px;font-weight:1000;text-transform:uppercase}.product-info{padding:19px;display:flex;flex-direction:column;flex:1}.product-title-row{display:flex;align-items:start;justify-content:space-between;gap:8px}.product h3{margin:0;color:var(--green);font-size:19px;letter-spacing:-.03em}.price{font-weight:1000;color:var(--green);white-space:nowrap}.product p{font-size:12px;line-height:1.55;color:#667365;margin:9px 0 12px}.ingredients{font-size:11px!important;color:#879083!important;min-height:43px}.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}.size{font-size:10px;color:#7d8878;font-weight:900}.add{border:0;background:var(--lime);color:var(--green);border-radius:99px;padding:9px 13px;font-size:11px;font-weight:1000}.add:hover{background:var(--yellow)}
+    .feature{background:#eff8d4}.feature-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}.feature-art{background:linear-gradient(145deg,#d7f17a,#fff3a2);border-radius:28px;min-height:300px;display:grid;place-items:center;position:relative;overflow:hidden}.feature-art img{width:85%;max-width:390px;filter:drop-shadow(0 15px 12px #244b2525)}.feature-copy h2{text-align:left}.feature-copy p{color:#5d6b59;line-height:1.8}.feature-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.point{background:#fff;border-radius:14px;padding:14px;font-size:12px;font-weight:850;color:var(--green)}.point span{font-size:20px;display:block;margin-bottom:6px}
+    .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.how-card{background:white;border-radius:20px;padding:25px;text-align:center;box-shadow:var(--shadow)}.how-icon{width:55px;height:55px;border-radius:18px;background:#eff9c9;display:grid;place-items:center;font-size:25px;margin:0 auto 14px}.how-card h3{color:var(--green);margin:0 0 8px}.how-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+    .cta{background:var(--green);color:white;padding:55px 0;text-align:center;position:relative;overflow:hidden}.cta:before{content:"🍈";position:absolute;font-size:140px;opacity:.09;left:5%;top:-20px}.cta h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em;margin:0 0 10px}.cta p{color:#d6e6d2;margin:0 0 24px}.cta .primary{background:var(--lime);color:var(--green);box-shadow:0 7px 0 #9cc900}.cta .primary:hover{box-shadow:0 9px 0 #9cc900}
+    footer{background:#102e18;color:#e9f2e4;padding:38px 0 22px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:25px}.footer-brand img{width:150px;background:white;border-radius:10px;padding:5px}.footer-brand p{font-size:12px;color:#b9cbb6}.footer-links{display:flex;gap:20px;font-size:12px;font-weight:800}.copyright{border-top:1px solid #ffffff20;margin-top:28px;padding-top:17px;color:#a9bca5;font-size:11px;text-align:center}
+    .modal-backdrop{position:fixed;inset:0;background:#071b0dcc;z-index:50;display:none;justify-content:flex-end}.modal-backdrop.open{display:flex}.drawer{background:var(--cream);width:min(470px,100%);height:100%;overflow:auto;padding:25px;box-shadow:-20px 0 50px #0003}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #24522b22;padding-bottom:15px}.drawer h2{color:var(--green);margin:0}.close{border:0;background:#e8f2cf;border-radius:50%;width:38px;height:38px;font-size:20px;color:var(--green)}.empty{text-align:center;padding:55px 10px;color:#71806e}.empty span{font-size:45px}.cart-line{display:grid;grid-template-columns:1fr auto;gap:10px;padding:17px 0;border-bottom:1px solid #24522b20}.cart-line strong{color:var(--green)}.cart-line small{display:block;color:#7b8778;margin-top:4px}.qty{display:flex;align-items:center;gap:9px}.qty button{border:0;background:#e7f4bf;border-radius:50%;width:27px;height:27px;font-weight:1000;color:var(--green)}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:1000;color:var(--green);padding:20px 0}.field{display:block;margin:13px 0}.field label{display:block;font-size:11px;font-weight:900;color:var(--green);margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #24522b33;border-radius:11px;background:white;padding:12px;font:inherit;font-size:13px;outline-color:#a6d600}.field textarea{min-height:70px;resize:vertical}.full{width:100%;margin-top:12px}.notice{font-size:11px;color:#778374;line-height:1.5}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--green);color:white;padding:12px 18px;border-radius:99px;font-size:12px;font-weight:900;opacity:0;pointer-events:none;transition:.2s;z-index:70}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.navlinks{display:none}.hero-grid,.feature-grid{grid-template-columns:1fr}.hero{padding:45px 0}.hero-art{min-height:280px;order:-1}.hero-logo{width:min(80%,390px)}.fruit-sticker{width:88px;height:88px;font-size:12px}.products{grid-template-columns:repeat(2,1fr)}.feature-art{min-height:240px}.footer-row{align-items:flex-start;flex-direction:column}}
+    @media(max-width:540px){.wrap{width:min(100% - 28px,1160px)}.nav{height:65px}.brand img{width:100px;height:52px}.cart-btn{padding:10px 13px;font-size:12px}.hero h1{font-size:48px}.hero p{font-size:15px}.hero-art{min-height:230px}.steps-row{gap:12px;font-size:9px}.steps b{font-size:14px}.section{padding:55px 0}.products{grid-template-columns:1fr}.product-visual{height:165px}.product-info{padding:17px}.how-grid{grid-template-columns:1fr}.feature-points{grid-template-columns:1fr 1fr}.footer-links{flex-wrap:wrap}.hero-actions .primary,.hero-actions .secondary{font-size:12px}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="topline">NEIVA, HUILA · <span>¡MÁS FRUTA, MÁS SABOR, MÁS BOOM!</span></div>
+  <header><div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="GUANABOOM inicio"><img src="logo-guanaboom.png" alt="Logo GUANABOOM" /></a>
+    <nav class="navlinks"><a href="#menu">Nuestra carta</a><a href="#marca">La experiencia</a><a href="#pedidos">Cómo pedir</a></nav>
+    <button class="cart-btn" onclick="openCart()">🛒 Mi pedido <span class="cart-count" id="cartCount">0</span></button>
+  </div></header>
+
+  <main>
+    <section class="hero" id="inicio"><div class="wrap hero-grid">
+      <div><span class="eyebrow">🍈 Granizados fríos · Hechos para antojar</span>
+        <h1>¡UN BOOM<br/>DE <em>SABOR!</em></h1>
+        <p>La guanábana como nunca la imaginaste. Granizados cremosos, fruta y toppings en una explosión tropical que vas a querer repetir.</p>
+        <div class="hero-actions"><a class="primary" href="#menu">Descubre la carta ↗</a><a class="secondary" href="#pedidos">¿Cómo pedir?</a></div>
+        <div class="hero-note">✨ Preparados para disfrutar · Presentación de 16 oz</div>
+      </div>
+      <div class="hero-art"><img class="hero-logo" src="logo-guanaboom-fruta.png" alt="GUANABOOM con guanábana"/><div class="fruit-sticker">MÁS FRUTA<br/>MÁS SABOR<br/>MÁS BOOM</div></div>
+    </div></section>
+
+    <div class="steps"><div class="wrap steps-row"><span><b>01</b> Elige tu sabor</span><span>✦</span><span><b>02</b> Agrégalo al pedido</span><span>✦</span><span><b>03</b> Confirma por WhatsApp</span></div></div>
+
+    <section class="section" id="menu"><div class="wrap">
+      <div class="section-head"><div class="kicker">El antojo empieza aquí</div><h2>NUESTRA CARTA 🍧</h2><p>Nueve formas de disfrutar la guanábana. Elige tu favorito y arma tu pedido.</p></div>
+      <div class="menu-tools"><button class="filter active" data-filter="all">Todos los sabores</button><button class="filter" data-filter="frutal">Frutales</button><button class="filter" data-filter="cremoso">Cremosos</button><button class="filter" data-filter="especial">Especiales</button></div>
+      <div class="products" id="products"></div>
+    </div></section>
+
+    <section class="section feature" id="marca"><div class="wrap feature-grid">
+      <div class="feature-art"><img src="logo-guanaboom-fruta.png" alt="Identidad visual GUANABOOM"/></div>
+      <div class="feature-copy"><div class="kicker">Una marca con sabor propio</div><h2>LA GUANÁBANA ES LA PROTAGONISTA.</h2><p>En GUANABOOM transformamos una fruta tropical en un postre frío diferente: refrescante, cremoso, abundante y visualmente irresistible. Cada vaso combina granizado, pulpa natural, fruta, salsas y toppings.</p>
+        <div class="feature-points"><div class="point"><span>🍈</span>Fruta y sabor tropical</div><div class="point"><span>🍫</span>Toppings irresistibles</div><div class="point"><span>💚</span>Una marca llena de energía</div><div class="point"><span>🥤</span>Presentación de 16 oz</div></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="pedidos"><div class="wrap"><div class="section-head"><div class="kicker">Pedir es muy fácil</div><h2>¿CÓMO DISFRUTAR TU BOOM?</h2><p>Arma tu pedido desde la carta y confírmalo directamente por WhatsApp.</p></div>
+      <div class="how-grid"><article class="how-card"><div class="how-icon">🍧</div><h3>1. Elige</h3><p>Explora nuestros nueve sabores y agrega al carrito los que más se te antojen.</p></article><article class="how-card"><div class="how-icon">🛒</div><h3>2. Revisa</h3><p>Verifica cantidades, datos de entrega y el total de tu pedido.</p></article><article class="how-card"><div class="how-icon">💬</div><h3>3. Confirma</h3><p>Envía el pedido por WhatsApp para coordinar disponibilidad y entrega.</p></article></div>
+    </div></section>
+
+    <section class="cta"><div class="wrap"><h2>¿YA SE TE ANTOJÓ?</h2><p>Tu antojo tiene nombre: GUANABOOM. ¡Que empiece el BOOM!</p><a class="primary" href="#menu">Elegir mi GUANABOOM 🍈</a></div></section>
+  </main>
+
+  <footer><div class="wrap"><div class="footer-row"><div class="footer-brand"><img src="logo-guanaboom.png" alt="GUANABOOM"/><p>¡Un BOOM de sabor! · Granizados y postres fríos</p></div><div class="footer-links"><a href="#menu">Nuestra carta</a><a href="#marca">Nuestra marca</a><a href="#pedidos">Pedidos</a></div></div><div class="copyright">© <span id="year"></span> GUANABOOM · Neiva, Huila, Colombia · Más fruta, más sabor, más BOOM.</div></div></footer>
+
+  <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event)"><aside class="drawer" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="drawer-head"><h2>Tu pedido 🛒</h2><button class="close" onclick="closeCart()" aria-label="Cerrar">×</button></div><div id="cartItems"></div><div id="checkout" style="display:none"><div class="total"><span>Total</span><span id="cartTotal">$0</span></div><div class="field"><label for="customer">Tu nombre</label><input id="customer" placeholder="Ej: Laura Gómez" /></div><div class="field"><label for="address">Dirección de entrega</label><input id="address" placeholder="Barrio, dirección y referencia" /></div><div class="field"><label for="payment">Método de pago</label><select id="payment"><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></div><div class="field"><label for="notes">Notas del pedido (opcional)</label><textarea id="notes" placeholder="Indicaciones para tu pedido"></textarea></div><button class="primary full" onclick="sendOrder()">✅ Confirmar por WhatsApp</button><p class="notice">Al continuar se abrirá WhatsApp con el resumen de tu pedido. La disponibilidad y el domicilio se confirman por ese medio.</p></div></aside></div>
+  <div class="toast" id="toast">Agregado a tu pedido</div>
+
+  <script>
+    // CONFIGURACIÓN: reemplaza este número por el WhatsApp de GUANABOOM,
+    // incluyendo indicativo de país y solo números. Ejemplo Colombia: 573001234567
+    const SUPABASE_URL = "https://lfsrjxdrylcaaujgbnct.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_hv6jxs38fZBGMWcvG2IJDg_pOpD8t7c";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const WHATSAPP_NUMBER = "573143108729";
+    const productTemplates = [
+      {id:1,name:"GUANA CLÁSICO",price:15000,desc:"El sabor que lo empezó todo.",ingredients:"Granizado de guanábana · Pulpa natural · Trozos de guanábana · Leche condensada · Milo",type:"cremoso",emoji:"🍈",tag:"El original"},
+      {id:2,name:"GUANA ROSITA",price:17000,desc:"Una combinación frutal, cremosa y deliciosa.",ingredients:"Guanábana · Fresas · Salsa de fresa · Leche condensada · Chantilly · Milo · Barquillo · Cereza",type:"frutal",emoji:"🍓"},
+      {id:3,name:"GUANA COCO",price:16000,desc:"Un toque tropical con mucho sabor.",ingredients:"Guanábana · Coco tostado · Leche condensada",type:"frutal",emoji:"🥥"},
+      {id:4,name:"GUANA TROPICAL",price:16000,desc:"Una mezcla refrescante llena de sabor.",ingredients:"Guanábana · Mango · Salsa de maracuyá · Maracuyá · Leche condensada",type:"frutal",emoji:"🥭"},
+      {id:5,name:"GUANA OREO",price:17000,desc:"Para los amantes de la galleta y el chocolate.",ingredients:"Guanábana · Oreo triturada · Salsa de chocolate · Leche condensada · Milo · Barquillo · Chantilly",type:"cremoso",emoji:"🍪"},
+      {id:6,name:"GUANA BROWNIE",price:18000,desc:"Una tentación intensa y chocolatosa.",ingredients:"Guanábana · Brownie · Salsa de chocolate · Milo · Barquillo",type:"cremoso",emoji:"🍫",tag:"Chocolatoso"},
+      {id:7,name:"GUANA BESITO",price:18000,desc:"Un toque dulce que enamora.",ingredients:"Guanábana · Galleta triturada · Salsa de frutos rojos · Leche condensada · Barquillo · Cereza",type:"frutal",emoji:"🍒"},
+      {id:8,name:"GUANA DULZÓN",price:17000,desc:"Dulce, cremoso y crocante.",ingredients:"Guanábana · Arequipe · Galleta triturada · Leche condensada · Barquillo",type:"cremoso",emoji:"🍯"},
+      {id:9,name:"GUANA BAILEYS",price:22000,desc:"Un sabor especial para adultos.",ingredients:"Guanábana · Baileys · Leche condensada · Barquillo",type:"especial",emoji:"🥃",tag:"Solo adultos"}
+    ];
+    let products = [];
+    let catalogReady = false;
+    let cart = [];
+    const money = n => n.toLocaleString('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0});
+    async function loadCatalog(){
+      const {data,error}=await supabaseClient
+        .from('products')
+        .select('id,name,price,active')
+        .eq('active',true)
+        .order('id');
+      if(error) throw error;
+      const templates = new Map(productTemplates.map(p=>[p.name.trim().toUpperCase(),p]));
+      products=(data||[]).map(row=>{
+        const template=templates.get(String(row.name||'').trim().toUpperCase())||{};
+        return {desc:template.desc||"Granizado de guanábana preparado al momento.",ingredients:template.ingredients||"Consulta los ingredientes por WhatsApp.",type:template.type||"especial",emoji:template.emoji||"🍈",...template,id:Number(row.id),name:row.name,price:Number(row.price),active:true};
+      });
+      catalogReady=true;
+      renderProducts();
+      updateCart();
+    }
+    function renderProducts(filter='all'){
+      const list=products.filter(p=>filter==='all'||p.type===filter);
+      document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><div class="product-visual">${p.tag?`<span class="tag">${p.tag}</span>`:''}<div class="cup"></div><span class="product-emoji">${p.emoji}</span></div><div class="product-info"><div class="product-title-row"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p>${p.desc}</p><p class="ingredients">${p.ingredients}</p><div class="product-bottom"><span class="size">VASO · 16 OZ</span><button class="add" onclick="addToCart(${p.id})">+ Agregar</button></div></div></article>`).join('');
+    }
+    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderProducts(btn.dataset.filter)}));
+    function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart();const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1300)}
+    function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);updateCart()}
+    function updateCart(){const count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.qty*products.find(p=>p.id===x.id).price,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartTotal').textContent=money(total);const box=document.getElementById('cartItems'),checkout=document.getElementById('checkout');if(!cart.length){box.innerHTML='<div class="empty"><span>🍈</span><h3>Tu carrito está esperando sabor</h3><p>Agrega tus GUANABOOM favoritos desde nuestra carta.</p></div>';checkout.style.display='none'}else{box.innerHTML=cart.map(x=>{const p=products.find(a=>a.id===x.id);return `<div class="cart-line"><div><strong>${p.name}</strong><small>${money(p.price)} · 16 oz</small></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div></div>`}).join('');checkout.style.display='block'}}
+    function openCart(){document.getElementById('cartModal').classList.add('open');document.body.style.overflow='hidden';updateCart()}
+    function closeCart(){document.getElementById('cartModal').classList.remove('open');document.body.style.overflow=''}
+    function backdropClose(e){if(e.target.id==='cartModal')closeCart()}
+    async function sendOrder(){
+      if(!cart.length)return;
+      if(!catalogReady){alert('No se pudo validar la carta. Recarga la página e inténtalo nuevamente.');return;}
+      const name=document.getElementById('customer').value.trim();
+      const address=document.getElementById('address').value.trim();
+      const payment=document.getElementById('payment').value;
+      const notes=document.getElementById('notes').value.trim();
+      if(!name||!address){alert('Por favor escribe tu nombre y dirección de entrega.');return;}
+
+      const button=document.querySelector('#checkout .primary');
+      const whatsappWindow=!WHATSAPP_NUMBER.includes('X') ? window.open('about:blank','_blank') : null;
+      button.disabled=true;
+      button.textContent='Guardando pedido...';
+      try{
+        const items=cart.map(item=>({product_id:Number(item.id),quantity:Number(item.qty)}));
+        const {data,error}=await supabaseClient.rpc('create_public_order',{
+          p_customer_name:name,
+          p_delivery_address:address,
+          p_payment_method:payment,
+          p_notes:notes||null,
+          p_items:items
+        });
+        if(error)throw error;
+        const order=Array.isArray(data)?data[0]:data;
+        if(!order?.order_number)throw new Error('No se recibió el número de pedido.');
+
+        const orderTotal=Number(order.total);
+        let msg=`🍈 *¡PEDIDO GUANABOOM ${order.order_number}!*\n\n*Nombre:* ${name}\n*Dirección:* ${address}\n*Pedido:*\n`;
+        cart.forEach(item=>{
+          const p=products.find(product=>product.id===item.id);
+          if(p)msg+=`• ${item.qty} x ${p.name} (16 oz) — ${money(p.price*item.qty)}\n`;
+        });
+        msg+=`\n*Total validado:* ${money(orderTotal)}\n*Método de pago indicado:* ${payment}\n*Estado:* PENDIENTE DE CONFIRMACIÓN\n`;
+        if(notes)msg+=`*Notas:* ${notes}\n`;
+        msg+='\n¡Gracias! 💚';
+
+        if(WHATSAPP_NUMBER.includes('X')){
+          alert(`¡Pedido guardado! Tu número de pedido es ${order.order_number}. Falta configurar el WhatsApp de GUANABOOM para abrir la conversación.`);
+        }else{
+          const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+          if(whatsappWindow){
+            whatsappWindow.location.href=url;
+          }else{
+            window.location.href=url;
+          }
+        }
+        cart=[];
+        updateCart();
+        document.getElementById('customer').value='';
+        document.getElementById('address').value='';
+        document.getElementById('notes').value='';
+        closeCart();
+        alert(`Tu pedido ${order.order_number} quedó registrado como PENDIENTE. GUANABOOM confirmará disponibilidad y pago por WhatsApp.`);
+      }catch(error){
+        if(whatsappWindow)whatsappWindow.close();
+        console.error('Error guardando pedido:',error);
+        alert('No se pudo guardar el pedido: '+error.message);
+      }finally{
+        button.disabled=false;
+        button.textContent='✅ Confirmar por WhatsApp';
+      }
+    }
+    document.getElementById('products').innerHTML='<p class="notice">Cargando carta actualizada...</p>';
+    updateCart();
+    document.getElementById('year').textContent=new Date().getFullYear();
+    loadCatalog().catch(error=>{
+      console.error('No se pudo cargar la carta:',error);
+      document.getElementById('products').innerHTML='<p class="notice">No pudimos cargar la carta en este momento. Intenta recargar la página.</p>';
+    });
+  </script>
+</body>
+</html>
