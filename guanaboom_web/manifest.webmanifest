@@ -1,15 +1,16 @@
 {
-  "name": "GUANABOOM",
+  "id": "./app.html",
+  "name": "GUANABOOM Administración",
   "short_name": "GUANABOOM",
-  "description": "Granizados de guanábana a domicilio en Neiva. ¡Un BOOM de sabor!",
-  "start_url": "./index.html",
+  "description": "Aplicación móvil de administración de GUANABOOM",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#faf7e6",
-  "theme_color": "#24522b",
-  "lang": "es-CO",
+  "orientation": "portrait",
+  "background_color": "#f4f6ef",
+  "theme_color": "#174323",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
