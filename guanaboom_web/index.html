@@ -7,8 +7,8 @@
   <meta name="description" content="GUANABOOM: granizados y postres fríos de guanábana. ¡Un BOOM de sabor! Pide el tuyo en Neiva." />
   <title>GUANABOOM | ¡Un BOOM de sabor!</title>
   <link rel="icon" type="image/png" href="logo-guanaboom-fruta.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
-  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="web-icon-192.png" />
+  <link rel="manifest" href="manifest-web.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="GUANABOOM | ¡Un BOOM de sabor!" />
   <meta property="og:description" content="Granizados cremosos de guanábana con toppings irresistibles. Sólo domicilios. ¡Pide el tuyo!" />
@@ -79,6 +79,16 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
 .dish.soldout .dish-photo img,.dish.soldout .dish-art img{filter:grayscale(1);opacity:.55}.soldout-badge{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);background:#c0392b;color:#fff;border:3px solid #fff;border-radius:12px;padding:8px 18px;font-family:Poppins,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 20px #0004}.add:disabled{background:#9aa89f;box-shadow:none;cursor:not-allowed;transform:none}
 #repeatBtn{background:var(--lime);border-color:var(--lime);color:var(--forest)}
 @media(max-width:650px){.soldout-badge{font-size:10px;padding:5px 9px;border-width:2px}}
+.pay-box{padding:24px 22px;font-family:Poppins,'DM Sans',sans-serif;color:var(--forest);display:flex;flex-direction:column;gap:11px}
+.pay-box h3{margin:0;font-weight:800;font-size:21px;line-height:1.15}
+.pay-amount{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--forest);color:#fff;border-radius:16px;padding:13px 16px;font-weight:800;font-size:28px}
+.pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.pay-row small{display:block;color:#5b6b5e;font-size:11px;font-weight:600}.pay-row b{word-break:break-all}
+.pay-copy{border:0;border-radius:10px;background:var(--lime);color:var(--forest);font-weight:800;padding:8px 12px;cursor:pointer;font-size:12px;white-space:nowrap;font-family:inherit}
+.pay-steps{margin:0;padding-left:18px;font-size:12.5px;line-height:1.65}
+.pay-note{margin:0;font-size:12px;line-height:1.5;color:#41563f;white-space:pre-line}
+.pay-qr{display:block;margin:0 auto;width:100%;max-width:270px;border-radius:14px}
+.pay-box .ghost{width:100%;padding:12px;border-radius:999px;border:2px solid var(--forest);background:transparent;color:var(--forest);font-weight:800;font-family:inherit;font-size:15px;cursor:pointer}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -127,6 +137,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
   <footer><div class="wrap"><div class="footer-main"><div class="footer-brand"><img src="logo-guanaboom.png" alt="GUANABOOM"/><p>¡Un BOOM de sabor! · Granizados y postres fríos</p></div><div class="footer-links"><a href="#menu">La carta</a><a href="#marca">Nuestra esencia</a><a href="#pedidos">Cómo pedir</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://www.instagram.com/guana.boom" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@guana.boom" target="_blank" rel="noopener">TikTok</a></div></div><div class="copyright">© <span id="year"></span> GUANABOOM · Neiva, Huila, Colombia · Más fruta, más sabor, más BOOM.</div></div></footer>
   <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event)"><aside class="drawer" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="drawer-head"><h2>Tu pedido 🍈</h2><button class="close" onclick="closeCart()" aria-label="Cerrar">×</button></div><div id="cartItems"></div><div id="checkout" style="display:none"><div id="storeNotice" class="store-notice" style="display:none"></div><h3 class="drawer-sub">Adicionales <small>(opcional)</small></h3><div id="extrasBox"></div><div class="summary" id="summaryBox"></div><div class="total"><span>Total a pagar</span><span id="cartTotal">$0</span></div><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="website">No llenar este campo</label><input id="website" name="website" tabindex="-1" autocomplete="off"/></div><div class="field"><label for="customer">Tu nombre</label><input id="customer" placeholder="Ej: Laura Gómez" autocomplete="name"/></div><div class="field"><label for="phone">Tu celular (para avisarte de tu pedido)</label><input id="phone" type="tel" inputmode="tel" placeholder="Ej: 300 123 4567" autocomplete="tel"/></div><div class="field" id="zoneField" style="display:none"><label for="zone">Barrio o zona</label><select id="zone" onchange="updateCart()"><option value="">Elige tu barrio o zona...</option></select></div><div class="field"><label for="address">Dirección de entrega</label><input id="address" placeholder="Barrio, dirección y referencia" autocomplete="street-address"/><small class="notice" id="coverageNote"></small></div><div class="field"><label for="when">¿Para cuándo lo quieres?</label><select id="when" onchange="onWhenChange()"><option value="now">Lo antes posible</option><option value="later">Programar una hora</option></select><input id="whenTime" type="time" style="display:none;margin-top:8px" aria-label="Hora de entrega"/></div><div class="field"><label for="payment">Método de pago</label><select id="payment" onchange="onPaymentChange()"><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></div><div class="field" id="cashField"><label for="cashWith">¿Con cuánto pagas? (opcional, para llevarte el cambio)</label><input id="cashWith" inputmode="numeric" placeholder="Ej: 50000"/></div><div class="pay-info" id="transferInfo" style="display:none"></div><div class="field"><label for="notes">Notas del pedido (opcional)</label><textarea id="notes" placeholder="Indicaciones para tu pedido"></textarea></div><button class="primary full" onclick="sendOrder()">Confirmar pedido por WhatsApp ↗</button><p class="notice">Al continuar se abrirá WhatsApp con el resumen. La disponibilidad y el domicilio se confirman por ese medio.</p></div></aside></div>
   <div class="dialog-backdrop" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="dialog" role="dialog" aria-modal="true" aria-label="Detalle del sabor"><button class="close" onclick="closeDetail()" aria-label="Cerrar">×</button><div id="detailBody"></div></div></div>
+  <div class="dialog-backdrop" id="payModal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Pago por transferencia" style="width:min(480px,100%)"><div id="payBody" class="pay-box"></div></div></div>
   <div class="dialog-backdrop" id="adultModal" onclick="if(event.target===this)closeAdult(false)"><div class="dialog" role="dialog" aria-modal="true" aria-label="Verificación de edad" style="width:min(440px,100%)"><div class="adult-box"><h3>⚠️ Contiene alcohol</h3><p>Advertencia: Este producto contiene alcohol (Baileys). No apto para menores de edad. Consumo exclusivo para mayores de 18 años.</p><div class="adult-actions"><button class="primary" onclick="closeAdult(true)">Soy mayor de 18 años</button><button class="ghost" onclick="closeAdult(false)">Cancelar</button></div></div></div></div>
   <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.38 4 15.02c0 2.12.55 4.19 1.6 6.02L4 29l8.12-1.57a12.02 12.02 0 0 0 3.92.66C22.68 28.09 28 22.7 28 16.06 28 9.4 22.7 3 16.04 3Zm0 22.06c-1.2 0-2.38-.32-3.4-.93l-.5-.3-4.82.93.97-4.7-.33-.52a10 10 0 0 1-1.54-5.3C6.4 9.7 10.7 5.4 16.04 5.4c5.27 0 9.56 4.3 9.56 9.62 0 5.3-4.3 10.04-9.56 10.04Zm5.24-7.53c-.29-.14-1.7-.84-1.96-.94-.26-.1-.46-.14-.65.15-.19.29-.74.94-.9 1.13-.17.19-.34.22-.62.07-.29-.14-1.22-.45-2.32-1.43-.86-.77-1.44-1.7-1.6-1.99-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.65-1.56-.89-2.14-.24-.56-.48-.48-.65-.49h-.55c-.19 0-.5.07-.77.36-.26.29-1 .98-1 2.4 0 1.4 1.03 2.77 1.17 2.96.14.19 2.02 3.08 4.9 4.32.68.3 1.22.47 1.63.6.69.22 1.31.19 1.8.11.55-.08 1.7-.7 1.94-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.19-.55-.33Z"/></svg></a>
   <button class="cartbar" id="cartBar" onclick="openCart()" aria-label="Ver mi pedido"><span>Ver mi pedido <b id="barCount">0</b></span><span id="barTotal">$0</span></button>
@@ -166,6 +177,9 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       // Datos para pagar por transferencia. Vacío = "te enviamos los datos por WhatsApp".
       // Ej: 'Nequi: 312 559 6282\nA nombre de: GUANABOOM'
       transferInfo: '',
+      payBank: 'Nubank',   // Se editan desde el admin > Tienda (llave o número para recibir pagos)
+      payKey: '@TDL219',
+      payHolder: 'Celemar Cortes',
       // Adicionales con precio propio (el servidor no los valida: se cobran y confirman por WhatsApp). ¡AJUSTA PRECIOS!
       extras: [
         {id:'x1',name:'Salsa extra',price:1500},
@@ -233,6 +247,9 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
         case 'hours': if(v&&typeof v==='object')CONFIG.hours=v; break;
         case 'promo_text': CONFIG.promoText=String(v||''); break;
         case 'transfer_info': CONFIG.transferInfo=String(v||''); break;
+        case 'pay_bank': CONFIG.payBank=String(v||'Nubank'); break;
+        case 'pay_key': if(String(v||'').trim())CONFIG.payKey=String(v).trim(); break;
+        case 'pay_holder': if(String(v||'').trim())CONFIG.payHolder=String(v).trim(); break;
         case 'sold_out_ids': CONFIG.soldOutIds=(Array.isArray(v)?v:[]).map(Number).filter(Number.isFinite); break;
         case 'auto_soldout': CONFIG.autoSoldout=(v===true); break;
         case 'coverage': CONFIG.coverage=String(v||''); break;
@@ -446,7 +463,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       const v=$('payment').value;
       $('cashField').style.display=v==='Efectivo'?'grid':'none';
       const ti=$('transferInfo');
-      if(v==='Transferencia'){ti.style.display='block';ti.textContent=CONFIG.transferInfo||'Te enviamos los datos para transferir por WhatsApp cuando confirmemos tu pedido.';}else ti.style.display='none';
+      if(v==='Transferencia'){ti.style.display='block';ti.textContent=(CONFIG.payKey?`💳 Al confirmar te mostramos los datos de ${CONFIG.payBank||'pago'} para copiar y el valor exacto a pagar.`+(CONFIG.transferInfo?'\n':''):'')+(CONFIG.transferInfo||(CONFIG.payKey?'':'Te enviamos los datos para transferir por WhatsApp cuando confirmemos tu pedido.'));}else ti.style.display='none';
       if(save)saveState();
     }
     function openCart(){$('cartModal').classList.add('open');document.body.classList.add('drawer-open');document.body.style.overflow='hidden';updateCart()}
@@ -474,7 +491,8 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       if(!sched){alert('Elige la hora a la que quieres tu pedido.');$('whenTime').focus();return;}
 
       const button=document.querySelector('#checkout .primary');
-      const whatsappWindow=!WHATSAPP_NUMBER.includes('X')?window.open('about:blank','_blank'):null;
+      const usePay=payment==='Transferencia'&&Boolean(CONFIG.payKey)&&!WHATSAPP_NUMBER.includes('X');
+      const whatsappWindow=(!WHATSAPP_NUMBER.includes('X')&&!usePay)?window.open('about:blank','_blank'):null;
       button.disabled=true;button.textContent='Guardando pedido...';
       try{
         const t=computeTotals();
@@ -513,6 +531,14 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
         lastOrder=order.order_number;
         lastItems=cart.map(x=>({id:x.id,variant:x.variant,qty:x.qty}));
         if($('trackInput'))$('trackInput').value=lastOrder;
+        if(usePay){
+          cart=[];extrasQty={};
+          $('notes').value='';$('cashWith').value='';
+          updateCart();
+          closeCart();
+          openPayModal({order:order.order_number,amount:toPay,pending:t.delivery.pending,msg});
+          return;
+        }
         if(WHATSAPP_NUMBER.includes('X')){
           alert(`¡Pedido guardado! Tu número de pedido es ${order.order_number}. Falta configurar el WhatsApp de GUANABOOM para abrir la conversación.`);
         }else{
@@ -535,6 +561,58 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
     }
 
     // ================================================================
+    //  PAGO POR TRANSFERENCIA (Nubank): datos para copiar + aviso "ya pagué"
+    // ================================================================
+    let payState=null;
+    function copyText(txt,btn){
+      const ok=()=>{if(!btn)return;const old=btn.textContent;btn.textContent='¡Copiado!';setTimeout(()=>{btn.textContent=old;},1400);};
+      try{
+        if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,()=>fallback());return;}
+      }catch(e){}
+      fallback();
+      function fallback(){
+        const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');ok();}catch(e){}
+        ta.remove();
+      }
+    }
+    function openPayModal(info){
+      payState=info;
+      const bank=esc(CONFIG.payBank||'Nubank');
+      const row=(label,val,copy)=>`<div class="pay-row"><div><small>${label}</small><b>${esc(val)}</b></div>${copy?`<button type="button" class="pay-copy" data-copy="${esc(copy)}">Copiar</button>`:''}</div>`;
+      $('payBody').innerHTML=
+        `<h3>💳 Paga tu pedido ${esc(info.order)}</h3>`+
+        `<div class="pay-amount"><span>${money(info.amount)}</span><button type="button" class="pay-copy" data-copy="${Math.round(info.amount)}">Copiar</button></div>`+
+        (info.pending?`<p class="pay-note">Este valor no incluye el domicilio: te confirmamos cuánto es por WhatsApp.</p>`:'')+
+        row(`Banco`,CONFIG.payBank||'Nubank')+
+        row(`Llave o número para transferir`,CONFIG.payKey,CONFIG.payKey)+
+        (CONFIG.payHolder?row('A nombre de',CONFIG.payHolder):'')+
+        row('Código de tu pedido (ponlo en la descripción)',info.order,info.order)+
+        `<img class="pay-qr" src="imagenes/qr-pago.png" alt="Código QR para pagar" onerror="this.remove()"/>`+
+        (CONFIG.transferInfo?`<p class="pay-note">${esc(CONFIG.transferInfo)}</p>`:'')+
+        `<ol class="pay-steps"><li>Abre tu app y transfiere el <b>valor exacto</b>.</li><li>Escribe <b>${esc(info.order)}</b> en la descripción o mensaje.</li><li>Pulsa <b>"Ya hice el pago"</b> y envíanos el comprobante por WhatsApp.</li></ol>`+
+        `<button type="button" class="primary full" onclick="payDone(true)">✅ Ya hice el pago</button>`+
+        `<button type="button" class="ghost full" onclick="payDone(false)">Pagaré después</button>`+
+        `<p class="pay-note">Tu pedido ya quedó registrado. Lo confirmamos cuando verifiquemos el pago en ${bank}.</p>`;
+      $('payBody').querySelectorAll('.pay-copy').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,b)));
+      $('payModal').classList.add('open');document.body.style.overflow='hidden';
+    }
+    async function payDone(paid){
+      const st=payState;if(!st)return;
+      let msg=st.msg;
+      if(paid){
+        try{await supabaseClient.rpc('report_customer_payment',{p_order_number:st.order,p_reference:`Monto ${Math.round(st.amount)}`});}catch(e){console.warn('No se pudo avisar el pago:',e);}
+        msg+=`\n💳 *PAGO:* Ya hice la transferencia a ${CONFIG.payBank||'Nubank'} por ${money(st.amount)}. Referencia: ${st.order}. Te envío el comprobante por aquí.`;
+      }else{
+        msg+=`\n💳 Pagaré por transferencia en un momento; te aviso cuando lo haga.`;
+      }
+      $('payModal').classList.remove('open');document.body.style.overflow='';
+      payState=null;
+      const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const w=window.open(url,'_blank');if(!w)window.location.href=url;
+    }
+
+    // ================================================================
     //  SEGUIMIENTO DE PEDIDO
     // ================================================================
     async function trackOrder(){
@@ -554,7 +632,10 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
         };
         const dmap={preparing:'👩‍🍳 ¡Tu pedido está confirmado y lo estamos preparando!',on_the_way:'🛵 ¡Tu pedido va en camino! Prepárate para recibirlo.',delivered:'🎉 ¡Entregado! Gracias por pedir en GUANABOOM, ¡que lo disfrutes!'};
         const r=(row.status==='confirmed'&&dmap[row.delivery_status])?['confirmed',dmap[row.delivery_status]]:(map[row.status]||['info',`Estado de tu pedido: ${row.status}`]);
-        show(r[0],r[1]);
+        let txt=r[1];
+        if(row.payment_status==='verified')txt+=' 💚 Tu pago ya fue verificado.';
+        else if(row.payment_status==='reported')txt+=' 💳 Recibimos tu aviso de pago; lo estamos verificando.';
+        show(r[0],txt);
       }catch(e){
         console.warn('Seguimiento no disponible:',e);
         show('info','El seguimiento automático aún no está disponible. Escríbenos por WhatsApp con tu número de pedido y te contamos cómo va.');
@@ -575,7 +656,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       document.querySelectorAll('.step-card,.story-visual,.story-copy,.trust-item,.contact .wrap,.cta-panel').forEach(el=>el.classList.add('reveal'));
       observeReveal();
     }
-    $('waFloat').href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola GUANABOOM! 🍈 Quiero hacer una consulta.')}`;
+    $('waFloat').href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola GUANABOOM! 🍈 Quiero hacer un pedido.')}`;
     $('year').textContent=new Date().getFullYear();
 
     async function shareSite(){
@@ -603,6 +684,5 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
     });
 
   </script>
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>

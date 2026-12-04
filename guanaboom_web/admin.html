@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#24522b">
 <link rel="manifest" href="manifest-admin.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="web-icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GUANABOOM | Contabilidad</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -142,6 +142,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
       <p class="small-note">Los pedidos nuevos quedan pendientes. Solo al confirmar aquí se crea la venta pagada y se descuenta el inventario. Confirma únicamente después de verificar el pago con el cliente.</p>
       <div class="filter-actions">
         <button type="button" class="primary" id="refreshOrders">Actualizar pedidos</button>
+        <button type="button" class="secondary" id="enableNotifs">🔔 Activar avisos en este dispositivo</button>
         <label class="filter-field" style="min-width:190px">Estado
           <select id="orderStatusFilter">
             <option value="pending">Pendientes</option>
@@ -151,6 +152,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
           </select>
         </label>
       </div>
+      <p id="payVerifyNote" class="small-note" style="font-weight:700"></p>
       <div class="table-wrap">
         <table class="table-compact">
           <thead><tr><th>Fecha</th><th>Número</th><th>Cliente / entrega</th><th>Detalle</th><th>Total</th><th>Pago indicado</th><th>Estado / acciones</th></tr></thead>
@@ -216,6 +218,9 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
           <div class="field"><label for="stCoverage">Cobertura</label><input id="stCoverage" maxlength="80" placeholder="Neiva, Huila"></div>
           <div class="field" style="grid-column:1/-1"><label for="stPromo">Texto de promoción (aparece arriba en la página)</label><input id="stPromo" maxlength="80" placeholder="Ej: 2x1 los martes. Vacío = ninguna"></div>
           <div class="field" style="grid-column:1/-1"><label for="stTransfer">Datos para pago por transferencia (los ve el cliente)</label><textarea id="stTransfer" rows="2" maxlength="300" placeholder="Ej: Nequi 312 559 6282 · A nombre de GUANABOOM"></textarea></div>
+          <div class="field"><label for="stPayKey">Nubank: llave Bre-B o número para recibir pagos</label><input id="stPayKey" maxlength="60" placeholder="Lo que el cliente debe copiar para transferirte"></div>
+          <div class="field"><label for="stPayHolder">Nombre del titular de la cuenta</label><input id="stPayHolder" maxlength="60" placeholder="Ej: Luis Guzmán"></div>
+          <p class="small-note" style="grid-column:1/-1;margin:0">Si llenas la llave, al elegir "Transferencia" el cliente ve una pantalla de pago con el valor exacto y botones para copiar. Si tienes el código QR de tu llave, guárdalo como <b>imagenes/qr-pago.png</b> y aparecerá solo. Déjala vacía para el modo anterior.</p>
         </div>
         <h4 style="margin:18px 0 8px">Productos agotados</h4>
         <p class="small-note" style="margin-top:0">Marca los sabores que se acabaron: en la página aparecen como "Agotado" y no se pueden pedir.</p>
@@ -722,12 +727,12 @@ async function loadCustomerOrders() {
     const status = document.getElementById("orderStatusFilter").value;
     let query = supabaseClient
       .from("customer_orders")
-      .select("id,order_number,customer_name,delivery_address,payment_method,notes,total,status,created_at,delivery_status,customer_order_items(product_name,quantity,unit_price)")
+      .select("id,order_number,customer_name,delivery_address,payment_method,notes,total,status,created_at,delivery_status,payment_status,payment_reference,payment_reported_at,customer_order_items(product_name,quantity,unit_price)")
       .order("created_at", { ascending: false })
       .limit(250);
     if (status !== "all") query = query.eq("status", status);
     let { data, error } = await query;
-    if (error && /delivery_status/i.test(error.message || "")) {
+    if (error && /delivery_status|payment_status|payment_reference|payment_reported_at/i.test(error.message || "")) {
       let q2 = supabaseClient.from("customer_orders")
         .select("id,order_number,customer_name,delivery_address,payment_method,notes,total,status,created_at,customer_order_items(product_name,quantity,unit_price)")
         .order("created_at", { ascending: false }).limit(250);
@@ -735,6 +740,7 @@ async function loadCustomerOrders() {
       ({ data, error } = await q2);
     }
     if (error) throw error;
+    updatePayVerifyNote(data || []);
     body.innerHTML = "";
     (data || []).forEach(order => {
       const row = document.createElement("tr");
@@ -782,7 +788,7 @@ async function loadCustomerOrders() {
         confirmButton.textContent = "Confirmar y registrar venta";
         confirmButton.addEventListener("click", async () => {
           const accepted = confirm(
-            `Vas a registrar ${order.order_number} como VENTA PAGADA por ${money(order.total)} y descontar el inventario.\n\n¿Ya verificaste el pago y la disponibilidad?`
+            `Vas a registrar ${order.order_number} como VENTA PAGADA por ${money(order.total)} y descontar el inventario.\n\n${/transfer/i.test(order.payment_method || "") && order.payment_status !== "verified" ? "⚠️ Es un pedido por TRANSFERENCIA y su pago aún NO está marcado como recibido.\n\n" : ""}¿Ya verificaste el pago y la disponibilidad?`
           );
           if (!accepted) return;
           confirmButton.disabled = true;
@@ -927,6 +933,12 @@ function renderSalesHistory(sales) {
     detailButton.textContent = "Ver detalle";
     detailButton.addEventListener("click", () => verDetalleVenta(sale.id));
     actionCell.appendChild(detailButton);
+    const printSaleButton = document.createElement("button");
+    printSaleButton.type = "button";
+    printSaleButton.className = "action-button";
+    printSaleButton.textContent = "Imprimir ticket";
+    printSaleButton.addEventListener("click", () => printSaleTicket(sale));
+    actionCell.appendChild(printSaleButton);
 
     if (sale.status === "paid") {
       const cancelButton = document.createElement("button");
@@ -1634,6 +1646,8 @@ async function loadStoreSettings() {
     document.getElementById("stCoverage").value = s.coverage || "";
     document.getElementById("stPromo").value = s.promo_text || "";
     document.getElementById("stTransfer").value = s.transfer_info || "";
+    document.getElementById("stPayKey").value = s.pay_key || "";
+    document.getElementById("stPayHolder").value = s.pay_holder || "";
     const hours = (s.hours && typeof s.hours === "object") ? s.hours : {};
     for (let i = 0; i < 7; i++) {
       const h = hours[String(i)];
@@ -1686,6 +1700,9 @@ async function saveStoreSettings(overrideOpen) {
       { key: "coverage", value: document.getElementById("stCoverage").value.trim() },
       { key: "promo_text", value: document.getElementById("stPromo").value.trim() },
       { key: "transfer_info", value: document.getElementById("stTransfer").value.trim() },
+      { key: "pay_key", value: document.getElementById("stPayKey").value.trim() },
+      { key: "pay_holder", value: document.getElementById("stPayHolder").value.trim() },
+      { key: "pay_bank", value: "Nubank" },
       { key: "hours", value: hours },
       { key: "sold_out_ids", value: soldIds },
       { key: "auto_soldout", value: autoSold },
@@ -2039,6 +2056,7 @@ function printOrderTicket(order) {
   w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
 }
 function addOrderExtras(order, action, message) {
+  addPaymentControls(order, action);
   const wrap = document.createElement("div"); wrap.style.marginTop = "6px";
   const phone = phoneFromNotes(order.notes);
   if (phone) {
@@ -2296,7 +2314,7 @@ async function unlockAlertAudio() {
 function playAlertTone(kind = "order") {
   if (!soundAlertsEnabled || !alertAudioContext || alertAudioContext.state !== "running") return;
   const now = alertAudioContext.currentTime;
-  const notes = kind === "stock" ? [660, 520] : [880, 1046];
+  const notes = kind === "stock" ? [660, 520] : kind === "payment" ? [784, 988, 1319] : [880, 1046];
   notes.forEach((frequency, index) => {
     const oscillator = alertAudioContext.createOscillator();
     const gain = alertAudioContext.createGain();
@@ -2558,9 +2576,108 @@ document.getElementById("ingredientLossForm").addEventListener("submit", async e
     setMessage(msg, "Error: " + err.message, "error");
   } finally { btn.disabled = false; }
 });
+
+// =========================================
+// TICKET DE VENTA, PAGO POR TRANSFERENCIA Y AVISOS
+// =========================================
+async function printSaleTicket(sale) {
+  const w = window.open("", "_blank", "width=380,height=640");
+  if (!w) { alert("Permite las ventanas emergentes para imprimir."); return; }
+  w.document.write("<p style='font-family:Arial;padding:16px'>Preparando ticket...</p>");
+  try {
+    const { data: items, error: itemError } = await supabaseClient.from("sale_items").select("quantity, unit_price, subtotal, products(name)").eq("sale_id", sale.id);
+    if (itemError) throw itemError;
+    const { data: payments, error: payError } = await supabaseClient.from("payments").select("method, amount").eq("sale_id", sale.id);
+    if (payError) throw payError;
+    const lines = (items || []).map(i => "<tr><td>" + escapeHtml(i.quantity) + " ×</td><td>" + escapeHtml((i.products && i.products.name) || "Producto") + "</td><td style='text-align:right'>" + escapeHtml(money(i.subtotal != null ? i.subtotal : Number(i.unit_price) * Number(i.quantity))) + "</td></tr>").join("");
+    const pays = (payments || []).map(p => "<div>" + escapeHtml(p.method) + ": " + escapeHtml(money(p.amount)) + "</div>").join("");
+    const cancelled = sale.status === "cancelled";
+    w.document.open();
+    w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Ticket " + escapeHtml(sale.sale_number || sale.id) + "</title><style>body{font-family:Arial,sans-serif;width:300px;margin:8px auto;font-size:13px;color:#000}h1{font-size:18px;text-align:center;margin:4px 0}table{width:100%;border-collapse:collapse}td{padding:3px 0;vertical-align:top}hr{border:0;border-top:1px dashed #000;margin:8px 0}.t{font-size:16px;font-weight:bold;text-align:right}.c{text-align:center}.x{text-align:center;font-weight:bold;border:2px solid #000;padding:4px;margin:6px 0}</style></head><body>" +
+      "<h1>GUANABOOM</h1><div class='c'>Recibo de venta " + escapeHtml(sale.sale_number || sale.id) + "<br>" + escapeHtml(new Date(sale.created_at).toLocaleString("es-CO")) + "</div>" +
+      (cancelled ? "<div class='x'>VENTA ANULADA</div>" : "") +
+      "<hr><table>" + (lines || "<tr><td>Sin detalle</td></tr>") + "</table><hr>" + pays +
+      "<div class='t'>Total: " + escapeHtml(money(sale.total)) + "</div><hr><div class='c'>¡Gracias por tu compra!<br>¡Un BOOM de sabor!</div></body></html>");
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  } catch (error) {
+    w.document.open(); w.document.write("<p style='font-family:Arial;padding:16px'>No se pudo preparar el ticket: " + escapeHtml(error.message || error) + "</p>"); w.document.close();
+  }
+}
+
+function declaredAmount(order) {
+  const m = /Monto (\d+)/.exec(order.payment_reference || "");
+  return m ? Number(m[1]) : null;
+}
+function updatePayVerifyNote(orders) {
+  const el = document.getElementById("payVerifyNote"); if (!el) return;
+  const n = orders.filter(o => o.payment_status === "reported").length;
+  el.textContent = n ? "💰 " + n + (n === 1 ? " pedido dice que ya pagó" : " pedidos dicen que ya pagaron") + ": revisa Nubank y pulsa \"Marcar pago recibido\"." : "";
+  el.style.color = n ? "#9a5b00" : "";
+}
+async function setPaymentStatus(order, status) {
+  try {
+    const { error } = await supabaseClient.rpc("admin_set_payment_status", { p_order_id: String(order.id), p_status: status });
+    if (error) throw error;
+    await loadCustomerOrders();
+  } catch (error) {
+    alert("No se pudo actualizar el pago: " + (error.message || error) + "\n\n¿Ya corriste GUANABOOM_mejoras_v5.sql en Supabase?");
+  }
+}
+function addPaymentControls(order, action) {
+  const isTransfer = /transfer|nubank|bre-?b/i.test(order.payment_method || "");
+  if (order.status === "rejected" || (!isTransfer && !order.payment_status)) return;
+  const box = document.createElement("div"); box.style.cssText = "margin-top:8px;padding:8px;border-radius:10px;font-size:13px;line-height:1.4";
+  const label = document.createElement("div"); label.style.fontWeight = "700";
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "action-button"; btn.style.marginTop = "6px";
+  if (order.payment_status === "verified") {
+    box.style.background = "#e6f4e6"; label.textContent = "✅ Pago verificado";
+    btn.textContent = "Deshacer"; btn.addEventListener("click", () => setPaymentStatus(order, "none"));
+  } else if (order.payment_status === "reported") {
+    const amount = declaredAmount(order);
+    box.style.background = "#fff3d6";
+    label.textContent = "💳 El cliente dice que YA PAGÓ" + (amount ? " " + money(amount) : "") + ". Revisa Nubank (código " + order.order_number + ").";
+    btn.textContent = "Marcar pago recibido ✓"; btn.addEventListener("click", () => setPaymentStatus(order, "verified"));
+  } else {
+    box.style.background = "#eef1ea"; label.textContent = "⏳ Esperando pago por transferencia";
+    btn.textContent = "Marcar pago recibido ✓"; btn.addEventListener("click", () => setPaymentStatus(order, "verified"));
+  }
+  box.append(label, btn); action.appendChild(box);
+}
+
+function browserNotify(title, body) {
+  try {
+    if ("Notification" in window && Notification.permission === "granted") new Notification(title, { body, icon: "web-icon-192.png" });
+  } catch (e) { /* algunos navegadores solo permiten avisos desde el service worker */ }
+}
+const _showOperationalAlertBase = showOperationalAlert;
+showOperationalAlert = function (title, message, kind) { _showOperationalAlertBase(title, message, kind); browserNotify(title, message); };
+document.getElementById("enableNotifs").addEventListener("click", async event => {
+  const btn = event.currentTarget;
+  if (!("Notification" in window)) { alert("Este navegador no permite avisos."); return; }
+  const result = await Notification.requestPermission();
+  btn.textContent = result === "granted" ? "🔔 Avisos activados" : "🔕 Avisos bloqueados (cámbialo en el candado del navegador)";
+});
+let knownReportedIds = null;
+const _pollOrdersBeforePay = pollForNewWebOrders;
+pollForNewWebOrders = async function () {
+  await _pollOrdersBeforePay();
+  try {
+    const { data, error } = await supabaseClient.from("customer_orders").select("id,order_number,total,payment_status,payment_reference").eq("payment_status", "reported").limit(50);
+    if (error) return; // todavía no corriste el SQL v5
+    const rows = data || [];
+    const ids = new Set(rows.map(o => String(o.id)));
+    if (knownReportedIds === null) { knownReportedIds = ids; return; }
+    const fresh = rows.filter(o => !knownReportedIds.has(String(o.id)));
+    knownReportedIds = ids;
+    if (fresh.length) {
+      const o = fresh[0], amount = declaredAmount(o) || Number(o.total || 0);
+      showOperationalAlert("💰 Pago reportado", fresh.length === 1 ? o.order_number + " dice que ya pagó " + money(amount) + ". Verifica en Nubank y márcalo como recibido." : fresh.length + " pedidos dicen que ya pagaron. Verifica en Nubank.", "payment");
+      loadCustomerOrders().catch(() => {});
+    }
+  } catch (e) { console.warn("Aviso de pagos:", e); }
+};
 </script>
 
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>
  // FIN
