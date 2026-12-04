@@ -1,0 +1,15 @@
+{
+  "name": "GUANABOOM Contabilidad",
+  "short_name": "GB Admin",
+  "description": "Panel administrativo de GUANABOOM",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7e6",
+  "theme_color": "#24522b",
+  "lang": "es-CO",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
