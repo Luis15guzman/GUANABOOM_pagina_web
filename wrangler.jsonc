@@ -1,0 +1,7 @@
+{
+  "name": "guanaboom",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./guanaboom_web"
+  }
+}
