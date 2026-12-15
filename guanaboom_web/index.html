@@ -89,11 +89,11 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
 .pay-note{margin:0;font-size:12px;line-height:1.5;color:#41563f;white-space:pre-line}
 .pay-qr{display:block;margin:0 auto;width:100%;max-width:270px;border-radius:14px}
 .pay-box .ghost{width:100%;padding:12px;border-radius:999px;border:2px solid var(--forest);background:transparent;color:var(--forest);font-weight:800;font-family:inherit;font-size:15px;cursor:pointer}
-</style>
+.kiosk-card{display:block;width:fit-content;max-width:92%;margin:0 auto 22px;padding:14px 20px;border-radius:18px;background:rgba(31,107,58,.08);border:1px solid rgba(31,107,58,.3);color:inherit;font-weight:600;line-height:1.6;text-align:center}.kiosk-card a{color:inherit;text-decoration:underline;font-weight:800}</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="announcement">NEIVA, HUILA · <b>¡MÁS FRUTA, MÁS SABOR, MÁS BOOM!</b> · SÓLO DOMICILIOS<span id="promoBar"></span><span id="storeStatus"></span></div>
+  <div class="announcement">NEIVA, HUILA · <b>¡MÁS FRUTA, MÁS SABOR, MÁS BOOM!</b> · <span id="onlyA">SÓLO DOMICILIOS</span><span id="promoBar"></span><span id="storeStatus"></span></div>
   <header class="site-header"><div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="GUANABOOM inicio"><img src="logo-guanaboom.png" alt="GUANABOOM" /></a>
     <nav class="nav-links" aria-label="Navegación principal"><a href="#menu">La carta</a><a href="#marca">Nuestra esencia</a><a href="#pedidos">Cómo pedir</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
@@ -103,7 +103,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
     <section class="hero" id="inicio"><div class="wrap"><div class="hero-panel">
       <div class="hero-copy"><span class="pill">🍈 El antojo más tropical</span><h1>NO ES UN<br/>GRANIZADO.<br/><span>ES UN BOOM.</span></h1><p>La guanábana se transforma en una experiencia fría, cremosa y llena de toppings. Encuentra tu sabor favorito y déjate sorprender.</p>
         <div class="hero-buttons"><a class="btn-lime" href="#menu">EXPLORAR SABORES&nbsp; ↗</a><a class="btn-ghost" href="#pedidos">Cómo funciona</a></div>
-        <div class="hero-meta"><span>✦ Preparado al momento</span><span>✦ Presentación 16 oz</span><span>✦ Sólo domicilios</span><span id="heroStatus"></span></div>
+        <div class="hero-meta"><span>✦ Preparado al momento</span><span>✦ Presentación 16 oz</span><span id="onlyB">✦ Sólo domicilios</span><span id="heroStatus"></span></div>
       </div>
       <div class="hero-art"><div class="orbit"></div><img src="logo-guanaboom-fruta.png" alt="GUANABOOM, sabor tropical"/><div class="hero-sticker">MÁS FRUTA<br/>MÁS SABOR<br/>MÁS BOOM</div></div>
     </div></div></section>
@@ -119,7 +119,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
     </div></section>
     <section class="faq section" id="preguntas"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">Resolvemos tus dudas</div><h2>PREGUNTAS FRECUENTES</h2></div></div>
       <div class="faq-list">
-        <details><summary>¿Tienen local para ir a comprar?</summary><p>No. GUANABOOM es <b>sólo domicilios</b>: pides desde esta página o por WhatsApp y te lo llevamos.</p></details>
+        <details id="faqLocal"><summary>¿Tienen local para ir a comprar?</summary><p>No. GUANABOOM es <b>sólo domicilios</b>: pides desde esta página o por WhatsApp y te lo llevamos.</p></details>
         <details><summary>¿Cuánto cuesta el domicilio y a dónde llegan?</summary><p id="faqDelivery">El valor depende de tu zona y te lo confirmamos por WhatsApp.</p></details>
         <details><summary>¿Cuál es el horario de atención?</summary><p id="faqHours">Consulta arriba si estamos abiertos ahora. Fuera de horario puedes dejar tu pedido y lo atendemos al abrir.</p></details>
         <details><summary>¿De qué tamaño son los granizados?</summary><p>Todos nuestros granizados se sirven en vaso de <b>16 oz</b>, cremosos y preparados al momento.</p></details>
@@ -131,7 +131,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       </div></div></section>
     <section class="contact" id="contacto"><div class="wrap"><img class="toucan" src="imagenes/un-boom-de-sabor.png" alt="¡Un BOOM de sabor!" width="900" height="596" loading="lazy"><h2>¡EL ANTOJO NO ESPERA!</h2><span class="contact-follow">SÍGUENOS EN REDES SOCIALES</span>
       <div class="contact-links"><a class="contact-link" href="https://www.instagram.com/guana.boom" target="_blank" rel="noopener"><img src="imagenes/instagram.png" alt="Instagram" width="46" height="46" loading="lazy">@guana.boom</a><a class="contact-link" href="https://www.tiktok.com/@guana.boom" target="_blank" rel="noopener"><img src="imagenes/tiktok.png" alt="TikTok" width="46" height="46" loading="lazy">@guana.boom</a><a class="contact-link" href="https://wa.me/573125596282" target="_blank" rel="noopener"><i>✆</i>312 559 6282</a></div>
-      <span class="contact-only">¡SÓLO DOMICILIOS!</span><br><button type="button" class="share-btn" onclick="shareSite()">Compartir GUANABOOM ↗</button></div></section>
+      <span class="contact-only" id="onlyC">¡SÓLO DOMICILIOS!</span><br><button type="button" class="share-btn" onclick="shareSite()">Compartir GUANABOOM ↗</button></div></section>
     <section class="final-cta"><div class="wrap"><div class="cta-panel"><div><h2>¿LISTO PARA EL BOOM?</h2><p>Elige tu combinación favorita. Nosotros ponemos el sabor.</p></div><button class="nav-order" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">QUIERO MI GUANABOOM ↗</button><img class="cta-toucan" src="imagenes/un-boom-de-sabor.png" alt="" aria-hidden="true" loading="lazy"></div></div></section>
   </main>
   <footer><div class="wrap"><div class="footer-main"><div class="footer-brand"><img src="logo-guanaboom.png" alt="GUANABOOM"/><p>¡Un BOOM de sabor! · Granizados y postres fríos</p></div><div class="footer-links"><a href="#menu">La carta</a><a href="#marca">Nuestra esencia</a><a href="#pedidos">Cómo pedir</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://www.instagram.com/guana.boom" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@guana.boom" target="_blank" rel="noopener">TikTok</a></div></div><div class="copyright">© <span id="year"></span> GUANABOOM · Neiva, Huila, Colombia · Más fruta, más sabor, más BOOM.</div></div></footer>
@@ -169,6 +169,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       coverage: 'Neiva, Huila',
       // Zonas de domicilio con precio por barrio. Se manejan desde el admin > Tienda. Vacío = un solo valor (deliveryFee).
       zones: [],
+      kioskAddress:'', kioskHours:'', kioskMap:'',
       // Sabores agotados (ids de producto). Se manejan desde el admin > Tienda.
       soldOutIds: [],
       autoSoldout: false,
@@ -253,8 +254,30 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
         case 'sold_out_ids': CONFIG.soldOutIds=(Array.isArray(v)?v:[]).map(Number).filter(Number.isFinite); break;
         case 'auto_soldout': CONFIG.autoSoldout=(v===true); break;
         case 'coverage': CONFIG.coverage=String(v||''); break;
+        case 'kiosk_address': CONFIG.kioskAddress=String(v||'').trim(); break;
+        case 'kiosk_hours': CONFIG.kioskHours=String(v||'').trim(); break;
+        case 'kiosk_map': CONFIG.kioskMap=/^https:\/\//i.test(String(v||'').trim())?String(v).trim():''; break;
         case 'zones': CONFIG.zones=(Array.isArray(v)?v:[]).filter(z=>z&&z.name&&Number(z.fee)>=0).map((z,i)=>({id:'z'+(i+1),name:String(z.name),fee:Number(z.fee)})); break;
         case 'extras': if(Array.isArray(v))CONFIG.extras=v.filter(e=>e&&e.id&&e.name&&Number(e.price)>=0).map(e=>({id:String(e.id).replace(/[^a-zA-Z0-9_-]/g,''),name:String(e.name),price:Number(e.price)})); break;
+      }
+    }
+    function renderKiosk(){
+      const addr=CONFIG.kioskAddress; if(!addr)return;
+      const set=(id,t)=>{const el=document.getElementById(id); if(el)el.textContent=t;};
+      set('onlyA','DOMICILIOS Y PUNTO FÍSICO'); set('onlyB','✦ Domicilios y punto físico'); set('onlyC','¡DOMICILIOS Y PUNTO FÍSICO!');
+      const faq=document.querySelector('#faqLocal p');
+      if(faq){
+        faq.textContent='Sí. Nos encuentras en '+addr+(CONFIG.kioskHours?' ('+CONFIG.kioskHours+')':'')+'. También hacemos domicilios: pides desde esta página o por WhatsApp.';
+        if(CONFIG.kioskMap){faq.appendChild(document.createTextNode(' '));const a=document.createElement('a');a.href=CONFIG.kioskMap;a.target='_blank';a.rel='noopener';a.textContent='Cómo llegar';faq.appendChild(a);}
+      }
+      if(!document.getElementById('kioskCard')){
+        const host=document.querySelector('.contact-links'); if(!host)return;
+        const card=document.createElement('div'); card.id='kioskCard'; card.className='kiosk-card';
+        const b=document.createElement('b'); b.textContent='📍 Visítanos'; card.appendChild(b);
+        card.appendChild(document.createElement('br')); card.appendChild(document.createTextNode(addr));
+        if(CONFIG.kioskHours){card.appendChild(document.createElement('br'));card.appendChild(document.createTextNode('🕒 '+CONFIG.kioskHours));}
+        if(CONFIG.kioskMap){card.appendChild(document.createElement('br'));const a=document.createElement('a');a.href=CONFIG.kioskMap;a.target='_blank';a.rel='noopener';a.textContent='Cómo llegar ↗';card.appendChild(a);}
+        host.parentNode.insertBefore(card,host);
       }
     }
     async function loadSettings(){
@@ -262,7 +285,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
         const {data,error}=await supabaseClient.from('store_settings').select('key,value');
         if(error||!Array.isArray(data))return;
         data.forEach(r=>applySetting(r.key,r.value));
-      }catch(e){/* sin tabla de ajustes: se usan los valores de respaldo */}finally{settingsLoaded=true;}
+      }catch(e){/* sin tabla de ajustes: se usan los valores de respaldo */}finally{settingsLoaded=true;try{renderKiosk();}catch(e){}}
     }
     async function loadAvailability(){
       try{

@@ -170,6 +170,16 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
           <div class="field"><label for="quantity">Cantidad</label><input type="number" id="quantity" min="1" max="1000" value="1" required></div>
           <div class="field"><label for="paymentMethod">Método de pago</label><select id="paymentMethod" required><option value="Efectivo">Efectivo</option><option value="Nequi">Nequi</option><option value="NuBank">NuBank</option><option value="Daviplata">Daviplata</option><option value="Transferencia bancaria">Transferencia bancaria</option></select></div>
         </div>
+        <div class="sale-form" style="margin-top:8px">
+          <div class="field"><label for="saleChannel">Canal de la venta</label><select id="saleChannel"><option value="local">📍 Punto físico</option><option value="domicilio">🛵 Domicilio (WhatsApp o llamada)</option></select></div>
+          <div class="field" id="cashGivenField"><label for="cashGiven">Recibido en efectivo (opcional)</label><input type="number" id="cashGiven" min="0" step="500" placeholder="Ej. 50000"></div>
+        </div>
+        <div id="deliveryBox" class="sale-form hidden" style="margin-top:8px">
+          <div class="field"><label for="saleCustomer">Cliente</label><input id="saleCustomer" maxlength="80" placeholder="Nombre"></div>
+          <div class="field"><label for="salePhone">Teléfono</label><input id="salePhone" inputmode="tel" maxlength="20" placeholder="3001234567"></div>
+          <div class="field" style="grid-column:1/-1"><label for="saleAddress">Dirección</label><input id="saleAddress" maxlength="160" placeholder="Barrio, calle y referencia"></div>
+        </div>
+        <p id="changeNote" class="small-note" style="margin:8px 0;font-weight:600"></p>
         <div id="saleLines"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="secondary" type="button" id="addSaleLine">+ Agregar a la lista (varios productos)</button><button class="primary" type="submit" id="saveSale">Registrar venta</button></div>
         <p id="saleMessage" class="message" role="status"></p>
@@ -181,6 +191,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
       <div class="filters">
         <div class="filter-field"><label for="datePreset">Periodo</label><select id="datePreset"><option value="today">Hoy</option><option value="yesterday">Ayer</option><option value="7days">Últimos 7 días</option><option value="month">Este mes</option><option value="all">Todas las fechas</option><option value="custom">Personalizado</option></select></div>
         <div class="filter-field"><label for="statusFilter">Estado</label><select id="statusFilter"><option value="all">Todos</option><option value="paid">Pagadas</option><option value="cancelled">Anuladas</option></select></div>
+        <div class="filter-field"><label for="channelFilter">Canal</label><select id="channelFilter"><option value="">Todos</option><option value="local">📍 Punto físico</option><option value="domicilio">🛵 Domicilio</option><option value="web">🌐 Página web</option></select></div>
         <div class="filter-field"><label for="searchSale">Buscar número</label><input type="search" id="searchSale" placeholder="Ej. GB-179..." autocomplete="off"></div>
         <div class="filter-field hidden" id="customDates"><label>Rango personalizado</label><div class="date-range"><input type="date" id="dateFrom" aria-label="Desde"><input type="date" id="dateTo" aria-label="Hasta"></div></div>
       </div>
@@ -193,6 +204,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
       <div class="summary-strip">
         <span>Ventas encontradas: <strong id="filteredCount">0</strong></span>
         <span>Total cobrado (solo pagadas): <strong id="filteredRevenue">$0</strong></span>
+        <span id="channelSummary"></span>
       </div>
       <div class="table-wrap">
         <table>
@@ -232,6 +244,13 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
         <h4 style="margin:18px 0 8px">Domicilio por barrio o zona</h4>
         <p class="small-note" style="margin-top:0">Opcional. Un barrio por línea con este formato: <b>Barrio | precio</b>. Ejemplo: Centro | 3000. Pon 0 para domicilio gratis en ese barrio. Si lo dejas vacío, se usa un solo valor de domicilio para todos.</p>
         <textarea id="stZones" rows="5" placeholder="Centro | 3000&#10;Los Mártires | 4000"></textarea>
+        <h4 style="margin:18px 0 8px">📍 Punto físico</h4>
+        <p class="small-note" style="margin-top:0">Opcional. Cuando escribes la dirección, la página deja de decir "sólo domicilios", muestra tu punto y el botón "Cómo llegar". Si la dejas vacía, todo queda como antes.</p>
+        <div class="insumo-grid">
+          <div class="field"><label for="stKioskAddress">Dirección o ubicación</label><input id="stKioskAddress" maxlength="120" placeholder="Ej: Cra 5 #10-20, frente al parque"></div>
+          <div class="field"><label for="stKioskHours">Horario del punto</label><input id="stKioskHours" maxlength="80" placeholder="Ej: Lun a Sáb 3:00 pm - 9:00 pm"></div>
+          <div class="field" style="grid-column:1/-1"><label for="stKioskMap">Enlace de Google Maps (opcional)</label><input id="stKioskMap" maxlength="300" placeholder="https://maps.app.goo.gl/..."></div>
+        </div>
         <h4 style="margin:18px 0 8px">Horario de atención</h4>
         <div class="table-wrap"><table class="table-compact" style="min-width:420px"><thead><tr><th>Día</th><th>¿Atiende?</th><th>Abre</th><th>Cierra</th></tr></thead><tbody><tr><td><strong>Domingo</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn0" onchange="toggleHoursRow(0)"> Atiende</label></td><td><input type="time" id="hFrom0" value="12:00"></td><td><input type="time" id="hTo0" value="21:00"></td></tr><tr><td><strong>Lunes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn1" onchange="toggleHoursRow(1)"> Atiende</label></td><td><input type="time" id="hFrom1" value="12:00"></td><td><input type="time" id="hTo1" value="21:00"></td></tr><tr><td><strong>Martes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn2" onchange="toggleHoursRow(2)"> Atiende</label></td><td><input type="time" id="hFrom2" value="12:00"></td><td><input type="time" id="hTo2" value="21:00"></td></tr><tr><td><strong>Miércoles</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn3" onchange="toggleHoursRow(3)"> Atiende</label></td><td><input type="time" id="hFrom3" value="12:00"></td><td><input type="time" id="hTo3" value="21:00"></td></tr><tr><td><strong>Jueves</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn4" onchange="toggleHoursRow(4)"> Atiende</label></td><td><input type="time" id="hFrom4" value="12:00"></td><td><input type="time" id="hTo4" value="21:00"></td></tr><tr><td><strong>Viernes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn5" onchange="toggleHoursRow(5)"> Atiende</label></td><td><input type="time" id="hFrom5" value="12:00"></td><td><input type="time" id="hTo5" value="21:00"></td></tr><tr><td><strong>Sábado</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn6" onchange="toggleHoursRow(6)"> Atiende</label></td><td><input type="time" id="hFrom6" value="12:00"></td><td><input type="time" id="hTo6" value="21:00"></td></tr></tbody></table></div>
         <p class="small-note">Fuera de horario la página muestra "Cerrado" pero deja programar pedidos. Con "CERRADO" se bloquean los pedidos de inmediato. Hora de Colombia.</p>
@@ -403,7 +422,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
     <section class="panel section-anchor" id="caja">
       <h3>🧾 Cierre de caja</h3>
       <p class="small-note" style="margin-top:0">Compara lo que debería haber (ventas pagadas menos gastos de ese día, por método de pago) con lo que realmente contaste.</p>
-      <div class="filters" style="grid-template-columns:1fr 2fr"><div class="filter-field"><label for="cashDate">Fecha</label><input type="date" id="cashDate"></div><div class="filter-field"><label>&nbsp;</label><span id="cashSummary" class="subtle"></span></div></div>
+      <div class="filters" style="grid-template-columns:1fr 2fr"><div class="filter-field"><label for="cashDate">Fecha</label><input type="date" id="cashDate"></div><div class="filter-field"><label>&nbsp;</label><span id="cashSummary" class="subtle"></span><span id="cashChannels" class="subtle" style="display:block;margin-top:6px"></span></div></div>
       <div class="table-wrap"><table class="table-compact" style="min-width:640px"><thead><tr><th>Método</th><th>Ventas</th><th>Gastos</th><th>Debería haber</th><th>Lo que contaste</th><th>Diferencia</th></tr></thead><tbody id="cashBody"><tr><td colspan="6" class="empty">Cargando...</td></tr></tbody></table></div>
       <div id="cashTotalDiff" class="cash-total"></div>
       <div class="field"><label for="cashNotes">Observaciones (opcional)</label><textarea id="cashNotes" rows="2" maxlength="300" placeholder="Ej: faltaron 2.000 por un cambio mal dado"></textarea></div>
@@ -469,6 +488,15 @@ let isPasswordRecovery = new URLSearchParams(window.location.hash.slice(1)).get(
 let currentUser = null;
 let products = [];
 let visibleSales = [];
+let SALES_COLS = "id, sale_number, total, status, created_at, channel, notes";
+let channelColumnChecked = false;
+async function ensureChannelColumn() {
+  if (channelColumnChecked) return;
+  channelColumnChecked = true;
+  const { error } = await supabaseClient.from("sales").select("channel").limit(1);
+  if (error) SALES_COLS = "id, sale_number, total, status, created_at";
+}
+function channelLabel(c) { return c === "local" ? "📍 Punto físico" : c === "domicilio" ? "🛵 Domicilio" : c === "web" ? "🌐 Página web" : ""; }
 let isLoading = false;
 
 const money = value => Number(value || 0).toLocaleString("es-CO", {
@@ -861,13 +889,16 @@ async function fetchSalesForHistory() {
   let allRows = [];
   let offset = 0;
   const pageSize = 1000;
+  await ensureChannelColumn();
 
   while (true) {
     let query = supabaseClient
       .from("sales")
-      .select("id, sale_number, total, status, created_at")
+      .select(SALES_COLS)
       .order("created_at", { ascending: false })
       .range(offset, offset + pageSize - 1);
+    const channelValue = (document.getElementById("channelFilter") || {}).value || "";
+    if (channelValue && SALES_COLS.includes("channel")) query = query.eq("channel", channelValue);
     if (from) query = query.gte("created_at", from.toISOString());
     if (toExclusive) query = query.lt("created_at", toExclusive.toISOString());
     if (status !== "all") query = query.eq("status", status);
@@ -895,6 +926,12 @@ function renderSalesHistory(sales) {
   const totalPaid = paidSales.reduce((sum, sale) => sum + Number(sale.total || 0), 0);
   document.getElementById("filteredCount").textContent = String(sales.length);
   document.getElementById("filteredRevenue").textContent = money(totalPaid);
+  const chBox = document.getElementById("channelSummary");
+  if (chBox) {
+    const by = {};
+    paidSales.forEach(s => { if (s.channel) { by[s.channel] = by[s.channel] || { n: 0, t: 0 }; by[s.channel].n++; by[s.channel].t += Number(s.total || 0); } });
+    chBox.textContent = ["local", "domicilio", "web"].filter(c => by[c]).map(c => channelLabel(c) + ": " + money(by[c].t) + " (" + by[c].n + ")").join("  ·  ");
+  }
 
   if (!sales.length) {
     const row = document.createElement("tr");
@@ -922,6 +959,10 @@ function renderSalesHistory(sales) {
         cell.appendChild(badge);
       } else {
         cell.textContent = String(value);
+        if (index === 1 && sale.channel) {
+          const tag = document.createElement("small"); tag.style.cssText = "display:block;color:#5d6b60;margin-top:2px";
+          tag.textContent = channelLabel(sale.channel); cell.appendChild(tag);
+        }
       }
       row.appendChild(cell);
     });
@@ -1069,23 +1110,49 @@ document.getElementById("saleForm").addEventListener("submit", async event => {
       }
       lines = [{ id: productId, qty: quantity }];
     }
-    let total = 0;
-    const stamp = Date.now();
-    for (let i = 0; i < lines.length; i++) {
-      const { data, error } = await supabaseClient.rpc("admin_register_sale", {
-        p_product_id: lines[i].id,
-        p_quantity: lines[i].qty,
-        p_method: method,
-        p_sale_number: "GB-" + stamp + (lines.length > 1 ? "-" + (i + 1) : "")
-      });
-      if (error) throw new Error((lines.length > 1 ? "Línea " + (i + 1) + " de " + lines.length + ": " : "") + error.message + (i > 0 ? " (las líneas anteriores ya quedaron registradas)" : ""));
-      const result = Array.isArray(data) ? data[0] : data;
-      total += Number(result?.total || 0);
+    const channel = document.getElementById("saleChannel").value;
+    let notes = "";
+    if (channel === "domicilio") {
+      const cn = document.getElementById("saleCustomer").value.trim();
+      const ph = document.getElementById("salePhone").value.trim();
+      const ad = document.getElementById("saleAddress").value.trim();
+      if (!cn || !ad) throw new Error("Para un domicilio escribe al menos el nombre y la dirección del cliente.");
+      notes = [cn, ph && ("Tel: " + ph), ad].filter(Boolean).join(" | ");
     }
+    const expectedTotal = currentSaleTotal();
+    const given = Number(document.getElementById("cashGiven").value) || 0;
+    let total = 0, warn = "";
+    const stamp = Date.now();
+    const v2 = await supabaseClient.rpc("admin_register_sale_v2", {
+      p_items: lines.map(l => ({ product_id: l.id, quantity: l.qty })),
+      p_method: method, p_sale_number: "GB-" + stamp, p_channel: channel, p_notes: notes || null
+    });
+    if (!v2.error) {
+      const r = Array.isArray(v2.data) ? v2.data[0] : v2.data;
+      total = Number(r?.total || 0);
+    } else if (/admin_register_sale_v2|could not find the function|schema cache/i.test(v2.error.message || "")) {
+      // Respaldo: todavía no se corrió GUANABOOM_mejoras_v7_punto_fisico.sql en Supabase.
+      if (channel === "domicilio") throw new Error("Falta correr GUANABOOM_mejoras_v7_punto_fisico.sql en Supabase para registrar domicilios.");
+      for (let i = 0; i < lines.length; i++) {
+        const { data, error } = await supabaseClient.rpc("admin_register_sale", {
+          p_product_id: lines[i].id, p_quantity: lines[i].qty, p_method: method,
+          p_sale_number: "GB-" + stamp + (lines.length > 1 ? "-" + (i + 1) : "")
+        });
+        if (error) throw new Error((lines.length > 1 ? "Línea " + (i + 1) + " de " + lines.length + ": " : "") + error.message + (i > 0 ? " (las líneas anteriores ya quedaron registradas)" : ""));
+        const result = Array.isArray(data) ? data[0] : data;
+        total += Number(result?.total || 0);
+      }
+      warn = " (Falta correr el SQL v7 para guardar el canal.)";
+    } else {
+      throw new Error(v2.error.message);
+    }
+    const changeText = (method === "Efectivo" && given >= total && given > 0) ? " Cambio a devolver: " + money(given - total) + "." : "";
     saleLines = []; renderSaleLines();
-    setMessage(message, "¡Venta registrada correctamente! " + money(total) + ". Inventario actualizado.", "success");
+    setMessage(message, "¡Venta registrada correctamente! " + money(total) + "." + changeText + " Inventario actualizado." + warn, "success");
     document.getElementById("saleForm").reset();
+    document.getElementById("saleChannel").value = channel;
     document.getElementById("quantity").value = 1;
+    updateSaleExtras();
     await loadDashboard();
   } catch (error) {
     console.error("Error registrando venta:", error);
@@ -1115,6 +1182,7 @@ document.getElementById("searchSale").addEventListener("keydown", event => {
 document.getElementById("clearFilters").addEventListener("click", async () => {
   document.getElementById("datePreset").value = "today";
   document.getElementById("statusFilter").value = "all";
+  if (document.getElementById("channelFilter")) document.getElementById("channelFilter").value = "";
   document.getElementById("searchSale").value = "";
   document.getElementById("dateFrom").value = "";
   document.getElementById("dateTo").value = "";
@@ -1137,10 +1205,11 @@ document.getElementById("exportExcel").addEventListener("click", () => {
     Fecha: new Date(sale.created_at).toLocaleString("es-CO"),
     Numero: sale.sale_number || sale.id,
     Valor: Number(sale.total || 0),
-    Estado: sale.status === "paid" ? "Pagada" : sale.status === "cancelled" ? "Anulada" : sale.status
+    Estado: sale.status === "paid" ? "Pagada" : sale.status === "cancelled" ? "Anulada" : sale.status,
+    Canal: channelLabel(sale.channel).replace(/^\S+\s/, "") || ""
   }));
   const worksheet = XLSX.utils.json_to_sheet(rows);
-  worksheet["!cols"] = [{ wch: 22 }, { wch: 24 }, { wch: 16 }, { wch: 16 }];
+  worksheet["!cols"] = [{ wch: 22 }, { wch: 24 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Historial de ventas");
   const fileName = "GUANABOOM_ventas_" + new Date().toISOString().slice(0, 10) + ".xlsx";
@@ -1693,6 +1762,8 @@ async function saveStoreSettings(overrideOpen) {
     const soldIds = readSoldOutIds();
     const autoSold = document.getElementById("stAutoSold").checked;
     const now = new Date().toISOString();
+    const kioskMap = document.getElementById("stKioskMap").value.trim();
+    if (kioskMap && !/^https:\/\//i.test(kioskMap)) throw new Error("El enlace de Google Maps debe empezar por https://");
     const rows = [
       { key: "is_open", value: mode === "open" ? true : (mode === "closed" ? false : null) },
       { key: "delivery_fee", value: numOrNull("stFee") },
@@ -1707,7 +1778,10 @@ async function saveStoreSettings(overrideOpen) {
       { key: "sold_out_ids", value: soldIds },
       { key: "auto_soldout", value: autoSold },
       { key: "extras", value: extras },
-      { key: "zones", value: zones }
+      { key: "zones", value: zones },
+      { key: "kiosk_address", value: document.getElementById("stKioskAddress").value.trim() },
+      { key: "kiosk_hours", value: document.getElementById("stKioskHours").value.trim() },
+      { key: "kiosk_map", value: kioskMap }
     ].map(r => ({ ...r, updated_at: now }));
     const { error } = await supabaseClient.from("store_settings").upsert(rows, { onConflict: "key" });
     if (error) throw error;
@@ -2025,7 +2099,7 @@ function renderSaleLines() {
   if (saleLines.length) {
     const total = saleLines.reduce((s, l) => s + l.price * l.qty, 0);
     const p = document.createElement("p"); p.className = "small-note";
-    p.textContent = "Total de la lista: " + money(total) + ". Al registrar se usará esta lista (no el producto de arriba). Cada producto queda como una venta en el historial.";
+    p.textContent = "Total de la lista: " + money(total) + ". Al registrar se usará esta lista (no el producto de arriba). Todo se registra como una sola venta.";
     host.appendChild(p);
   }
 }
@@ -2099,6 +2173,52 @@ const _pollOrdersOriginal = pollForNewWebOrders;
 pollForNewWebOrders = async function () { await _pollOrdersOriginal(); await updatePendingBadge(); };
 
 // =========================================
+// PUNTO FISICO: canal de venta, cambio y cierre por canal
+// =========================================
+function currentSaleTotal() {
+  if (saleLines.length) return saleLines.reduce((s, l) => s + l.price * l.qty, 0);
+  const p = products.find(x => String(x.id) === String(document.getElementById("productSelect").value));
+  const q = Number(document.getElementById("quantity").value) || 0;
+  return p ? Number(p.price || 0) * q : 0;
+}
+function updateSaleExtras() {
+  const channel = document.getElementById("saleChannel").value;
+  document.getElementById("deliveryBox").classList.toggle("hidden", channel !== "domicilio");
+  const isCash = document.getElementById("paymentMethod").value === "Efectivo";
+  document.getElementById("cashGivenField").classList.toggle("hidden", !isCash);
+  const note = document.getElementById("changeNote");
+  const total = currentSaleTotal();
+  if (!total) { note.textContent = ""; return; }
+  const given = Number(document.getElementById("cashGiven").value) || 0;
+  if (isCash && given > 0) note.textContent = given >= total ? "Total " + money(total) + " · Cambio a devolver: " + money(given - total) : "Total " + money(total) + " · Faltan " + money(total - given);
+  else note.textContent = "Total: " + money(total);
+}
+["saleChannel", "paymentMethod", "productSelect", "quantity", "cashGiven"].forEach(id => {
+  const el = document.getElementById(id); el.addEventListener("input", updateSaleExtras); el.addEventListener("change", updateSaleExtras);
+});
+const _renderSaleLinesOriginal = renderSaleLines;
+renderSaleLines = function () { _renderSaleLinesOriginal(); updateSaleExtras(); };
+updateSaleExtras();
+document.getElementById("channelFilter").addEventListener("change", () => loadSalesHistory().catch(e => alert("Error: " + e.message)));
+
+async function renderCashByChannel() {
+  const el = document.getElementById("cashChannels"); if (!el) return;
+  try {
+    const key = cashDateEl().value; const day = dateInputToLocal(key), next = addDays(day, 1);
+    const sales = await fetchAllPages(() => supabaseClient.from("sales").select("id,total,channel").eq("status", "paid")
+      .gte("created_at", day.toISOString()).lt("created_at", next.toISOString()).order("created_at"));
+    if (!sales.length) { el.textContent = ""; return; }
+    const pays = await fetchInChunks(sales.map(s => s.id), chunk => supabaseClient.from("payments").select("sale_id,method,amount").in("sale_id", chunk));
+    const byId = new Map(sales.map(s => [s.id, s.channel || ""]));
+    const by = {};
+    pays.forEach(p => { const c = byId.get(p.sale_id) || "otro"; by[c] = by[c] || { total: 0, cash: 0 }; by[c].total += Number(p.amount || 0); if (p.method === "Efectivo") by[c].cash += Number(p.amount || 0); });
+    el.textContent = "Por canal — " + ["local", "domicilio", "web"].filter(c => by[c]).map(c => channelLabel(c) + ": " + money(by[c].total) + " (efectivo " + money(by[c].cash) + ")").join("  ·  ");
+  } catch (e) { el.textContent = ""; }
+}
+const _loadCashClosingOriginal = loadCashClosing;
+loadCashClosing = async function () { await _loadCashClosingOriginal(); await renderCashByChannel(); };
+
+// =========================================
 // TIENDA: extras, agotados (se guardan junto al resto de ajustes)
 // =========================================
 const DEFAULT_EXTRAS = [{ name: "Salsa extra", price: 1500 }, { name: "Galleta wafer extra", price: 1000 }, { name: "Leche condensada extra", price: 1500 }, { name: "Fruta extra", price: 2500 }];
@@ -2106,6 +2226,9 @@ function fillStoreExtras(s) {
   const extras = Array.isArray(s.extras) ? s.extras : DEFAULT_EXTRAS;
   document.getElementById("stExtras").value = extras.map(e => e.name + " | " + e.price).join("\n");
   document.getElementById("stZones").value = (Array.isArray(s.zones) ? s.zones : []).map(z => z.name + " | " + z.fee).join("\n");
+  document.getElementById("stKioskAddress").value = s.kiosk_address || "";
+  document.getElementById("stKioskHours").value = s.kiosk_hours || "";
+  document.getElementById("stKioskMap").value = s.kiosk_map || "";
   document.getElementById("stAutoSold").checked = s.auto_soldout === true; document.getElementById("stAutoSold").onchange = saveSoldOutNow;
   const soldIds = new Set((Array.isArray(s.sold_out_ids) ? s.sold_out_ids : []).map(String));
   const host = document.getElementById("stSoldOut"); host.innerHTML = "";
@@ -2595,6 +2718,8 @@ async function printSaleTicket(sale) {
     w.document.open();
     w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Ticket " + escapeHtml(sale.sale_number || sale.id) + "</title><style>body{font-family:Arial,sans-serif;width:300px;margin:8px auto;font-size:13px;color:#000}h1{font-size:18px;text-align:center;margin:4px 0}table{width:100%;border-collapse:collapse}td{padding:3px 0;vertical-align:top}hr{border:0;border-top:1px dashed #000;margin:8px 0}.t{font-size:16px;font-weight:bold;text-align:right}.c{text-align:center}.x{text-align:center;font-weight:bold;border:2px solid #000;padding:4px;margin:6px 0}</style></head><body>" +
       "<h1>GUANABOOM</h1><div class='c'>Recibo de venta " + escapeHtml(sale.sale_number || sale.id) + "<br>" + escapeHtml(new Date(sale.created_at).toLocaleString("es-CO")) + "</div>" +
+      (sale.channel ? "<div class='c'>" + escapeHtml(channelLabel(sale.channel)) + "</div>" : "") +
+      (sale.channel === "domicilio" && sale.notes ? "<div class='c'>" + escapeHtml(String(sale.notes).replace(/^Venta a domicilio - /, "")) + "</div>" : "") +
       (cancelled ? "<div class='x'>VENTA ANULADA</div>" : "") +
       "<hr><table>" + (lines || "<tr><td>Sin detalle</td></tr>") + "</table><hr>" + pays +
       "<div class='t'>Total: " + escapeHtml(money(sale.total)) + "</div><hr><div class='c'>¡Gracias por tu compra!<br>¡Un BOOM de sabor!</div></body></html>");
