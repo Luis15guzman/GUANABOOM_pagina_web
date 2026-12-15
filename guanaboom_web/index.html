@@ -135,7 +135,7 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
     <section class="final-cta"><div class="wrap"><div class="cta-panel"><div><h2>¿LISTO PARA EL BOOM?</h2><p>Elige tu combinación favorita. Nosotros ponemos el sabor.</p></div><button class="nav-order" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">QUIERO MI GUANABOOM ↗</button><img class="cta-toucan" src="imagenes/un-boom-de-sabor.png" alt="" aria-hidden="true" loading="lazy"></div></div></section>
   </main>
   <footer><div class="wrap"><div class="footer-main"><div class="footer-brand"><img src="logo-guanaboom.png" alt="GUANABOOM"/><p>¡Un BOOM de sabor! · Granizados y postres fríos</p></div><div class="footer-links"><a href="#menu">La carta</a><a href="#marca">Nuestra esencia</a><a href="#pedidos">Cómo pedir</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://www.instagram.com/guana.boom" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@guana.boom" target="_blank" rel="noopener">TikTok</a></div></div><div class="copyright">© <span id="year"></span> GUANABOOM · Neiva, Huila, Colombia · Más fruta, más sabor, más BOOM.</div></div></footer>
-  <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event)"><aside class="drawer" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="drawer-head"><h2>Tu pedido 🍈</h2><button class="close" onclick="closeCart()" aria-label="Cerrar">×</button></div><div id="cartItems"></div><div id="checkout" style="display:none"><div id="storeNotice" class="store-notice" style="display:none"></div><h3 class="drawer-sub">Adicionales <small>(opcional)</small></h3><div id="extrasBox"></div><div class="summary" id="summaryBox"></div><div class="total"><span>Total a pagar</span><span id="cartTotal">$0</span></div><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="website">No llenar este campo</label><input id="website" name="website" tabindex="-1" autocomplete="off"/></div><div class="field"><label for="customer">Tu nombre</label><input id="customer" placeholder="Ej: Laura Gómez" autocomplete="name"/></div><div class="field"><label for="phone">Tu celular (para avisarte de tu pedido)</label><input id="phone" type="tel" inputmode="tel" placeholder="Ej: 300 123 4567" autocomplete="tel"/></div><div class="field" id="zoneField" style="display:none"><label for="zone">Barrio o zona</label><select id="zone" onchange="updateCart()"><option value="">Elige tu barrio o zona...</option></select></div><div class="field"><label for="address">Dirección de entrega</label><input id="address" placeholder="Barrio, dirección y referencia" autocomplete="street-address"/><small class="notice" id="coverageNote"></small></div><div class="field"><label for="when">¿Para cuándo lo quieres?</label><select id="when" onchange="onWhenChange()"><option value="now">Lo antes posible</option><option value="later">Programar una hora</option></select><input id="whenTime" type="time" style="display:none;margin-top:8px" aria-label="Hora de entrega"/></div><div class="field"><label for="payment">Método de pago</label><select id="payment" onchange="onPaymentChange()"><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></div><div class="field" id="cashField"><label for="cashWith">¿Con cuánto pagas? (opcional, para llevarte el cambio)</label><input id="cashWith" inputmode="numeric" placeholder="Ej: 50000"/></div><div class="pay-info" id="transferInfo" style="display:none"></div><div class="field"><label for="notes">Notas del pedido (opcional)</label><textarea id="notes" placeholder="Indicaciones para tu pedido"></textarea></div><button class="primary full" onclick="sendOrder()">Confirmar pedido por WhatsApp ↗</button><p class="notice">Al continuar se abrirá WhatsApp con el resumen. La disponibilidad y el domicilio se confirman por ese medio.</p></div></aside></div>
+  <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event)"><aside class="drawer" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="drawer-head"><h2>Tu pedido 🍈</h2><button class="close" onclick="closeCart()" aria-label="Cerrar">×</button></div><div id="cartItems"></div><div id="checkout" style="display:none"><div id="storeNotice" class="store-notice" style="display:none"></div><h3 class="drawer-sub">Adicionales <small>(opcional)</small></h3><div id="extrasBox"></div><div class="summary" id="summaryBox"></div><div class="total"><span>Total a pagar</span><span id="cartTotal">$0</span></div><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="website">No llenar este campo</label><input id="website" name="website" tabindex="-1" autocomplete="off"/></div><div class="field"><label for="customer">Tu nombre</label><input id="customer" placeholder="Ej: Laura Gómez" autocomplete="name"/></div><div class="field"><label for="phone">Tu celular (para avisarte de tu pedido)</label><input id="phone" type="tel" inputmode="tel" placeholder="Ej: 300 123 4567" autocomplete="tel"/></div><div class="field" id="modeField" style="display:none"><label for="mode">¿Cómo lo recibes?</label><select id="mode" onchange="updateCart()"><option value="delivery">🛵 Domicilio</option><option value="pickup">📍 Recoger en el kiosco (sin costo de envío)</option></select><small class="notice" id="pickupNote"></small></div><div class="field" id="zoneField" style="display:none"><label for="zone">Barrio o zona</label><select id="zone" onchange="updateCart()"><option value="">Elige tu barrio o zona...</option></select></div><div class="field" id="addressField"><label for="address">Dirección de entrega</label><input id="address" placeholder="Barrio, dirección y referencia" autocomplete="street-address"/><small class="notice" id="coverageNote"></small></div><div class="field"><label for="when">¿Para cuándo lo quieres?</label><select id="when" onchange="onWhenChange()"><option value="now">Lo antes posible</option><option value="later">Programar una hora</option></select><input id="whenTime" type="time" style="display:none;margin-top:8px" aria-label="Hora de entrega"/></div><div class="field"><label for="payment">Método de pago</label><select id="payment" onchange="onPaymentChange()"><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></div><div class="field" id="cashField"><label for="cashWith">¿Con cuánto pagas? (opcional, para llevarte el cambio)</label><input id="cashWith" inputmode="numeric" placeholder="Ej: 50000"/></div><div class="pay-info" id="transferInfo" style="display:none"></div><div class="field"><label for="notes">Notas del pedido (opcional)</label><textarea id="notes" placeholder="Indicaciones para tu pedido"></textarea></div><button class="primary full" onclick="sendOrder()">Confirmar pedido por WhatsApp ↗</button><p class="notice">Al continuar se abrirá WhatsApp con el resumen. La disponibilidad y el domicilio se confirman por ese medio.</p></div></aside></div>
   <div class="dialog-backdrop" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="dialog" role="dialog" aria-modal="true" aria-label="Detalle del sabor"><button class="close" onclick="closeDetail()" aria-label="Cerrar">×</button><div id="detailBody"></div></div></div>
   <div class="dialog-backdrop" id="payModal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Pago por transferencia" style="width:min(480px,100%)"><div id="payBody" class="pay-box"></div></div></div>
   <div class="dialog-backdrop" id="adultModal" onclick="if(event.target===this)closeAdult(false)"><div class="dialog" role="dialog" aria-modal="true" aria-label="Verificación de edad" style="width:min(440px,100%)"><div class="adult-box"><h3>⚠️ Contiene alcohol</h3><p>Advertencia: Este producto contiene alcohol (Baileys). No apto para menores de edad. Consumo exclusivo para mayores de 18 años.</p><div class="adult-actions"><button class="primary" onclick="closeAdult(true)">Soy mayor de 18 años</button><button class="ghost" onclick="closeAdult(false)">Cancelar</button></div></div></div></div>
@@ -333,17 +333,19 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       const fh=$('faqHours');
       if(fh&&st.text)fh.textContent=`${st.text} — fuera de horario puedes dejar tu pedido y lo atendemos al abrir.`;
     }
+    function isPickup(){const m=$('mode');return Boolean(CONFIG.kioskAddress&&m&&m.value==='pickup');}
     function currentZone(){const el=$('zone');if(!el||!CONFIG.zones.length)return null;return CONFIG.zones.find(z=>z.id===el.value)||null;}
     function renderZones(){
       const box=$('zoneField'),sel=$('zone');if(!box||!sel)return;
       const sig=JSON.stringify(CONFIG.zones);
-      box.style.display=CONFIG.zones.length?'':'none';
+      box.style.display=(CONFIG.zones.length&&!isPickup())?'':'none';
       if(sel.dataset.sig===sig)return;
       const keep=sel.value;sel.dataset.sig=sig;
       sel.innerHTML='<option value="">Elige tu barrio o zona...</option>'+CONFIG.zones.map(z=>`<option value="${esc(z.id)}">${esc(z.name)} — ${z.fee>0?money(z.fee):'Gratis'}</option>`).join('');
       if(CONFIG.zones.some(z=>z.id===keep))sel.value=keep;
     }
     function deliveryInfo(sub){
+      if(isPickup())return {label:'Sin costo (recoges)',amount:0,pickup:true};
       let f=CONFIG.deliveryFee;
       if(CONFIG.zones.length){const z=currentZone();if(!z)return {label:'Elige tu barrio',amount:0,pending:true};f=z.fee;}
       if(f===null||f===undefined||Number.isNaN(f))return {label:'Se confirma por WhatsApp',amount:0,pending:true};
@@ -446,6 +448,10 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       $('extrasBox').innerHTML=CONFIG.extras.length?CONFIG.extras.map(e=>`<div class="extra-row"><div><strong>${esc(e.name)}</strong><small>+ ${money(e.price)} c/u</small></div><div class="qty"><button onclick="changeExtra('${e.id}',-1)" aria-label="Quitar">−</button><b>${Number(extrasQty[e.id])||0}</b><button onclick="changeExtra('${e.id}',1)" aria-label="Agregar">+</button></div></div>`).join(''):'<p class="notice">Por ahora no hay adicionales disponibles.</p>';
     }
     function updateCart(){
+      const mf=$('modeField');if(mf){mf.style.display=CONFIG.kioskAddress?'':'none';if(!CONFIG.kioskAddress&&$('mode'))$('mode').value='delivery';}
+      const pk=isPickup();
+      if($('addressField'))$('addressField').style.display=pk?'none':'';
+      if($('pickupNote'))$('pickupNote').textContent=pk?('Te esperamos en: '+CONFIG.kioskAddress+(CONFIG.kioskHours?' ('+CONFIG.kioskHours+')':'')+'. Te avisamos por WhatsApp cuando esté listo.'):'';
       renderZones();
       if(catalogReady)cart=cart.filter(x=>products.some(p=>p.id===x.id));
       if(catalogReady&&settingsLoaded){const before=cart.length;cart=cart.filter(x=>{const p=products.find(a=>a.id===x.id);return !(p&&isSoldOut(p))});if(cart.length<before)toast('Quitamos de tu pedido un sabor que se agotó');}
@@ -461,8 +467,8 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
         checkout.style.display='block';
         renderExtras();
         const d=t.delivery;
-        const freeHint=(CONFIG.deliveryFee&&CONFIG.freeDeliveryFrom&&t.sub<CONFIG.freeDeliveryFrom)?`<span class="hint">Domicilio gratis desde ${money(CONFIG.freeDeliveryFrom)} en vasos (te faltan ${money(CONFIG.freeDeliveryFrom-t.sub)})</span>`:'';
-        $('summaryBox').innerHTML=`<div><span>Vasos</span><b>${money(t.sub)}</b></div>${t.extrasTotal?`<div><span>Adicionales</span><b>${money(t.extrasTotal)}</b></div>`:''}<div><span>Domicilio${freeHint}</span><b>${esc(d.label)}</b></div>`;
+        const freeHint=(!pk&&CONFIG.deliveryFee&&CONFIG.freeDeliveryFrom&&t.sub<CONFIG.freeDeliveryFrom)?`<span class="hint">Domicilio gratis desde ${money(CONFIG.freeDeliveryFrom)} en vasos (te faltan ${money(CONFIG.freeDeliveryFrom-t.sub)})</span>`:'';
+        $('summaryBox').innerHTML=`<div><span>Vasos</span><b>${money(t.sub)}</b></div>${t.extrasTotal?`<div><span>Adicionales</span><b>${money(t.extrasTotal)}</b></div>`:''}<div><span>${pk?'Entrega':'Domicilio'}${freeHint}</span><b>${esc(d.label)}</b></div>`;
         onPaymentChange(false);renderStatus();
       }
       saveState();
@@ -502,11 +508,12 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       if(!cart.length)return;
       if(storeStatus().blocked){alert('Por ahora no estamos recibiendo pedidos.');return;}
       if(!catalogReady){alert('No se pudo validar la carta. Recarga la página e inténtalo nuevamente.');return;}
-      const name=$('customer').value.trim(),address=$('address').value.trim(),payment=$('payment').value,notes=$('notes').value.trim();
+      const pickup=isPickup();
+      const name=$('customer').value.trim(),address=pickup?('RECOGE EN EL KIOSCO: '+CONFIG.kioskAddress):$('address').value.trim(),payment=$('payment').value,notes=$('notes').value.trim();
       const cashWith=payment==='Efectivo'?$('cashWith').value.replace(/[^\d]/g,''):'';
       if($('website')&&$('website').value.trim()){return;}
-      if(!name||!address){alert('Por favor escribe tu nombre y dirección de entrega.');return;}
-      if(CONFIG.zones.length&&!currentZone()){alert('Elige tu barrio o zona para calcular el domicilio.');$('zone').focus();return;}
+      if(!name||!address){alert(pickup?'Por favor escribe tu nombre.':'Por favor escribe tu nombre y dirección de entrega.');return;}
+      if(!pickup&&CONFIG.zones.length&&!currentZone()){alert('Elige tu barrio o zona para calcular el domicilio.');$('zone').focus();return;}
       try{const last=Number(localStorage.getItem('gb_last_order_ts')||0);if(Date.now()-last<45000){alert('Acabas de enviar un pedido. Espera un momento antes de enviar otro.');return;}}catch(e){}
       const phone=cleanPhone($('phone').value);
       if(!/^\d{10}$/.test(phone)){alert('Escribe tu número de celular (10 dígitos) para poder avisarte de tu pedido.');$('phone').focus();return;}
@@ -525,8 +532,8 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
         const variantNotes=cart.filter(x=>x.variant).map(x=>`${x.qty} x ${products.find(p=>p.id===x.id).name} ${variantLabel(x.variant).toLowerCase()}`).join(', ');
         const extraLines=CONFIG.extras.filter(e=>(Number(extrasQty[e.id])||0)>0).map(e=>({name:e.name,qty:Number(extrasQty[e.id]),total:Number(extrasQty[e.id])*e.price}));
         const extrasNote=extraLines.length?'Adicionales: '+extraLines.map(e=>`${e.qty} x ${e.name} (${money(e.total)})`).join(', '):'';
-        const zoneSel=currentZone();
-        const deliveryNote=(zoneSel?`Zona: ${zoneSel.name} | `:'')+(t.delivery.pending?'Domicilio: por confirmar':`Domicilio: ${t.delivery.label}`);
+        const zoneSel=pickup?null:currentZone();
+        const deliveryNote=pickup?'RECOGE EN EL KIOSCO (sin domicilio)':(zoneSel?`Zona: ${zoneSel.name} | `:'')+(t.delivery.pending?'Domicilio: por confirmar':`Domicilio: ${t.delivery.label}`);
         const cashNote=cashWith?`Paga con ${money(Number(cashWith))}`:'';
         const hasAdult=cart.some(x=>products.find(p=>p.id===x.id)?.adult);
         const fullNotes=[`Tel: ${phone}`,sched.note,notes,variantNotes,extrasNote,deliveryNote,cashNote,hasAdult?'Confirmó ser mayor de 18 años':''].filter(Boolean).join(' | ');
@@ -537,12 +544,12 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
 
         const orderTotal=Number(order.total);
         const toPay=orderTotal+t.extrasTotal+t.delivery.amount;
-        let msg=`🍈 *¡PEDIDO GUANABOOM ${order.order_number}!*\n\n*Nombre:* ${name}\n*Celular:* ${phone}\n*Dirección:* ${address}${zoneSel?` (${zoneSel.name})`:''}\n*Entrega:* ${sched.text}\n*Pedido:*\n`;
+        let msg=`🍈 *¡PEDIDO GUANABOOM ${order.order_number}!*\n\n*Nombre:* ${name}\n*Celular:* ${phone}\n*${pickup?'Recoge en el kiosco':'Dirección'}:* ${pickup?CONFIG.kioskAddress:address}${zoneSel?` (${zoneSel.name})`:''}\n*Entrega:* ${sched.text}\n*Pedido:*\n`;
         cart.forEach(item=>{const p=products.find(pr=>pr.id===item.id);if(p)msg+=`• ${item.qty} x ${p.name} (16 oz${item.variant?`, ${variantLabel(item.variant).toLowerCase()}`:''}) — ${money(p.price*item.qty)}\n`;});
         if(extraLines.length){msg+=`*Adicionales:*\n`;extraLines.forEach(e=>{msg+=`• ${e.qty} x ${e.name} — ${money(e.total)}\n`;});}
         msg+=`\n*Vasos (validado):* ${money(orderTotal)}\n`;
         if(t.extrasTotal)msg+=`*Adicionales:* ${money(t.extrasTotal)}\n`;
-        msg+=t.delivery.pending?`*Domicilio:* por confirmar según mi zona\n`:`*Domicilio:* ${t.delivery.label}\n`;
+        msg+=pickup?`*Domicilio:* ninguno, recojo en el kiosco\n`:(t.delivery.pending?`*Domicilio:* por confirmar según mi zona\n`:`*Domicilio:* ${t.delivery.label}\n`);
         msg+=`*Total${t.delivery.pending?' (sin domicilio)':' a pagar'}:* ${money(toPay)}\n*Método de pago indicado:* ${payment}\n`;
         if(cashWith)msg+=`*Pago con:* ${money(Number(cashWith))}\n`;
         msg+=`*Estado:* PENDIENTE DE CONFIRMACIÓN\n`;
@@ -706,6 +713,15 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
       $('products').innerHTML='<p class="notice">No pudimos cargar la carta en este momento. Intenta recargar la página.</p>';
     });
 
+    // ---- Contador de visitas (una por sesion; no cuenta al personal del admin)
+    try{
+      if(!localStorage.getItem('gb_no_track')&&!sessionStorage.getItem('gb_visit_sent')){
+        let vid=localStorage.getItem('gb_vid');
+        if(!vid){const a=new Uint8Array(12);crypto.getRandomValues(a);vid=[...a].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('gb_vid',vid);}
+        sessionStorage.setItem('gb_visit_sent','1');
+        supabaseClient.rpc('track_visit',{p_visitor:vid}).then(()=>{},()=>{});
+      }
+    }catch(e){}
   </script>
 </body>
 </html>

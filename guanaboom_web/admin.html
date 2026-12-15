@@ -83,7 +83,7 @@ button,.action-button{min-height:42px}
 #dashboard>main{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
 #dashboard>header h2{font-size:14px!important;line-height:1.15}
 .gb-header-actions button{min-height:36px}
-.table-wrap{border:0!important;overflow:visible}
+#avisos .insumo-grid{grid-template-columns:1fr!important}#avisos .field label:empty,#avisos .field label[for=""]{display:none}.table-wrap{border:0!important;overflow:visible}
 .table-wrap table{min-width:0!important;width:100%;display:block}
 .table-wrap thead{display:none}
 .table-wrap tbody{display:block}
@@ -164,6 +164,18 @@ button,.action-button{min-height:42px}
       <p id="panMsg" class="message" role="status"></p>
     </section>
 
+    <section class="panel section-anchor" id="visitas">
+      <h3>👀 Visitas a la página</h3>
+      <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="card"><span>Visitas hoy</span><h2 id="visHoy">–</h2></div>
+        <div class="card"><span>Personas distintas hoy</span><h2 id="visHoyU">–</h2></div>
+        <div class="card"><span>Personas (7 días)</span><h2 id="vis7U">–</h2></div>
+      </div>
+      <div class="table-wrap"><table class="table-compact" style="min-width:360px"><thead><tr><th>Día</th><th>Visitas</th><th>Personas distintas</th></tr></thead><tbody id="visTable"><tr><td colspan="3" class="empty">Cargando...</td></tr></tbody></table></div>
+      <p class="small-note">Cuenta una visita por persona y sesión en la página de pedidos. No cuenta tus entradas al admin ni las de tu celular si ya abriste el admin en él. "Personas distintas" cuenta un dispositivo una sola vez al día.</p>
+      <p id="visMsg" class="message" role="status"></p>
+    </section>
+
     <section class="panel section-anchor" id="pedidos">
       <h3>📥 Pedidos recibidos desde la página web</h3>
       <p class="small-note">Los pedidos nuevos quedan pendientes. Solo al confirmar aquí se crea la venta pagada y se descuenta el inventario. Confirma únicamente después de verificar el pago con el cliente.</p>
@@ -205,6 +217,7 @@ button,.action-button{min-height:42px}
           <div class="field"><label for="saleCustomer">Cliente</label><input id="saleCustomer" maxlength="80" placeholder="Nombre"></div>
           <div class="field"><label for="salePhone">Teléfono</label><input id="salePhone" inputmode="tel" maxlength="20" placeholder="3001234567"></div>
           <div class="field" style="grid-column:1/-1"><label for="saleAddress">Dirección</label><input id="saleAddress" maxlength="160" placeholder="Barrio, calle y referencia"></div>
+          <div class="field"><label for="saleFee">Valor del domicilio (COP)</label><input id="saleFee" type="number" min="0" step="500" inputmode="numeric" placeholder="Ej. 3000"></div>
         </div>
         <p id="changeNote" class="small-note" style="margin:8px 0;font-weight:600"></p>
         <div id="saleLines"></div>
@@ -243,7 +256,7 @@ button,.action-button{min-height:42px}
     </section>
 
     <nav class="module-nav" aria-label="Módulos administrativos">
-      <a href="#panorama">Panorama</a><a href="#pedidos">Pedidos web</a><a href="#tienda">Tienda</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#insumos">Insumos</a><a href="#inventario">Inventario</a><a href="#gastos">Gastos</a><a href="#caja">Caja</a><a href="#clientes">Clientes</a><a href="#reportes">Reportes</a>
+      <a href="#panorama">Panorama</a><a href="#pedidos">Pedidos web</a><a href="#tienda">Tienda</a><a href="#avisos">Avisos</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#insumos">Insumos</a><a href="#inventario">Inventario</a><a href="#gastos">Gastos</a><a href="#caja">Caja</a><a href="#clientes">Clientes</a><a href="#reportes">Reportes</a>
     </nav>
 
     <!-- TIENDA (horario, domicilio y cierre) -->
@@ -284,6 +297,25 @@ button,.action-button{min-height:42px}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="primary" type="submit" id="saveStoreButton">Guardar cambios de la tienda</button><button class="secondary" type="button" id="closeNowButton">⛔ Cerrar pedidos ahora</button><button class="secondary" type="button" id="openAutoButton">↺ Volver al horario</button></div>
         <p id="storeMessage" class="message" role="status"></p>
       </form>
+    </section>
+
+    <section class="panel section-anchor" id="avisos">
+      <h3>🔔 Avisos de pedidos al celular</h3>
+      <p class="small-note" style="margin-top:0">Cuando alguien pide en la página (o dice que ya pagó) te llega una notificación al celular <b>aunque el admin esté cerrado</b>. Se usa la app gratuita <b>ntfy</b>.</p>
+      <ol class="small-note" style="line-height:1.9;padding-left:20px">
+        <li>Instala <b>ntfy</b> en tu celular (App Store o Google Play) y ábrela.</li>
+        <li>Aquí abajo toca <b>Crear nombre de canal</b> y luego <b>Guardar</b>.</li>
+        <li>En la app ntfy toca <b>+</b> y escribe exactamente ese nombre de canal (deja el servidor ntfy.sh). Acepta los permisos de notificaciones.</li>
+        <li>Toca <b>Enviar prueba</b>: debe sonar el celular en segundos.</li>
+      </ol>
+      <div class="insumo-grid" style="grid-template-columns:2fr 1fr 1fr">
+        <div class="field"><label for="ntfyTopic">Nombre del canal (es como una clave: no lo compartas)</label><input id="ntfyTopic" maxlength="64" autocomplete="off" placeholder="guanaboom-xxxxxxxx"></div>
+        <div class="field"><label>&nbsp;</label><button class="secondary" type="button" id="ntfyGen">Crear nombre de canal</button></div>
+        <div class="field"><label>&nbsp;</label><button class="primary" type="button" id="ntfySave">Guardar</button></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="secondary" type="button" id="ntfyTest">📲 Enviar prueba</button><button class="secondary" type="button" id="ntfyRefresh">Actualizar estado</button></div>
+      <div id="ntfyStatus" class="small-note" style="line-height:1.8;margin-top:12px"></div>
+      <p id="ntfyMsg" class="message" role="status"></p>
     </section>
 
     <!-- PRODUCTOS -->
@@ -1152,12 +1184,14 @@ document.getElementById("saleForm").addEventListener("submit", async event => {
     const stamp = Date.now();
     const v2 = await supabaseClient.rpc("admin_register_sale_v2", {
       p_items: lines.map(l => ({ product_id: l.id, quantity: l.qty })),
-      p_method: method, p_sale_number: "GB-" + stamp, p_channel: channel, p_notes: notes || null
+      p_method: method, p_sale_number: "GB-" + stamp, p_channel: channel, p_notes: notes || null,
+      p_delivery_fee: channel === "domicilio" ? (Number(document.getElementById("saleFee").value) || 0) : 0
     });
     if (!v2.error) {
       const r = Array.isArray(v2.data) ? v2.data[0] : v2.data;
       total = Number(r?.total || 0);
     } else if (/admin_register_sale_v2|could not find the function|schema cache/i.test(v2.error.message || "")) {
+      if (channel === "domicilio" && (Number(document.getElementById("saleFee").value) || 0) > 0) throw new Error("Falta correr GUANABOOM_mejoras_v8.sql en Supabase para cobrar el domicilio.");
       // Respaldo: todavía no se corrió GUANABOOM_mejoras_v7_punto_fisico.sql en Supabase.
       if (channel === "domicilio") throw new Error("Falta correr GUANABOOM_mejoras_v7_punto_fisico.sql en Supabase para registrar domicilios.");
       for (let i = 0; i < lines.length; i++) {
@@ -2202,11 +2236,18 @@ pollForNewWebOrders = async function () { await _pollOrdersOriginal(); await upd
 // =========================================
 // PUNTO FISICO: canal de venta, cambio y cierre por canal
 // =========================================
+function currentSaleFee() {
+  return document.getElementById("saleChannel").value === "domicilio" ? (Number(document.getElementById("saleFee").value) || 0) : 0;
+}
 function currentSaleTotal() {
-  if (saleLines.length) return saleLines.reduce((s, l) => s + l.price * l.qty, 0);
-  const p = products.find(x => String(x.id) === String(document.getElementById("productSelect").value));
-  const q = Number(document.getElementById("quantity").value) || 0;
-  return p ? Number(p.price || 0) * q : 0;
+  let base;
+  if (saleLines.length) base = saleLines.reduce((s, l) => s + l.price * l.qty, 0);
+  else {
+    const p = products.find(x => String(x.id) === String(document.getElementById("productSelect").value));
+    const q = Number(document.getElementById("quantity").value) || 0;
+    base = p ? Number(p.price || 0) * q : 0;
+  }
+  return base ? base + currentSaleFee() : 0;
 }
 function updateSaleExtras() {
   const channel = document.getElementById("saleChannel").value;
@@ -2218,9 +2259,9 @@ function updateSaleExtras() {
   if (!total) { note.textContent = ""; return; }
   const given = Number(document.getElementById("cashGiven").value) || 0;
   if (isCash && given > 0) note.textContent = given >= total ? "Total " + money(total) + " · Cambio a devolver: " + money(given - total) : "Total " + money(total) + " · Faltan " + money(total - given);
-  else note.textContent = "Total: " + money(total);
+  else note.textContent = "Total: " + money(total) + (currentSaleFee() ? " (incluye domicilio " + money(currentSaleFee()) + ")" : "");
 }
-["saleChannel", "paymentMethod", "productSelect", "quantity", "cashGiven"].forEach(id => {
+["saleChannel", "paymentMethod", "productSelect", "quantity", "cashGiven", "saleFee"].forEach(id => {
   const el = document.getElementById(id); el.addEventListener("input", updateSaleExtras); el.addEventListener("change", updateSaleExtras);
 });
 const _renderSaleLinesOriginal = renderSaleLines;
@@ -2649,7 +2690,7 @@ checkSession();
   const setup=()=>{
     const dash=document.getElementById('dashboard'); if(!dash||dash.dataset.redesignReady)return; dash.dataset.redesignReady='1';
     const nav=dash.querySelector('.module-nav'); if(!nav)return;
-    const icons={'pedidos':'📥','ventas':'💳','productos':'🍧','insumos':'🥭','inventario':'📦','gastos':'💸','reportes':'📊'};
+    const icons={'pedidos':'📥','ventas':'💳','productos':'🍧','insumos':'🥭','inventario':'📦','gastos':'💸','reportes':'📊','avisos':'🔔'};
     nav.querySelectorAll('a').forEach(a=>{const id=(a.getAttribute('href')||'').slice(1);a.dataset.icon=icons[id]||'•';});
     const side=document.createElement('aside');side.className='gb-sidebar';side.setAttribute('aria-label','Navegación principal');
     side.innerHTML='<div class="gb-side-brand"><div class="gb-brand-mark">🍈</div><div><strong>GUANABOOM</strong><small>CONTROL CENTER</small></div></div><div class="gb-side-label">GESTIÓN DEL NEGOCIO</div>';
@@ -2830,6 +2871,100 @@ pollForNewWebOrders = async function () {
 };
 </script>
 
+<script id="gb-v8-js">
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  // el admin no cuenta como visita en la pagina
+  try{localStorage.setItem("gb_no_track","1")}catch(e){}
+
+  // ---- domicilio por defecto en ventas manuales
+  var feeTouched=false;
+  $("saleFee").addEventListener("input",function(){feeTouched=true});
+  $("saleForm").addEventListener("reset",function(){feeTouched=false;setTimeout(applyDefaultFee,0)});
+  function applyDefaultFee(){
+    if($("saleChannel").value!=="domicilio"||feeTouched||$("saleFee").value!=="")return;
+    var d=Number(($("stFee")||{}).value);
+    if(d>0)$("saleFee").value=d;
+  }
+  $("saleChannel").addEventListener("change",function(){applyDefaultFee();updateSaleExtras()});
+
+  // ---- visitas
+  async function loadVisits(){
+    var tb=$("visTable"),msg=$("visMsg");
+    try{
+      var r=await supabaseClient.rpc("admin_visits_summary",{p_days:14});
+      if(r.error)throw r.error;
+      var rows=r.data||[];
+      var today=rows[0]||{visits:0,uniques:0};
+      $("visHoy").textContent=today.visits;$("visHoyU").textContent=today.uniques;
+      $("vis7U").textContent=rows.slice(0,7).reduce(function(s,x){return s+Number(x.uniques||0)},0);
+      tb.innerHTML=rows.map(function(x){
+        var d=new Date(x.day+"T12:00:00");
+        return "<tr><td>"+escapeHtml(d.toLocaleDateString("es-CO",{weekday:"short",day:"2-digit",month:"short"}))+"</td><td>"+Number(x.visits)+"</td><td>"+Number(x.uniques)+"</td></tr>";
+      }).join("");
+      setMessage(msg,"","");
+    }catch(e){
+      tb.innerHTML='<tr><td colspan="3" class="empty">Sin datos todavía.</td></tr>';
+      setMessage(msg,/admin_visits_summary|schema cache|could not find/i.test(e.message||"")?"Falta correr GUANABOOM_mejoras_v8.sql en Supabase para ver las visitas.":("No se pudieron cargar las visitas: "+(e.message||e)),"error");
+    }
+  }
+
+  // ---- avisos al celular
+  async function loadNotify(){
+    var box=$("ntfyStatus");
+    try{
+      var r=await supabaseClient.rpc("admin_notify_status");
+      if(r.error)throw r.error;
+      var d=r.data||{};
+      if(d.ntfy_topic&&!$("ntfyTopic").value)$("ntfyTopic").value=d.ntfy_topic;
+      var rec=(d.recent||[]).map(function(x){
+        var ok=x.status_code>=200&&x.status_code<300;
+        return "<li>"+(ok?"✅":"⚠️")+" "+escapeHtml(new Date(x.created).toLocaleString("es-CO"))+" · código "+escapeHtml(x.status_code==null?"sin respuesta":x.status_code)+(x.error_msg?" · "+escapeHtml(x.error_msg):"")+"</li>";
+      }).join("");
+      box.innerHTML=
+        "<div>"+(d.ntfy_topic?"✅ Canal ntfy guardado.":"⚠️ Aún no hay canal ntfy guardado.")+"</div>"+
+        "<div>"+(d.order_trigger?"✅ Aviso de pedido nuevo activo.":"⚠️ El aviso de pedido nuevo NO está activo (falta correr GUANABOOM_mejoras_v8.sql).")+"</div>"+
+        "<div>"+(d.pay_trigger?"✅ Aviso de “ya pagué” activo.":"⚠️ El aviso de “ya pagué” no está activo.")+"</div>"+
+        (d.callmebot?"<div>ℹ️ WhatsApp (CallMeBot) configurado: "+Number(d.callmebot)+" número(s).</div>":"")+
+        (d.telegram?"<div>ℹ️ Telegram configurado.</div>":"")+
+        (rec?"<div style='margin-top:6px'><b>Últimos envíos</b></div><ul style='margin:4px 0 0 18px;padding:0'>"+rec+"</ul>":"");
+    }catch(e){
+      box.innerHTML="⚠️ "+escapeHtml(/admin_notify_status|schema cache|could not find/i.test(e.message||"")?"Falta correr GUANABOOM_mejoras_v8.sql en Supabase.":(e.message||e));
+    }
+  }
+  $("ntfyGen").addEventListener("click",function(){
+    var a="abcdefghjkmnpqrstuvwxyz23456789",o="",b=new Uint8Array(10);crypto.getRandomValues(b);
+    for(var i=0;i<b.length;i++)o+=a[b[i]%a.length];
+    $("ntfyTopic").value="guanaboom-"+o;
+  });
+  $("ntfySave").addEventListener("click",async function(){
+    var m=$("ntfyMsg");
+    try{
+      var v=$("ntfyTopic").value.trim();
+      var r=await supabaseClient.rpc("admin_notify_save",{p_key:"ntfy_topic",p_value:v});
+      if(r.error)throw r.error;
+      setMessage(m,v?"Guardado. Ahora suscríbete a ese nombre en la app ntfy y toca “Enviar prueba”.":"Canal borrado: ya no se envían avisos por ntfy.","success");
+      loadNotify();
+    }catch(e){setMessage(m,"No se pudo guardar: "+(e.message||e),"error")}
+  });
+  $("ntfyTest").addEventListener("click",async function(){
+    var m=$("ntfyMsg");
+    try{
+      var r=await supabaseClient.rpc("admin_notify_test");
+      if(r.error)throw r.error;
+      setMessage(m,"Prueba enviada. Revisa tu celular en unos segundos.","success");
+      setTimeout(loadNotify,4000);
+    }catch(e){setMessage(m,"No se pudo enviar la prueba: "+(e.message||e),"error")}
+  });
+  $("ntfyRefresh").addEventListener("click",loadNotify);
+
+  var prev=loadDashboard;
+  loadDashboard=async function(){
+    await prev();
+    loadVisits();loadNotify();
+  };
+})();
+</script>
 <script id="gb-mobile-js">
 (function(){
   function label(table){
