@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#24522b">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GB Admin"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest-admin.webmanifest">
 <link rel="apple-touch-icon" href="web-icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>GUANABOOM | Contabilidad</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -70,6 +71,32 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .cash-diff{font-weight:bold;white-space:nowrap}.cash-diff.ok,.cash-total.ok{color:#166534}.cash-diff.bad,.cash-total.bad{color:#b91c1c}.cash-total{font-size:18px;font-weight:bold;margin:14px 0 6px}
 #cashBody input{width:130px;padding:8px}.sold-check{display:inline-flex;align-items:center;gap:4px;margin:4px 14px 4px 0;font-size:14px}.panel textarea{width:100%;border:1px solid #cbd5c0;border-radius:8px;padding:10px;font:inherit}
 @media(max-width:850px){.two-col{grid-template-columns:1fr}.hbar{grid-template-columns:100px 1fr auto}}
+</style>
+<style id="gb-mobile">
+@media(max-width:700px){
+html{-webkit-text-size-adjust:100%}
+input,select,textarea{font-size:16px!important}
+button,.action-button{min-height:42px}
+.gb-sidebar{padding-bottom:max(7px,env(safe-area-inset-bottom))!important;height:calc(66px + env(safe-area-inset-bottom))!important;overflow-x:auto}
+.gb-sidebar .module-nav{min-width:max-content;justify-content:flex-start!important;gap:0!important}
+.gb-sidebar .module-nav a{flex:0 0 66px!important;font-size:10px!important}
+#dashboard>main{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+#dashboard>header h2{font-size:14px!important;line-height:1.15}
+.gb-header-actions button{min-height:36px}
+.table-wrap{border:0!important;overflow:visible}
+.table-wrap table{min-width:0!important;width:100%;display:block}
+.table-wrap thead{display:none}
+.table-wrap tbody{display:block}
+.table-wrap tr{display:block;margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid #e3e9da;border-radius:14px;box-shadow:0 4px 14px #183d2008}
+.table-wrap td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:7px 0!important;border-bottom:1px dashed #edf0e8!important;text-align:right;font-size:14px!important;word-break:break-word}
+.table-wrap td:last-child{border-bottom:0!important}
+.table-wrap td[data-label]:before{content:attr(data-label);flex:0 0 38%;text-align:left;font-size:11px;font-weight:800;color:#62715f;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.table-wrap td[colspan]{display:block;text-align:center}
+.table-wrap td[colspan]:before{display:none}
+.table-wrap td input,.table-wrap td select{max-width:55%}
+.table-wrap td .action-button,.table-wrap td button{margin:2px 0 2px 4px}
+.table-wrap td{flex-wrap:wrap;min-width:0}.table-wrap td>*{min-width:0;max-width:100%}.table-wrap td>div{flex:1 1 100%;text-align:left}.table-wrap td .action-button,.table-wrap td button{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -2803,6 +2830,40 @@ pollForNewWebOrders = async function () {
 };
 </script>
 
+<script id="gb-mobile-js">
+(function(){
+  function label(table){
+    var heads=[].map.call(table.querySelectorAll('thead th'),function(t){return (t.textContent||'').trim()});
+    if(!heads.length)return;
+    [].forEach.call(table.querySelectorAll('tbody tr'),function(tr){
+      var i=0;
+      [].forEach.call(tr.children,function(td){
+        if(td.tagName!=='TD')return;
+        if(td.colSpan>1){i+=td.colSpan;return}
+        if(heads[i]&&td.getAttribute('data-label')!==heads[i])td.setAttribute('data-label',heads[i]);
+        i++;
+      });
+    });
+  }
+  var timers=new WeakMap();
+  function schedule(table){
+    if(timers.get(table))return;
+    timers.set(table,setTimeout(function(){timers.set(table,0);label(table)},30));
+  }
+  function watch(){
+    [].forEach.call(document.querySelectorAll('.table-wrap table'),function(t){
+      if(t.__gbw)return;t.__gbw=1;
+      label(t);
+      new MutationObserver(function(){schedule(t)}).observe(t,{childList:true,subtree:true});
+    });
+  }
+  watch();
+  setInterval(watch,2000);
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+})();
+</script>
 </body>
 </html>
  // FIN

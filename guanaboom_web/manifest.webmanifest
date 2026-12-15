@@ -3,7 +3,7 @@
   "name": "GUANABOOM Administración",
   "short_name": "GUANABOOM",
   "description": "Aplicación móvil de administración de GUANABOOM",
-  "start_url": "./app.html",
+  "start_url": "./admin.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
