@@ -2958,6 +2958,22 @@ pollForNewWebOrders = async function () {
   });
   $("ntfyRefresh").addEventListener("click",loadNotify);
 
+  // ---- error de stock con nombre del insumo
+  var origSetMessage=setMessage;
+  setMessage=function(el,text,type){
+    origSetMessage(el,text,type);
+    var m=/Existencias insuficientes del insumo ID (\d+)\.\s*Se necesitan ([\d.,]+)/i.exec(String(text||""));
+    if(!m||!el)return;
+    var need=parseFloat(m[2].replace(",","."))||0;
+    supabaseClient.from("ingredients").select("name,unit,stock_quantity").eq("id",Number(m[1])).maybeSingle().then(function(r){
+      var d=r&&r.data;if(!d)return;
+      var have=Number(d.stock_quantity)||0;
+      var nf=function(n){return new Intl.NumberFormat("es-CO",{maximumFractionDigits:2}).format(n)};
+      var u=d.unit||"";
+      origSetMessage(el,"Falta stock de «"+d.name+"»: la venta necesita "+nf(need)+" "+u+" y el sistema tiene "+nf(have)+" "+u+". Si ya lo compraste, regístralo en Insumos > «Registrar entrada de inventario».",type);
+    }).catch(function(){});
+  };
+
   var prev=loadDashboard;
   loadDashboard=async function(){
     await prev();
