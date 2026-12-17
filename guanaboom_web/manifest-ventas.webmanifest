@@ -1,0 +1,17 @@
+{
+  "name": "GUANABOOM Ventas",
+  "short_name": "GB Ventas",
+  "description": "Registrar ventas y pedidos de GUANABOOM",
+  "start_url": "./admin.html?modo=ventas",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7e6",
+  "theme_color": "#24522b",
+  "lang": "es-CO",
+  "id": "./admin.html?modo=ventas",
+  "orientation": "any",
+  "icons": [
+    {"src": "web-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "web-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

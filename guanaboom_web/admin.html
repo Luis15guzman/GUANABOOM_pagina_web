@@ -98,6 +98,20 @@ button,.action-button{min-height:42px}
 .table-wrap td{flex-wrap:wrap;min-width:0}.table-wrap td>*{min-width:0;max-width:100%}.table-wrap td>div{flex:1 1 100%;text-align:left}.table-wrap td .action-button,.table-wrap td button{white-space:normal}
 }
 </style>
+<style id="gb-v9">
+.gb-hide{display:none!important}
+.gb-listbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.gb-listbar input[type=search]{flex:1 1 200px;min-width:0;padding:10px 12px;border:1px solid #d6decf;border-radius:10px;font:inherit;background:#fff}
+.gb-listbar select{flex:0 0 auto;padding:10px 12px;border:1px solid #d6decf;border-radius:10px;font:inherit;background:#fff}
+.gb-listfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:6px 0 14px;font-size:13px;color:#62715f}
+.gb-listfoot button{min-height:38px;padding:8px 14px;border-radius:10px}
+body.modo-ventas main>section:not(#pedidos):not(#ventas):not(#historialVentas){display:none!important}
+body.modo-ventas .module-nav a:not([href="#pedidos"]):not([href="#ventas"]):not([href="#historialVentas"]){display:none!important}
+body.modo-ventas main{display:flex;flex-direction:column}body.modo-ventas #ventas{order:1}body.modo-ventas #pedidos{order:2}body.modo-ventas #historialVentas{order:3}body.modo-ventas #saveSale,body.modo-ventas #addLineBtn{min-height:52px;font-size:17px}
+body.modo-ventas #ventas input,body.modo-ventas #ventas select{font-size:17px!important}
+body.modo-ventas #modeButton{background:#24522b;color:#fff}
+@media(max-width:700px){body.modo-ventas .gb-sidebar .module-nav a{flex:1 0 33%!important}}
+</style>
 </head>
 <body>
 <section id="loginScreen">
@@ -134,6 +148,7 @@ button,.action-button{min-height:42px}
     <div class="gb-header-actions">
       <button id="soundAlertsButton" type="button" class="secondary" aria-pressed="false">🔕 Activar sonidos</button>
       <span id="soundAlertsStatus" class="gb-alert-status" role="status">Sonidos desactivados</span>
+      <button id="modeButton" type="button" class="secondary">💳 Modo ventas</button>
       <button id="logoutButton" type="button">Cerrar sesión</button>
     </div>
   </header>
@@ -226,7 +241,7 @@ button,.action-button{min-height:42px}
       </form>
     </section>
 
-    <section class="panel">
+    <section class="panel section-anchor" id="historialVentas">
       <h3>📋 Historial de ventas</h3>
       <div class="filters">
         <div class="filter-field"><label for="datePreset">Periodo</label><select id="datePreset"><option value="today">Hoy</option><option value="yesterday">Ayer</option><option value="7days">Últimos 7 días</option><option value="month">Este mes</option><option value="all">Todas las fechas</option><option value="custom">Personalizado</option></select></div>
@@ -1313,7 +1328,7 @@ async function loadIngredients(){
   const selected=purchaseSelect.value;
   purchaseSelect.innerHTML='<option value="">Seleccionar insumo</option>'+ingredientCache.map(i=>`<option value="${i.id}">${escapeHtml(i.name)} (${ingredientUnitLabel(i.unit)})</option>`).join('');
   if(ingredientCache.some(i=>String(i.id)===selected))purchaseSelect.value=selected;
-  const {data:movements,error:movementError}=await supabaseClient.from('ingredient_stock_movements').select('id,ingredient_id,movement_type,quantity,stock_after,note,created_at,ingredients(name,unit)').order('created_at',{ascending:false}).limit(60);
+  const {data:movements,error:movementError}=await supabaseClient.from('ingredient_stock_movements').select('id,ingredient_id,movement_type,quantity,stock_after,note,created_at,ingredients(name,unit)').order('created_at',{ascending:false}).limit(400);
   if(movementError)throw new Error('No se pudo cargar el historial de insumos: '+movementError.message);
   const movementBody=document.getElementById('ingredientMovementsTable');movementBody.innerHTML='';
   const labels={purchase_in:'Compra / entrada',sale_out:'Consumo por venta',sale_return:'Reintegro por anulación',manual_in:'Entrada manual',manual_out:'Salida manual'};
@@ -1503,7 +1518,7 @@ async function loadInventory() {
   const { data: movements, error: movementError } = await supabaseClient
     .from("inventory_movements")
     .select("id,product_id,movement_type,quantity,stock_after,note,created_at,products(name)")
-    .order("created_at", { ascending: false }).limit(30);
+    .order("created_at", { ascending: false }).limit(300);
   if (movementError) throw movementError;
   const movementBody = document.getElementById("movementTable");
   movementBody.innerHTML = "";
@@ -2979,6 +2994,109 @@ pollForNewWebOrders = async function () {
     await prev();
     loadVisits();loadNotify();
   };
+})();
+</script>
+<script id="gb-v9-js">
+(function(){
+  var $=function(id){return document.getElementById(id)};
+
+  // ================= Modo ventas =================
+  var qs=new URLSearchParams(location.search), MODE_KEY="gb_modo";
+  if(qs.get("modo")==="ventas"){try{localStorage.setItem(MODE_KEY,"ventas")}catch(e){}}
+  else if(qs.get("modo")==="completo"){try{localStorage.removeItem(MODE_KEY)}catch(e){}}
+  function isSalesMode(){try{return localStorage.getItem(MODE_KEY)==="ventas"}catch(e){return false}}
+  function applyMode(){
+    var on=isSalesMode();
+    document.body.classList.toggle("modo-ventas",on);
+    var b=$("modeButton");if(b)b.textContent=on?"📊 Vista completa":"💳 Modo ventas";
+    var man=document.querySelector('link[rel="manifest"]');
+    if(man)man.setAttribute("href",on?"manifest-ventas.webmanifest":"manifest-admin.webmanifest");
+    var t=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(t)t.setAttribute("content",on?"GB Ventas":"GB Admin");
+    var h=document.querySelector("#dashboard>header h2");if(h)h.textContent=on?"🍈 GUANABOOM | Ventas":"🍈 GUANABOOM | Contabilidad";
+    if(on){var v=$("ventas");if(v&&$("dashboard")&&!$("dashboard").classList.contains("hidden"))window.scrollTo(0,0)}
+  }
+  $("modeButton").addEventListener("click",function(){
+    try{if(isSalesMode())localStorage.removeItem(MODE_KEY);else localStorage.setItem(MODE_KEY,"ventas")}catch(e){}
+    applyMode();window.scrollTo(0,0);
+  });
+  applyMode();
+
+  // ================= Filtros y "Ver mas" en listas largas =================
+  var LISTS=[
+    {id:"ingredientMovementsTable",page:15,period:true,ph:"Buscar insumo, movimiento o detalle…"},
+    {id:"movementTable",page:15,period:true,ph:"Buscar producto o movimiento…"},
+    {id:"ingredientLossTable",page:10,period:true,ph:"Buscar insumo o motivo…"},
+    {id:"ingredientsTable",page:20,ph:"Buscar insumo…"},
+    {id:"inventoryTable",page:20,ph:"Buscar producto…"},
+    {id:"productsTable",page:20,ph:"Buscar producto…"},
+    {id:"expensesTable",page:20,ph:"Buscar gasto…"},
+    {id:"salesHistory",page:25,ph:"Buscar número de venta, método, canal…"},
+    {id:"ordersTable",page:20,ph:"Buscar cliente, pedido, estado…"},
+    {id:"customersTable",page:20,ph:"Buscar cliente…"},
+    {id:"cashHistory",page:10}
+  ];
+  function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+  function parseDate(txt){
+    var m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(txt);
+    if(m)return new Date(+m[3],+m[2]-1,+m[1]);
+    m=/(\d{4})-(\d{2})-(\d{2})/.exec(txt);
+    if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+    return null;
+  }
+  function setup(cfg){
+    var tb=$(cfg.id);if(!tb||tb.__gbl)return;tb.__gbl=1;
+    var wrap=tb.closest(".table-wrap")||tb.parentElement;
+    var st={limit:cfg.page,q:"",per:"all"};
+    var bar=document.createElement("div");bar.className="gb-listbar gb-hide";
+    var inp=document.createElement("input");inp.type="search";inp.placeholder=cfg.ph||"Buscar…";inp.setAttribute("aria-label","Buscar en la lista");
+    bar.appendChild(inp);
+    var sel=null;
+    if(cfg.period){
+      sel=document.createElement("select");sel.setAttribute("aria-label","Periodo");
+      [["all","Todo el historial"],["today","Hoy"],["7","Últimos 7 días"],["30","Últimos 30 días"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op)});
+      bar.appendChild(sel);
+    }
+    var foot=document.createElement("div");foot.className="gb-listfoot gb-hide";
+    var info=document.createElement("span");
+    var more=document.createElement("button");more.type="button";more.className="secondary";
+    var all=document.createElement("button");all.type="button";all.className="secondary";all.textContent="Ver todo";
+    var btns=document.createElement("span");btns.style.cssText="display:flex;gap:8px";btns.appendChild(more);btns.appendChild(all);
+    foot.appendChild(info);foot.appendChild(btns);
+    wrap.parentNode.insertBefore(bar,wrap);wrap.parentNode.insertBefore(foot,wrap.nextSibling);
+    var busy=false,timer=0;
+    function apply(){
+      busy=true;
+      var rows=[].filter.call(tb.children,function(r){return r.tagName==="TR"});
+      var data=rows.filter(function(r){return !r.querySelector("td[colspan]")});
+      var q=norm(st.q),from=null;
+      if(st.per!=="all"){var n=new Date();n.setHours(0,0,0,0);from=st.per==="today"?n:new Date(n.getTime()-(+st.per-1)*864e5)}
+      var shown=0,matches=0;
+      data.forEach(function(r){
+        var ok=true;
+        if(q&&norm(r.textContent).indexOf(q)<0)ok=false;
+        if(ok&&from){var d=parseDate((r.children[0]||{}).textContent||"");if(d&&d<from)ok=false}
+        if(ok){matches++;if(shown<st.limit){shown++;r.classList.remove("gb-hide")}else r.classList.add("gb-hide")}
+        else r.classList.add("gb-hide");
+      });
+      var filtering=Boolean(q||from);
+      bar.classList.toggle("gb-hide",data.length<=Math.min(cfg.page,8)&&!filtering);
+      foot.classList.toggle("gb-hide",!data.length||(matches<=st.limit&&!filtering&&data.length<=cfg.page));
+      info.textContent=!data.length?"":matches===0?"Sin resultados para este filtro.":"Mostrando "+shown+" de "+matches+(filtering&&matches!==data.length?" (filtrado de "+data.length+")":"");
+      var left=matches-shown;
+      more.style.display=left>0?"":"none";all.style.display=left>0?"":"none";
+      more.textContent="Ver "+Math.min(cfg.page,left)+" más";
+      setTimeout(function(){busy=false},0);
+    }
+    function reset(){st.limit=cfg.page;apply()}
+    inp.addEventListener("input",function(){st.q=inp.value;reset()});
+    if(sel)sel.addEventListener("change",function(){st.per=sel.value;reset()});
+    more.addEventListener("click",function(){st.limit+=cfg.page;apply()});
+    all.addEventListener("click",function(){st.limit=1e9;apply()});
+    new MutationObserver(function(){if(busy)return;clearTimeout(timer);timer=setTimeout(function(){st.limit=Math.max(st.limit,cfg.page);apply()},40)}).observe(tb,{childList:true});
+    apply();
+  }
+  function init(){LISTS.forEach(setup)}
+  init();setInterval(init,2000);
 })();
 </script>
 <script id="gb-mobile-js">
