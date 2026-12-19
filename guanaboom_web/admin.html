@@ -153,6 +153,10 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
     </div>
   </header>
   <main>
+    <nav class="module-nav" aria-label="Módulos administrativos">
+      <a href="#panorama">Panorama</a><a href="#ventas">Ventas</a><a href="#pedidos">Pedidos web</a><a href="#sodas">Sodas</a><a href="#productos">Productos</a><a href="#insumos">Insumos</a><a href="#inventario">Inventario</a><a href="#gastos">Gastos</a><a href="#caja">Caja</a><a href="#clientes">Clientes</a><a href="#reportes">Reportes</a><a href="#tienda">Tienda</a><a href="#avisos">Avisos</a>
+    </nav>
+
     <section class="welcome">
       <h2>Resumen financiero</h2>
       <p>Control de ventas e ingresos de GUANABOOM</p>
@@ -189,31 +193,6 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
       <div class="table-wrap"><table class="table-compact" style="min-width:360px"><thead><tr><th>Día</th><th>Visitas</th><th>Personas distintas</th></tr></thead><tbody id="visTable"><tr><td colspan="3" class="empty">Cargando...</td></tr></tbody></table></div>
       <p class="small-note">Cuenta una visita por persona y sesión en la página de pedidos. No cuenta tus entradas al admin ni las de tu celular si ya abriste el admin en él. "Personas distintas" cuenta un dispositivo una sola vez al día.</p>
       <p id="visMsg" class="message" role="status"></p>
-    </section>
-
-    <section class="panel section-anchor" id="pedidos">
-      <h3>📥 Pedidos recibidos desde la página web</h3>
-      <p class="small-note">Los pedidos nuevos quedan pendientes. Solo al confirmar aquí se crea la venta pagada y se descuenta el inventario. Confirma únicamente después de verificar el pago con el cliente.</p>
-      <div class="filter-actions">
-        <button type="button" class="primary" id="refreshOrders">Actualizar pedidos</button>
-        <button type="button" class="secondary" id="enableNotifs">🔔 Activar avisos en este dispositivo</button>
-        <label class="filter-field" style="min-width:190px">Estado
-          <select id="orderStatusFilter">
-            <option value="pending">Pendientes</option>
-            <option value="all">Todos</option>
-            <option value="confirmed">Confirmados</option>
-            <option value="rejected">Rechazados</option>
-          </select>
-        </label>
-      </div>
-      <p id="payVerifyNote" class="small-note" style="font-weight:700"></p>
-      <div class="table-wrap">
-        <table class="table-compact">
-          <thead><tr><th>Fecha</th><th>Número</th><th>Cliente / entrega</th><th>Detalle</th><th>Total</th><th>Pago indicado</th><th>Estado / acciones</th></tr></thead>
-          <tbody id="ordersTable"><tr><td colspan="7" class="empty">Cargando pedidos...</td></tr></tbody>
-        </table>
-      </div>
-      <p id="ordersMessage" class="message" role="status"></p>
     </section>
 
     <section class="panel section-anchor" id="ventas">
@@ -270,70 +249,31 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
       <p class="small-note">Las ventas anuladas se conservan en el historial, pero no se suman al total cobrado ni a los indicadores de ingresos.</p>
     </section>
 
-    <nav class="module-nav" aria-label="Módulos administrativos">
-      <a href="#panorama">Panorama</a><a href="#pedidos">Pedidos web</a><a href="#tienda">Tienda</a><a href="#avisos">Avisos</a><a href="#sodas">Sodas</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#insumos">Insumos</a><a href="#inventario">Inventario</a><a href="#gastos">Gastos</a><a href="#caja">Caja</a><a href="#clientes">Clientes</a><a href="#reportes">Reportes</a>
-    </nav>
-
-    <!-- TIENDA (horario, domicilio y cierre) -->
-    <section class="panel section-anchor" id="tienda">
-      <h3>🏪 Tienda en línea: horario, domicilio y cierre</h3>
-      <form id="storeForm">
-        <div class="form-grid">
-          <div class="field"><label for="stOpen">¿Recibir pedidos?</label><select id="stOpen"><option value="auto">Según el horario</option><option value="open">Forzar ABIERTO</option><option value="closed">CERRADO (no recibir pedidos)</option></select></div>
-          <div class="field"><label for="stFee">Valor del domicilio (COP)</label><input id="stFee" type="number" min="0" step="100" placeholder="Vacío = se confirma por WhatsApp"></div>
-          <div class="field"><label for="stFree">Domicilio gratis desde (COP en vasos)</label><input id="stFree" type="number" min="0" step="1000" placeholder="Vacío = nunca"></div>
-          <div class="field"><label for="stCoverage">Cobertura</label><input id="stCoverage" maxlength="80" placeholder="Neiva, Huila"></div>
-          <div class="field" style="grid-column:1/-1"><label for="stPromo">Texto de promoción (aparece arriba en la página)</label><input id="stPromo" maxlength="80" placeholder="Ej: 2x1 los martes. Vacío = ninguna"></div>
-          <div class="field" style="grid-column:1/-1"><label for="stTransfer">Datos para pago por transferencia (los ve el cliente)</label><textarea id="stTransfer" rows="2" maxlength="300" placeholder="Ej: Nequi 312 559 6282 · A nombre de GUANABOOM"></textarea></div>
-          <div class="field"><label for="stPayKey">Nubank: llave Bre-B o número para recibir pagos</label><input id="stPayKey" maxlength="60" placeholder="Lo que el cliente debe copiar para transferirte"></div>
-          <div class="field"><label for="stPayHolder">Nombre del titular de la cuenta</label><input id="stPayHolder" maxlength="60" placeholder="Ej: Luis Guzmán"></div>
-          <p class="small-note" style="grid-column:1/-1;margin:0">Si llenas la llave, al elegir "Transferencia" el cliente ve una pantalla de pago con el valor exacto y botones para copiar. Si tienes el código QR de tu llave, guárdalo como <b>imagenes/qr-pago.png</b> y aparecerá solo. Déjala vacía para el modo anterior.</p>
-        </div>
-        <h4 style="margin:18px 0 8px">Productos agotados</h4>
-        <p class="small-note" style="margin-top:0">Marca los sabores que se acabaron: en la página aparecen como "Agotado" y no se pueden pedir.</p>
-        <div id="stSoldOut"></div>
-        <label class="sold-check" style="margin-top:8px"><input type="checkbox" id="stAutoSold"> Marcar "Agotado" automáticamente cuando el inventario llegue a 0</label>
-        <h4 style="margin:18px 0 8px">Adicionales (toppings extra)</h4>
-        <p class="small-note" style="margin-top:0">Un adicional por línea con este formato: <b>Nombre | precio</b>. Ejemplo: Salsa extra | 1500</p>
-        <textarea id="stExtras" rows="5" placeholder="Salsa extra | 1500"></textarea>
-        <h4 style="margin:18px 0 8px">Domicilio por barrio o zona</h4>
-        <p class="small-note" style="margin-top:0">Opcional. Un barrio por línea con este formato: <b>Barrio | precio</b>. Ejemplo: Centro | 3000. Pon 0 para domicilio gratis en ese barrio. Si lo dejas vacío, se usa un solo valor de domicilio para todos.</p>
-        <textarea id="stZones" rows="5" placeholder="Centro | 3000&#10;Los Mártires | 4000"></textarea>
-        <h4 style="margin:18px 0 8px">📍 Punto físico</h4>
-        <p class="small-note" style="margin-top:0">Opcional. Cuando escribes la dirección, la página deja de decir "sólo domicilios", muestra tu punto y el botón "Cómo llegar". Si la dejas vacía, todo queda como antes.</p>
-        <div class="insumo-grid">
-          <div class="field"><label for="stKioskAddress">Dirección o ubicación</label><input id="stKioskAddress" maxlength="120" placeholder="Ej: Cra 5 #10-20, frente al parque"></div>
-          <div class="field"><label for="stKioskHours">Horario del punto</label><input id="stKioskHours" maxlength="80" placeholder="Ej: Lun a Sáb 3:00 pm - 9:00 pm"></div>
-          <div class="field" style="grid-column:1/-1"><label for="stKioskMap">Enlace de Google Maps (opcional)</label><input id="stKioskMap" maxlength="300" placeholder="https://maps.app.goo.gl/..."></div>
-        </div>
-        <h4 style="margin:18px 0 8px">Horario de atención</h4>
-        <div class="table-wrap"><table class="table-compact" style="min-width:420px"><thead><tr><th>Día</th><th>¿Atiende?</th><th>Abre</th><th>Cierra</th></tr></thead><tbody><tr><td><strong>Domingo</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn0" onchange="toggleHoursRow(0)"> Atiende</label></td><td><input type="time" id="hFrom0" value="12:00"></td><td><input type="time" id="hTo0" value="21:00"></td></tr><tr><td><strong>Lunes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn1" onchange="toggleHoursRow(1)"> Atiende</label></td><td><input type="time" id="hFrom1" value="12:00"></td><td><input type="time" id="hTo1" value="21:00"></td></tr><tr><td><strong>Martes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn2" onchange="toggleHoursRow(2)"> Atiende</label></td><td><input type="time" id="hFrom2" value="12:00"></td><td><input type="time" id="hTo2" value="21:00"></td></tr><tr><td><strong>Miércoles</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn3" onchange="toggleHoursRow(3)"> Atiende</label></td><td><input type="time" id="hFrom3" value="12:00"></td><td><input type="time" id="hTo3" value="21:00"></td></tr><tr><td><strong>Jueves</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn4" onchange="toggleHoursRow(4)"> Atiende</label></td><td><input type="time" id="hFrom4" value="12:00"></td><td><input type="time" id="hTo4" value="21:00"></td></tr><tr><td><strong>Viernes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn5" onchange="toggleHoursRow(5)"> Atiende</label></td><td><input type="time" id="hFrom5" value="12:00"></td><td><input type="time" id="hTo5" value="21:00"></td></tr><tr><td><strong>Sábado</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn6" onchange="toggleHoursRow(6)"> Atiende</label></td><td><input type="time" id="hFrom6" value="12:00"></td><td><input type="time" id="hTo6" value="21:00"></td></tr></tbody></table></div>
-        <p class="small-note">Fuera de horario la página muestra "Cerrado" pero deja programar pedidos. Con "CERRADO" se bloquean los pedidos de inmediato. Hora de Colombia.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="primary" type="submit" id="saveStoreButton">Guardar cambios de la tienda</button><button class="secondary" type="button" id="closeNowButton">⛔ Cerrar pedidos ahora</button><button class="secondary" type="button" id="openAutoButton">↺ Volver al horario</button></div>
-        <p id="storeMessage" class="message" role="status"></p>
-      </form>
-    </section>
-
-    <section class="panel section-anchor" id="avisos">
-      <h3>🔔 Avisos de pedidos al celular</h3>
-      <p class="small-note" style="margin-top:0">Cuando alguien pide en la página (o dice que ya pagó) te llega una notificación al celular <b>aunque el admin esté cerrado</b>. Se usa la app gratuita <b>ntfy</b>.</p>
-      <ol class="small-note" style="line-height:1.9;padding-left:20px">
-        <li>Instala <b>ntfy</b> en tu celular (App Store o Google Play) y ábrela.</li>
-        <li>Aquí abajo toca <b>Crear nombre de canal</b> y luego <b>Guardar</b>.</li>
-        <li>En la app ntfy toca <b>+</b> y escribe exactamente ese nombre de canal (deja el servidor ntfy.sh). Acepta los permisos de notificaciones.</li>
-        <li>Toca <b>Enviar prueba</b>: debe sonar el celular en segundos.</li>
-      </ol>
-      <div class="insumo-grid" style="grid-template-columns:2fr 1fr 1fr">
-        <div class="field"><label for="ntfyTopic">Nombre del canal (es como una clave: no lo compartas)</label><input id="ntfyTopic" maxlength="64" autocomplete="off" placeholder="guanaboom-xxxxxxxx"></div>
-        <div class="field"><label>&nbsp;</label><button class="secondary" type="button" id="ntfyGen">Crear nombre de canal</button></div>
-        <div class="field"><label>&nbsp;</label><button class="primary" type="button" id="ntfySave">Guardar</button></div>
+    <section class="panel section-anchor" id="pedidos">
+      <h3>📥 Pedidos recibidos desde la página web</h3>
+      <p class="small-note">Los pedidos nuevos quedan pendientes. Solo al confirmar aquí se crea la venta pagada y se descuenta el inventario. Confirma únicamente después de verificar el pago con el cliente.</p>
+      <div class="filter-actions">
+        <button type="button" class="primary" id="refreshOrders">Actualizar pedidos</button>
+        <button type="button" class="secondary" id="enableNotifs">🔔 Activar avisos en este dispositivo</button>
+        <label class="filter-field" style="min-width:190px">Estado
+          <select id="orderStatusFilter">
+            <option value="pending">Pendientes</option>
+            <option value="all">Todos</option>
+            <option value="confirmed">Confirmados</option>
+            <option value="rejected">Rechazados</option>
+          </select>
+        </label>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="secondary" type="button" id="ntfyTest">📲 Enviar prueba</button><button class="secondary" type="button" id="ntfyRefresh">Actualizar estado</button></div>
-      <div id="ntfyStatus" class="small-note" style="line-height:1.8;margin-top:12px"></div>
-      <p id="ntfyMsg" class="message" role="status"></p>
+      <p id="payVerifyNote" class="small-note" style="font-weight:700"></p>
+      <div class="table-wrap">
+        <table class="table-compact">
+          <thead><tr><th>Fecha</th><th>Número</th><th>Cliente / entrega</th><th>Detalle</th><th>Total</th><th>Pago indicado</th><th>Estado / acciones</th></tr></thead>
+          <tbody id="ordersTable"><tr><td colspan="7" class="empty">Cargando pedidos...</td></tr></tbody>
+        </table>
+      </div>
+      <p id="ordersMessage" class="message" role="status"></p>
     </section>
 
-    <!-- PRODUCTOS -->
     <section class="panel section-anchor" id="sodas">
       <h3>🥤 Sodas (punto físico)</h3>
       <p class="small-note" style="margin-top:0">Gold Boom (maracuyá y mango), Green Boom (lulo y mango biche) y Red Boom (fresa y cereza). Cada soda es un producto con categoría «Sodas» y su receta de insumos, por eso sus ventas, costos y utilidad ya entran solos a Panorama, Caja y Reportes. Aquí ves solo lo de sodas.</p>
@@ -392,8 +332,6 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
       </div>
     </section>
 
-
-    <!-- INSUMOS Y COSTOS DE RECETAS -->
     <section class="panel section-anchor" id="insumos">
       <h3>🥭 Insumos y costos de preparación</h3>
       <p class="small-note">Registra lo que compras para preparar tus productos. El sistema calcula automáticamente el costo por gramo, mililitro o unidad y permite usarlo en las recetas.</p>
@@ -450,7 +388,6 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
       <div class="table-wrap"><table class="table-compact"><thead><tr><th>Fecha</th><th>Insumo</th><th>Movimiento</th><th>Cantidad</th><th>Existencia después</th><th>Detalle</th></tr></thead><tbody id="ingredientMovementsTable"><tr><td colspan="6" class="empty">Cargando movimientos...</td></tr></tbody></table></div>
     </section>
 
-    <!-- INVENTARIO -->
     <section class="panel section-anchor" id="inventario">
       <h3>📦 Inventario y movimientos</h3>
       <div class="module-grid">
@@ -484,7 +421,6 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
       </div>
     </section>
 
-    <!-- GASTOS -->
     <section class="panel section-anchor" id="gastos">
       <h3>💸 Gastos del negocio</h3>
       <div class="filter-actions" style="margin-bottom:10px"><button type="button" class="secondary" id="copyFixedExpenses">📋 Copiar gastos fijos del mes anterior</button><span id="fixedExpMessage" class="message" role="status" style="margin:0 0 0 8px"></span></div>
@@ -516,8 +452,6 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
       </div>
     </section>
 
-    <!-- REPORTES -->
-    <!-- CAJA -->
     <section class="panel section-anchor" id="caja">
       <h3>🧾 Cierre de caja</h3>
       <p class="small-note" style="margin-top:0">Compara lo que debería haber (ventas pagadas menos gastos de ese día, por método de pago) con lo que realmente contaste.</p>
@@ -531,7 +465,6 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
       <div class="table-wrap"><table class="table-compact" style="min-width:420px"><thead><tr><th>Fecha</th><th>Resultado</th><th>Observaciones</th></tr></thead><tbody id="cashHistory"></tbody></table></div>
     </section>
 
-    <!-- CLIENTES -->
     <section class="panel section-anchor" id="clientes">
       <h3>⭐ Clientes frecuentes</h3>
       <p class="small-note" style="margin-top:0">Se calcula con los pedidos web confirmados. El botón de WhatsApp aparece cuando el cliente dejó su teléfono en la página.</p>
@@ -560,6 +493,64 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
       <div class="table-wrap">
         <table class="table-compact"><thead><tr><th>Categoría</th><th>Total</th></tr></thead><tbody id="expenseCategoryReport"><tr><td colspan="2" class="empty">Genera un reporte mensual.</td></tr></tbody></table>
       </div>
+    </section>
+
+    <section class="panel section-anchor" id="tienda">
+      <h3>🏪 Tienda en línea: horario, domicilio y cierre</h3>
+      <form id="storeForm">
+        <div class="form-grid">
+          <div class="field"><label for="stOpen">¿Recibir pedidos?</label><select id="stOpen"><option value="auto">Según el horario</option><option value="open">Forzar ABIERTO</option><option value="closed">CERRADO (no recibir pedidos)</option></select></div>
+          <div class="field"><label for="stFee">Valor del domicilio (COP)</label><input id="stFee" type="number" min="0" step="100" placeholder="Vacío = se confirma por WhatsApp"></div>
+          <div class="field"><label for="stFree">Domicilio gratis desde (COP en vasos)</label><input id="stFree" type="number" min="0" step="1000" placeholder="Vacío = nunca"></div>
+          <div class="field"><label for="stCoverage">Cobertura</label><input id="stCoverage" maxlength="80" placeholder="Neiva, Huila"></div>
+          <div class="field" style="grid-column:1/-1"><label for="stPromo">Texto de promoción (aparece arriba en la página)</label><input id="stPromo" maxlength="80" placeholder="Ej: 2x1 los martes. Vacío = ninguna"></div>
+          <div class="field" style="grid-column:1/-1"><label for="stTransfer">Datos para pago por transferencia (los ve el cliente)</label><textarea id="stTransfer" rows="2" maxlength="300" placeholder="Ej: Nequi 312 559 6282 · A nombre de GUANABOOM"></textarea></div>
+          <div class="field"><label for="stPayKey">Nubank: llave Bre-B o número para recibir pagos</label><input id="stPayKey" maxlength="60" placeholder="Lo que el cliente debe copiar para transferirte"></div>
+          <div class="field"><label for="stPayHolder">Nombre del titular de la cuenta</label><input id="stPayHolder" maxlength="60" placeholder="Ej: Luis Guzmán"></div>
+          <p class="small-note" style="grid-column:1/-1;margin:0">Si llenas la llave, al elegir "Transferencia" el cliente ve una pantalla de pago con el valor exacto y botones para copiar. Si tienes el código QR de tu llave, guárdalo como <b>imagenes/qr-pago.png</b> y aparecerá solo. Déjala vacía para el modo anterior.</p>
+        </div>
+        <h4 style="margin:18px 0 8px">Productos agotados</h4>
+        <p class="small-note" style="margin-top:0">Marca los sabores que se acabaron: en la página aparecen como "Agotado" y no se pueden pedir.</p>
+        <div id="stSoldOut"></div>
+        <label class="sold-check" style="margin-top:8px"><input type="checkbox" id="stAutoSold"> Marcar "Agotado" automáticamente cuando el inventario llegue a 0</label>
+        <h4 style="margin:18px 0 8px">Adicionales (toppings extra)</h4>
+        <p class="small-note" style="margin-top:0">Un adicional por línea con este formato: <b>Nombre | precio</b>. Ejemplo: Salsa extra | 1500</p>
+        <textarea id="stExtras" rows="5" placeholder="Salsa extra | 1500"></textarea>
+        <h4 style="margin:18px 0 8px">Domicilio por barrio o zona</h4>
+        <p class="small-note" style="margin-top:0">Opcional. Un barrio por línea con este formato: <b>Barrio | precio</b>. Ejemplo: Centro | 3000. Pon 0 para domicilio gratis en ese barrio. Si lo dejas vacío, se usa un solo valor de domicilio para todos.</p>
+        <textarea id="stZones" rows="5" placeholder="Centro | 3000&#10;Los Mártires | 4000"></textarea>
+        <h4 style="margin:18px 0 8px">📍 Punto físico</h4>
+        <p class="small-note" style="margin-top:0">Opcional. Cuando escribes la dirección, la página deja de decir "sólo domicilios", muestra tu punto y el botón "Cómo llegar". Si la dejas vacía, todo queda como antes.</p>
+        <div class="insumo-grid">
+          <div class="field"><label for="stKioskAddress">Dirección o ubicación</label><input id="stKioskAddress" maxlength="120" placeholder="Ej: Cra 5 #10-20, frente al parque"></div>
+          <div class="field"><label for="stKioskHours">Horario del punto</label><input id="stKioskHours" maxlength="80" placeholder="Ej: Lun a Sáb 3:00 pm - 9:00 pm"></div>
+          <div class="field" style="grid-column:1/-1"><label for="stKioskMap">Enlace de Google Maps (opcional)</label><input id="stKioskMap" maxlength="300" placeholder="https://maps.app.goo.gl/..."></div>
+        </div>
+        <h4 style="margin:18px 0 8px">Horario de atención</h4>
+        <div class="table-wrap"><table class="table-compact" style="min-width:420px"><thead><tr><th>Día</th><th>¿Atiende?</th><th>Abre</th><th>Cierra</th></tr></thead><tbody><tr><td><strong>Domingo</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn0" onchange="toggleHoursRow(0)"> Atiende</label></td><td><input type="time" id="hFrom0" value="12:00"></td><td><input type="time" id="hTo0" value="21:00"></td></tr><tr><td><strong>Lunes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn1" onchange="toggleHoursRow(1)"> Atiende</label></td><td><input type="time" id="hFrom1" value="12:00"></td><td><input type="time" id="hTo1" value="21:00"></td></tr><tr><td><strong>Martes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn2" onchange="toggleHoursRow(2)"> Atiende</label></td><td><input type="time" id="hFrom2" value="12:00"></td><td><input type="time" id="hTo2" value="21:00"></td></tr><tr><td><strong>Miércoles</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn3" onchange="toggleHoursRow(3)"> Atiende</label></td><td><input type="time" id="hFrom3" value="12:00"></td><td><input type="time" id="hTo3" value="21:00"></td></tr><tr><td><strong>Jueves</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn4" onchange="toggleHoursRow(4)"> Atiende</label></td><td><input type="time" id="hFrom4" value="12:00"></td><td><input type="time" id="hTo4" value="21:00"></td></tr><tr><td><strong>Viernes</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn5" onchange="toggleHoursRow(5)"> Atiende</label></td><td><input type="time" id="hFrom5" value="12:00"></td><td><input type="time" id="hTo5" value="21:00"></td></tr><tr><td><strong>Sábado</strong></td><td><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hOn6" onchange="toggleHoursRow(6)"> Atiende</label></td><td><input type="time" id="hFrom6" value="12:00"></td><td><input type="time" id="hTo6" value="21:00"></td></tr></tbody></table></div>
+        <p class="small-note">Fuera de horario la página muestra "Cerrado" pero deja programar pedidos. Con "CERRADO" se bloquean los pedidos de inmediato. Hora de Colombia.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="primary" type="submit" id="saveStoreButton">Guardar cambios de la tienda</button><button class="secondary" type="button" id="closeNowButton">⛔ Cerrar pedidos ahora</button><button class="secondary" type="button" id="openAutoButton">↺ Volver al horario</button></div>
+        <p id="storeMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel section-anchor" id="avisos">
+      <h3>🔔 Avisos de pedidos al celular</h3>
+      <p class="small-note" style="margin-top:0">Cuando alguien pide en la página (o dice que ya pagó) te llega una notificación al celular <b>aunque el admin esté cerrado</b>. Se usa la app gratuita <b>ntfy</b>.</p>
+      <ol class="small-note" style="line-height:1.9;padding-left:20px">
+        <li>Instala <b>ntfy</b> en tu celular (App Store o Google Play) y ábrela.</li>
+        <li>Aquí abajo toca <b>Crear nombre de canal</b> y luego <b>Guardar</b>.</li>
+        <li>En la app ntfy toca <b>+</b> y escribe exactamente ese nombre de canal (deja el servidor ntfy.sh). Acepta los permisos de notificaciones.</li>
+        <li>Toca <b>Enviar prueba</b>: debe sonar el celular en segundos.</li>
+      </ol>
+      <div class="insumo-grid" style="grid-template-columns:2fr 1fr 1fr">
+        <div class="field"><label for="ntfyTopic">Nombre del canal (es como una clave: no lo compartas)</label><input id="ntfyTopic" maxlength="64" autocomplete="off" placeholder="guanaboom-xxxxxxxx"></div>
+        <div class="field"><label>&nbsp;</label><button class="secondary" type="button" id="ntfyGen">Crear nombre de canal</button></div>
+        <div class="field"><label>&nbsp;</label><button class="primary" type="button" id="ntfySave">Guardar</button></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="secondary" type="button" id="ntfyTest">📲 Enviar prueba</button><button class="secondary" type="button" id="ntfyRefresh">Actualizar estado</button></div>
+      <div id="ntfyStatus" class="small-note" style="line-height:1.8;margin-top:12px"></div>
+      <p id="ntfyMsg" class="message" role="status"></p>
     </section>
 
   </main>
@@ -2732,7 +2723,7 @@ checkSession();
   const setup=()=>{
     const dash=document.getElementById('dashboard'); if(!dash||dash.dataset.redesignReady)return; dash.dataset.redesignReady='1';
     const nav=dash.querySelector('.module-nav'); if(!nav)return;
-    const icons={'pedidos':'📥','ventas':'💳','productos':'🍧','insumos':'🥭','inventario':'📦','gastos':'💸','reportes':'📊','avisos':'🔔','sodas':'🥤'};
+    const icons={'pedidos':'📥','ventas':'💳','productos':'🍧','insumos':'🥭','inventario':'📦','gastos':'💸','reportes':'📊','avisos':'🔔','sodas':'🥤','panorama':'📈','tienda':'🏪','caja':'🧾','clientes':'⭐'};
     nav.querySelectorAll('a').forEach(a=>{const id=(a.getAttribute('href')||'').slice(1);a.dataset.icon=icons[id]||'•';});
     const side=document.createElement('aside');side.className='gb-sidebar';side.setAttribute('aria-label','Navegación principal');
     side.innerHTML='<div class="gb-side-brand"><div class="gb-brand-mark">🍈</div><div><strong>GUANABOOM</strong><small>CONTROL CENTER</small></div></div><div class="gb-side-label">GESTIÓN DEL NEGOCIO</div>';
@@ -2740,7 +2731,7 @@ checkSession();
     const foot=document.createElement('div');foot.className='gb-side-foot';foot.innerHTML='<b>Más fruta. Más sabor. Más BOOM.</b>Panel administrativo · Neiva';side.appendChild(foot);
     dash.insertBefore(side,dash.firstChild);
     const links=[...nav.querySelectorAll('a')];
-    const activate=()=>{let current='pedidos';for(const a of links){const sec=document.getElementById(a.hash.slice(1));if(sec&&sec.getBoundingClientRect().top<180)current=sec.id;}links.forEach(a=>a.classList.toggle('active',a.hash==='#'+current));};
+    const activate=()=>{let current='panorama';for(const a of links){const sec=document.getElementById(a.hash.slice(1));if(sec&&sec.getBoundingClientRect().top<180)current=sec.id;}if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-6&&links.length)current=links[links.length-1].hash.slice(1);links.forEach(a=>a.classList.toggle('active',a.hash==='#'+current));};
     window.addEventListener('scroll',activate,{passive:true});links.forEach(a=>a.addEventListener('click',()=>{links.forEach(x=>x.classList.remove('active'));a.classList.add('active');}));activate();
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
