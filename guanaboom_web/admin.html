@@ -107,7 +107,7 @@ button,.action-button{min-height:42px}
 .gb-listfoot button{min-height:38px;padding:8px 14px;border-radius:10px}
 body.modo-ventas main>section:not(#pedidos):not(#ventas):not(#historialVentas){display:none!important}
 body.modo-ventas .module-nav a:not([href="#pedidos"]):not([href="#ventas"]):not([href="#historialVentas"]){display:none!important}
-body.modo-ventas main{display:flex;flex-direction:column}body.modo-ventas #ventas{order:1}body.modo-ventas #pedidos{order:2}body.modo-ventas #historialVentas{order:3}body.modo-ventas #saveSale,body.modo-ventas #addLineBtn{min-height:52px;font-size:17px}
+body.modo-ventas #saveSale,body.modo-ventas #addLineBtn{min-height:52px;font-size:17px}
 body.modo-ventas #ventas input,body.modo-ventas #ventas select{font-size:17px!important}
 body.modo-ventas #modeButton{background:#24522b;color:#fff}
 @media(max-width:700px){body.modo-ventas .gb-sidebar .module-nav a{flex:1 0 33%!important}}
@@ -271,7 +271,7 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
     </section>
 
     <nav class="module-nav" aria-label="Módulos administrativos">
-      <a href="#panorama">Panorama</a><a href="#pedidos">Pedidos web</a><a href="#tienda">Tienda</a><a href="#avisos">Avisos</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#insumos">Insumos</a><a href="#inventario">Inventario</a><a href="#gastos">Gastos</a><a href="#caja">Caja</a><a href="#clientes">Clientes</a><a href="#reportes">Reportes</a>
+      <a href="#panorama">Panorama</a><a href="#pedidos">Pedidos web</a><a href="#tienda">Tienda</a><a href="#avisos">Avisos</a><a href="#sodas">Sodas</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#insumos">Insumos</a><a href="#inventario">Inventario</a><a href="#gastos">Gastos</a><a href="#caja">Caja</a><a href="#clientes">Clientes</a><a href="#reportes">Reportes</a>
     </nav>
 
     <!-- TIENDA (horario, domicilio y cierre) -->
@@ -334,6 +334,30 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
     </section>
 
     <!-- PRODUCTOS -->
+    <section class="panel section-anchor" id="sodas">
+      <h3>🥤 Sodas (punto físico)</h3>
+      <p class="small-note" style="margin-top:0">Gold Boom (maracuyá y mango), Green Boom (lulo y mango biche) y Red Boom (fresa y cereza). Cada soda es un producto con categoría «Sodas» y su receta de insumos, por eso sus ventas, costos y utilidad ya entran solos a Panorama, Caja y Reportes. Aquí ves solo lo de sodas.</p>
+      <div class="cards" id="sodaCards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="card"><span>Sodas vendidas hoy</span><h2 id="sodaUnitsToday">–</h2></div>
+        <div class="card"><span>Ventas de sodas hoy</span><h2 id="sodaSalesToday">–</h2></div>
+        <div class="card"><span>Utilidad de sodas hoy</span><h2 id="sodaProfitToday">–</h2></div>
+        <div class="card"><span>Vendidas (30 días)</span><h2 id="sodaUnits30">–</h2></div>
+        <div class="card"><span>Ventas (30 días)</span><h2 id="sodaSales30">–</h2></div>
+        <div class="card"><span>Utilidad (30 días)</span><h2 id="sodaProfit30">–</h2><small id="sodaMargin30" class="subtle"></small></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px">
+        <button class="primary" type="button" id="sodaSell">💳 Vender una soda</button>
+        <button class="secondary" type="button" id="sodaNewProduct">➕ Nueva soda</button>
+        <button class="secondary" type="button" id="sodaNewIngredient">➕ Nuevo insumo de sodas</button>
+        <button class="secondary" type="button" id="sodaRefresh">Actualizar</button>
+      </div>
+      <h4>Sabores</h4>
+      <div class="table-wrap"><table class="table-compact" style="min-width:760px"><thead><tr><th>Soda</th><th>Precio</th><th>Costo</th><th>Utilidad por vaso</th><th>Vendidas (30 d)</th><th>Ventas (30 d)</th><th>Utilidad (30 d)</th><th>Receta</th><th>Acciones</th></tr></thead><tbody id="sodaProducts"><tr><td colspan="9" class="empty">Cargando sodas...</td></tr></tbody></table></div>
+      <h4>Insumos de sodas</h4>
+      <div class="table-wrap"><table class="table-compact" style="min-width:700px"><thead><tr><th>Insumo</th><th>Existencia</th><th>Alerta</th><th>Costo por unidad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="sodaIngredients"><tr><td colspan="6" class="empty">Cargando insumos...</td></tr></tbody></table></div>
+      <p id="sodaMsg" class="message" role="status"></p>
+    </section>
+
     <section class="panel section-anchor" id="productos">
       <h3>🧃 Gestión de productos</h3>
       <form id="productForm">
@@ -382,6 +406,7 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
             <div class="field"><label for="ingredientQuantity">Cantidad que trae</label><input id="ingredientQuantity" type="number" min="0.001" step="any" required placeholder="5000"></div>
             <div class="field"><label for="ingredientUnit">Unidad</label><select id="ingredientUnit"><option value="g">gramos (g)</option><option value="ml">mililitros (ml)</option><option value="unidad">unidades</option></select></div>
             <div class="field"><label for="ingredientPrice">Precio que pagaste (COP)</label><input id="ingredientPrice" type="number" min="1" step="1" required placeholder="50000"></div>
+            <div class="field"><label for="ingredientCategory">Para</label><select id="ingredientCategory"><option value="General">Granizados / general</option><option value="Sodas">Sodas</option></select></div>
             <div class="field"><label for="ingredientLowStockThreshold">Alerta de stock bajo</label><input id="ingredientLowStockThreshold" type="number" min="0" step="any" value="0" required></div>
           </div>
           <p class="subtle" id="ingredientCostPreview">Costo por unidad: —</p>
@@ -1320,7 +1345,7 @@ async function loadIngredients(){
     const values=[item.name,`${Number(item.purchase_quantity).toLocaleString('es-CO')} ${ingredientUnitLabel(item.unit)}`,money(item.purchase_price),money(ingredientCost(item))+' / '+ingredientUnitLabel(item.unit),`${stock.toLocaleString('es-CO')} ${ingredientUnitLabel(item.unit)}`,(uses||[]).map(x=>x.products?.name).filter(Boolean).join(', ')||'—'];
     values.forEach((v,index)=>{const td=document.createElement('td');td.textContent=v;if(index===4&&stock<=low)td.className='low-stock';tr.appendChild(td);});
     const td=document.createElement('td'),edit=document.createElement('button'),del=document.createElement('button');
-    edit.type='button';edit.className='action-button';edit.textContent='Editar';edit.onclick=()=>{document.getElementById('ingredientId').value=item.id;document.getElementById('ingredientName').value=item.name;document.getElementById('ingredientQuantity').value=item.purchase_quantity;document.getElementById('ingredientUnit').value=item.unit;document.getElementById('ingredientPrice').value=item.purchase_price;document.getElementById('ingredientLowStockThreshold').value=item.low_stock_threshold??0;document.getElementById('saveIngredientButton').textContent='Actualizar insumo';updateIngredientPreview();document.getElementById('insumos').scrollIntoView({behavior:'smooth'});};
+    edit.type='button';edit.className='action-button';edit.textContent='Editar';edit.onclick=()=>{document.getElementById('ingredientId').value=item.id;document.getElementById('ingredientName').value=item.name;document.getElementById('ingredientQuantity').value=item.purchase_quantity;document.getElementById('ingredientUnit').value=item.unit;document.getElementById('ingredientPrice').value=item.purchase_price;document.getElementById('ingredientLowStockThreshold').value=item.low_stock_threshold??0;document.getElementById('ingredientCategory').value=(window.__ingCat&&window.__ingCat[item.id])||'General';document.getElementById('saveIngredientButton').textContent='Actualizar insumo';updateIngredientPreview();document.getElementById('insumos').scrollIntoView({behavior:'smooth'});};
     del.type='button';del.className='danger-button';del.textContent='Borrar';del.onclick=async()=>{if(!confirm(`¿Borrar el insumo "${item.name}"? Se quitará también de las recetas donde se usa.`))return;let r=await supabaseClient.rpc('admin_delete_ingredient',{p_id:item.id,p_force:false});if(r.error&&/foreign key|violates/i.test(r.error.message||'')){if(!confirm(`"${item.name}" tiene entradas, pérdidas o movimientos de inventario registrados. ¿Borrar también ese historial? No se puede deshacer.`))return;r=await supabaseClient.rpc('admin_delete_ingredient',{p_id:item.id,p_force:true});}if(r.error){alert(/admin_delete_ingredient|schema cache|could not find/i.test(r.error.message||'')?'Falta correr GUANABOOM_arreglo_borrar_insumo.sql en Supabase.':'No se pudo borrar: '+r.error.message);return;}await loadIngredients();};
     td.append(edit,del);tr.appendChild(td);body.appendChild(tr);
   }
@@ -1339,9 +1364,11 @@ async function loadIngredients(){
 
 function resetIngredientForm(){document.getElementById('ingredientForm').reset();document.getElementById('ingredientLowStockThreshold').value=0;document.getElementById('ingredientId').value='';document.getElementById('saveIngredientButton').textContent='Guardar insumo';updateIngredientPreview();}
 document.getElementById('ingredientForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('saveIngredientButton'),msg=document.getElementById('ingredientMessage');btn.disabled=true;try{
- const id=document.getElementById('ingredientId').value;const payload={name:document.getElementById('ingredientName').value.trim(),purchase_quantity:Number(document.getElementById('ingredientQuantity').value),unit:document.getElementById('ingredientUnit').value,purchase_price:Number(document.getElementById('ingredientPrice').value),low_stock_threshold:Number(document.getElementById('ingredientLowStockThreshold').value)};
+ const id=document.getElementById('ingredientId').value;const payload={name:document.getElementById('ingredientName').value.trim(),purchase_quantity:Number(document.getElementById('ingredientQuantity').value),unit:document.getElementById('ingredientUnit').value,purchase_price:Number(document.getElementById('ingredientPrice').value),low_stock_threshold:Number(document.getElementById('ingredientLowStockThreshold').value),category:document.getElementById('ingredientCategory').value};
  if(!payload.name||payload.purchase_quantity<=0||payload.purchase_price<=0||payload.low_stock_threshold<0)throw new Error('Verifica el nombre, la cantidad y el precio.');
- const result=id?await supabaseClient.from('ingredients').update(payload).eq('id',id):await supabaseClient.from('ingredients').insert({...payload,stock_quantity:payload.purchase_quantity});
+ const saveIng=p=>id?supabaseClient.from('ingredients').update(p).eq('id',id):supabaseClient.from('ingredients').insert({...p,stock_quantity:p.purchase_quantity});
+ let result=await saveIng(payload);
+ if(result.error&&/category/i.test(result.error.message||'')){if(payload.category==='Sodas')throw new Error('Falta correr GUANABOOM_mejoras_v10_sodas.sql en Supabase para marcar insumos de sodas.');const p2={...payload};delete p2.category;result=await saveIng(p2);}
  if(result.error)throw result.error;setMessage(msg,id?'Insumo actualizado. Los costos de las recetas se recalcularán.':'Insumo guardado correctamente.','success');resetIngredientForm();await loadIngredients();await recalculateAllRecipeCosts();
  }catch(err){setMessage(msg,'Error: '+err.message,'error');}finally{btn.disabled=false;}});
 document.getElementById('cancelIngredientEdit').addEventListener('click',resetIngredientForm);
@@ -2705,7 +2732,7 @@ checkSession();
   const setup=()=>{
     const dash=document.getElementById('dashboard'); if(!dash||dash.dataset.redesignReady)return; dash.dataset.redesignReady='1';
     const nav=dash.querySelector('.module-nav'); if(!nav)return;
-    const icons={'pedidos':'📥','ventas':'💳','productos':'🍧','insumos':'🥭','inventario':'📦','gastos':'💸','reportes':'📊','avisos':'🔔'};
+    const icons={'pedidos':'📥','ventas':'💳','productos':'🍧','insumos':'🥭','inventario':'📦','gastos':'💸','reportes':'📊','avisos':'🔔','sodas':'🥤'};
     nav.querySelectorAll('a').forEach(a=>{const id=(a.getAttribute('href')||'').slice(1);a.dataset.icon=icons[id]||'•';});
     const side=document.createElement('aside');side.className='gb-sidebar';side.setAttribute('aria-label','Navegación principal');
     side.innerHTML='<div class="gb-side-brand"><div class="gb-brand-mark">🍈</div><div><strong>GUANABOOM</strong><small>CONTROL CENTER</small></div></div><div class="gb-side-label">GESTIÓN DEL NEGOCIO</div>';
@@ -3097,6 +3124,113 @@ pollForNewWebOrders = async function () {
   }
   function init(){LISTS.forEach(setup)}
   init();setInterval(init,2000);
+})();
+</script>
+<script id="gb-v10-js">
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var money2=function(n){return money(Math.round(Number(n)||0))};
+  var nf=function(n){return new Intl.NumberFormat("es-CO",{maximumFractionDigits:2}).format(Number(n)||0)};
+  function cell(tr,text,label,cls){var td=document.createElement("td");td.textContent=String(text);if(cls)td.className=cls;tr.appendChild(td);return td}
+  function btn(label,fn,cls){var b=document.createElement("button");b.type="button";b.className=cls||"action-button";b.textContent=label;b.onclick=fn;return b}
+  function goto(id){var e=$(id);if(e)e.scrollIntoView({behavior:"smooth"})}
+  function clickRowButton(tbodyId,name,text){
+    var rows=document.querySelectorAll("#"+tbodyId+" tr");
+    for(var i=0;i<rows.length;i++){
+      var first=(rows[i].children[0]||{}).textContent||"";
+      if(first.trim().toLowerCase()===String(name).trim().toLowerCase()){
+        var bs=rows[i].querySelectorAll("button");
+        for(var j=0;j<bs.length;j++){if((bs[j].textContent||"").trim()===text){bs[j].click();return true}}
+      }
+    }
+    return false;
+  }
+  var running=false,again=false;
+  async function loadSodas(){
+    if(running){again=true;return}
+    running=true;
+    var msg=$("sodaMsg");
+    try{
+      var pr=await supabaseClient.from("products").select("id,name,price,cost_price,active,stock_quantity,category").ilike("category","sodas").order("name");
+      if(pr.error)throw pr.error;
+      var prods=pr.data||[],ids=prods.map(function(p){return p.id});
+      var recipes=[];
+      if(ids.length){var rr=await supabaseClient.from("product_recipes").select("product_id,ingredient_id,quantity").in("product_id",ids);if(rr.error)throw rr.error;recipes=rr.data||[]}
+      var ir=await supabaseClient.from("ingredients").select("id,name,unit,purchase_quantity,purchase_price,stock_quantity,low_stock_threshold,category").order("name");
+      var hasCat=true;
+      if(ir.error&&/category/i.test(ir.error.message||"")){hasCat=false;ir=await supabaseClient.from("ingredients").select("id,name,unit,purchase_quantity,purchase_price,stock_quantity,low_stock_threshold").order("name")}
+      if(ir.error)throw ir.error;
+      var ings=ir.data||[];
+      window.__ingCat={};ings.forEach(function(i){window.__ingCat[i.id]=i.category||"General"});
+      // ventas
+      var since=new Date();since.setHours(0,0,0,0);var today0=since.getTime();since=new Date(since.getTime()-29*864e5);
+      var items=[];
+      if(ids.length){
+        var sr=await supabaseClient.from("sale_items").select("product_id,quantity,unit_price,unit_cost,subtotal,sales!inner(created_at,status)").in("product_id",ids).eq("sales.status","paid").gte("sales.created_at",since.toISOString()).limit(5000);
+        if(sr.error)throw sr.error;items=sr.data||[];
+      }
+      var stat={},tot={u30:0,s30:0,p30:0,uT:0,sT:0,pT:0};
+      items.forEach(function(it){
+        var q=Number(it.quantity)||0,rev=Number(it.subtotal!=null?it.subtotal:q*Number(it.unit_price))||0,prof=rev-q*(Number(it.unit_cost)||0);
+        var st=stat[it.product_id]=stat[it.product_id]||{u:0,s:0,p:0};
+        st.u+=q;st.s+=rev;st.p+=prof;tot.u30+=q;tot.s30+=rev;tot.p30+=prof;
+        var d=new Date((it.sales||{}).created_at).getTime();
+        if(d>=today0){tot.uT+=q;tot.sT+=rev;tot.pT+=prof}
+      });
+      $("sodaUnitsToday").textContent=nf(tot.uT);$("sodaSalesToday").textContent=money2(tot.sT);$("sodaProfitToday").textContent=money2(tot.pT);
+      $("sodaUnits30").textContent=nf(tot.u30);$("sodaSales30").textContent=money2(tot.s30);$("sodaProfit30").textContent=money2(tot.p30);
+      $("sodaMargin30").textContent=tot.s30?"Margen "+Math.round(tot.p30/tot.s30*100)+"%":"";
+      // tabla de sodas
+      var tb=$("sodaProducts");tb.innerHTML="";
+      if(!prods.length){var tr0=document.createElement("tr"),td0=document.createElement("td");td0.colSpan=9;td0.className="empty";td0.textContent="Aún no hay sodas. Corre GUANABOOM_mejoras_v10_sodas.sql o usa «Nueva soda».";tr0.appendChild(td0);tb.appendChild(tr0)}
+      var sodaIng={};
+      prods.forEach(function(p){
+        var rc=recipes.filter(function(r){return r.product_id===p.id});rc.forEach(function(r){sodaIng[r.ingredient_id]=1});
+        var st=stat[p.id]||{u:0,s:0,p:0},cost=Number(p.cost_price)||0,pr=Number(p.price)||0;
+        var tr=document.createElement("tr");
+        cell(tr,p.name+(p.active?"":" (inactiva)"));cell(tr,money2(pr));cell(tr,money2(cost));
+        cell(tr,money2(pr-cost)+(pr?" ("+Math.round((pr-cost)/pr*100)+"%)":""));
+        cell(tr,nf(st.u));cell(tr,money2(st.s));cell(tr,money2(st.p));
+        cell(tr,rc.length?("✅ "+rc.length+" insumos"):"⚠️ Sin receta (costo $0)");
+        var td=document.createElement("td");
+        td.appendChild(btn("Vender",function(){var sel=$("productSelect");if(sel){sel.value=String(p.id);sel.dispatchEvent(new Event("change"))}goto("ventas")}));
+        td.appendChild(btn("Receta / editar",function(){goto("productos");setTimeout(function(){if(!clickRowButton("productsTable",p.name,"Editar"))setMessage(msg,"No encontré la soda en la lista de productos.","error")},350)}));
+        tr.appendChild(td);tb.appendChild(tr);
+      });
+      // insumos de sodas
+      var list=ings.filter(function(i){return (hasCat&&i.category==="Sodas")||sodaIng[i.id]});
+      var tb2=$("sodaIngredients");tb2.innerHTML="";
+      if(!list.length){var tr1=document.createElement("tr"),td1=document.createElement("td");td1.colSpan=6;td1.className="empty";td1.textContent="Sin insumos de sodas todavía.";tr1.appendChild(td1);tb2.appendChild(tr1)}
+      list.forEach(function(i){
+        var pq=Number(i.purchase_quantity)||0,pp=Number(i.purchase_price)||0,per=pq?pp/pq:0,stk=Number(i.stock_quantity)||0,low=Number(i.low_stock_threshold)||0;
+        var unit=i.unit==="unidad"?"und":i.unit;
+        var state=pp<=1?"⚠️ Falta el precio":stk<=0?"🔴 Agotado":(low>0&&stk<=low)?"🟠 Stock bajo":"✅ Bien";
+        var tr=document.createElement("tr");
+        cell(tr,i.name);cell(tr,nf(stk)+" "+unit);cell(tr,low?nf(low)+" "+unit:"—");cell(tr,pp<=1?"—":money2(per)+" / "+unit);cell(tr,state);
+        var td=document.createElement("td");
+        td.appendChild(btn("📦 Entrada",function(){var s=$("purchaseIngredient");if(s)s.value=String(i.id);goto("insumos");setTimeout(function(){var q=$("purchaseQuantity");if(q)q.focus()},400)}));
+        td.appendChild(btn("Editar precio",function(){goto("insumos");setTimeout(function(){if(!clickRowButton("ingredientsTable",i.name,"Editar"))setMessage(msg,"No encontré el insumo en la lista.","error")},350)}));
+        tr.appendChild(td);tb2.appendChild(tr);
+      });
+      var noPrice=list.filter(function(i){return Number(i.purchase_price)<=1}).length,noRecipe=prods.filter(function(p){return !recipes.some(function(r){return r.product_id===p.id})}).length;
+      if(!hasCat)setMessage(msg,"Falta correr GUANABOOM_mejoras_v10_sodas.sql: por ahora los insumos de sodas se detectan solo por las recetas.","error");
+      else if(noRecipe||noPrice)setMessage(msg,"Para que la utilidad sea real: "+(noPrice?"pon el precio de compra de "+noPrice+" insumo(s) ":"")+(noPrice&&noRecipe?"y ":"")+(noRecipe?"arma la receta de "+noRecipe+" soda(s)":"")+".","error");
+      else setMessage(msg,"","");
+    }catch(e){
+      setMessage(msg,"No se pudo cargar sodas: "+(e.message||e),"error");
+    }finally{running=false;if(again){again=false;loadSodas()}}
+  }
+  window.loadSodas=loadSodas;
+  $("sodaRefresh").addEventListener("click",loadSodas);
+  $("sodaSell").addEventListener("click",function(){var first=document.querySelector("#sodaProducts button");if(first)first.click();else goto("ventas")});
+  $("sodaNewProduct").addEventListener("click",function(){goto("productos");setTimeout(function(){var c=$("cancelProductEdit");if(c)c.click();$("newProductCategory").value="Sodas";var n=$("newProductName");if(n)n.focus()},350)});
+  $("sodaNewIngredient").addEventListener("click",function(){goto("insumos");setTimeout(function(){if(typeof resetIngredientForm==="function")resetIngredientForm();$("ingredientCategory").value="Sodas";$("ingredientName").focus()},350)});
+  // refrescar cuando cambian ventas, productos o insumos
+  var tmr=0;function soon(){clearTimeout(tmr);tmr=setTimeout(loadSodas,400)}
+  ["loadIngredients","loadSalesHistory","loadProductManagement","loadDashboard"].forEach(function(n){
+    var orig=window[n];if(typeof orig!=="function")return;
+    window[n]=async function(){var r=await orig.apply(this,arguments);soon();return r};
+  });
 })();
 </script>
 <script id="gb-mobile-js">

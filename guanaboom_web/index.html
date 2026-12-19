@@ -364,8 +364,10 @@ footer{background:#0b2b1c;color:#eaf1e7;padding:42px 0 22px}.footer-main{display
     //  CATÁLOGO
     // ================================================================
     async function loadCatalog(){
-      const {data,error}=await supabaseClient.from('products').select('id,name,price,active').eq('active',true).order('id');
+      const {data,error}=await supabaseClient.from('products').select('id,name,price,active,category').eq('active',true).order('id');
       if(error) throw error;
+      // Las sodas se venden solo en el punto físico: no se muestran en la página web.
+      if(Array.isArray(data)){for(let i=data.length-1;i>=0;i--){if(String(data[i].category||'').trim().toLowerCase()==='sodas')data.splice(i,1);}}
       const templates=new Map(productTemplates.map(p=>[p.name.trim().toUpperCase(),p]));
       products=(data||[]).map(row=>{
         const template=templates.get(String(row.name||'').trim().toUpperCase())||{};
