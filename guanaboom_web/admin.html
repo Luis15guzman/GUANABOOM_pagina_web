@@ -205,6 +205,8 @@ body.modo-ventas #modeButton{background:#24522b;color:#fff}
         </div>
         <div class="sale-form" style="margin-top:8px">
           <div class="field"><label for="saleChannel">Canal de la venta</label><select id="saleChannel"><option value="local">📍 Punto físico</option><option value="domicilio">🛵 Domicilio (WhatsApp o llamada)</option></select></div>
+          <div class="field"><label for="saleDate">Fecha de la venta</label><input type="date" id="saleDate" required></div>
+          <div id="saleDateBanner" class="gb-hide" style="grid-column:1/-1;background:#fff4d6;border:1px solid #e8c766;border-radius:12px;padding:10px 14px;font-weight:700;color:#7a5200;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span id="saleDateBannerText"></span><button type="button" class="secondary" id="saleDateToday">Volver a hoy</button></div>
           <div class="field" id="cashGivenField"><label for="cashGiven">Recibido en efectivo (opcional)</label><input type="number" id="cashGiven" min="0" step="500" placeholder="Ej. 50000"></div>
         </div>
         <div id="deliveryBox" class="sale-form hidden" style="margin-top:8px">
@@ -1213,15 +1215,26 @@ document.getElementById("saleForm").addEventListener("submit", async event => {
     const given = Number(document.getElementById("cashGiven").value) || 0;
     let total = 0, warn = "";
     const stamp = Date.now();
+    const chosenDate = saleDateValue();
+    if (!chosenDate) throw new Error("Elige la fecha de la venta.");
+    if (chosenDate > todayISO()) throw new Error("No se pueden registrar ventas con fecha futura.");
+    if (chosenDate !== todayISO()) {
+      const cl = await supabaseClient.from("cash_closings").select("closing_date").eq("closing_date", chosenDate).maybeSingle();
+      const pretty = chosenDate.split("-").reverse().join("/");
+      const warnClosed = cl && cl.data ? "\n\nOJO: el " + pretty + " ya tiene un cierre de caja guardado; no se recalcula solo (vuelve a guardarlo en Caja)." : "";
+      if (!confirm("Vas a registrar esta venta con fecha " + pretty + " (no es hoy)." + warnClosed + "\n\n¿Continuar?")) return;
+    }
     const v2 = await supabaseClient.rpc("admin_register_sale_v2", {
       p_items: lines.map(l => ({ product_id: l.id, quantity: l.qty })),
       p_method: method, p_sale_number: "GB-" + stamp, p_channel: channel, p_notes: notes || null,
-      p_delivery_fee: channel === "domicilio" ? (Number(document.getElementById("saleFee").value) || 0) : 0
+      p_delivery_fee: channel === "domicilio" ? (Number(document.getElementById("saleFee").value) || 0) : 0,
+      ...(chosenDate !== todayISO() ? { p_sale_date: chosenDate } : {})
     });
     if (!v2.error) {
       const r = Array.isArray(v2.data) ? v2.data[0] : v2.data;
       total = Number(r?.total || 0);
     } else if (/admin_register_sale_v2|could not find the function|schema cache/i.test(v2.error.message || "")) {
+      if (chosenDate !== todayISO()) throw new Error("Falta correr GUANABOOM_mejoras_v11_ventas_con_fecha.sql en Supabase para registrar ventas de otra fecha.");
       if (channel === "domicilio" && (Number(document.getElementById("saleFee").value) || 0) > 0) throw new Error("Falta correr GUANABOOM_mejoras_v8.sql en Supabase para cobrar el domicilio.");
       // Respaldo: todavía no se corrió GUANABOOM_mejoras_v7_punto_fisico.sql en Supabase.
       if (channel === "domicilio") throw new Error("Falta correr GUANABOOM_mejoras_v7_punto_fisico.sql en Supabase para registrar domicilios.");
@@ -1243,6 +1256,7 @@ document.getElementById("saleForm").addEventListener("submit", async event => {
     setMessage(message, "¡Venta registrada correctamente! " + money(total) + "." + changeText + " Inventario actualizado." + warn, "success");
     document.getElementById("saleForm").reset();
     document.getElementById("saleChannel").value = channel;
+    document.getElementById("saleDate").value = chosenDate; updateDateBanner();
     document.getElementById("quantity").value = 1;
     updateSaleExtras();
     await loadDashboard();
@@ -2904,6 +2918,30 @@ pollForNewWebOrders = async function () {
 };
 </script>
 
+<script id="gb-v11-js">
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function pad(n){return String(n).padStart(2,"0")}
+  window.todayISO=function(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+  window.saleDateValue=function(){return $("saleDate").value};
+  window.updateDateBanner=function(){
+    var v=$("saleDate").value,t=todayISO(),b=$("saleDateBanner");
+    var past=v&&v!==t;
+    b.classList.toggle("gb-hide",!past);
+    if(past)$("saleDateBannerText").textContent="📅 Estás registrando ventas del "+v.split("-").reverse().join("/")+" (no es hoy). Revisa la fecha antes de guardar.";
+  };
+  function setToday(){
+    var d=$("saleDate");d.max=todayISO();
+    var m=new Date();m.setDate(m.getDate()-90);d.min=m.getFullYear()+"-"+pad(m.getMonth()+1)+"-"+pad(m.getDate());
+    d.value=todayISO();updateDateBanner();
+  }
+  $("saleDate").addEventListener("change",updateDateBanner);
+  $("saleDate").addEventListener("input",updateDateBanner);
+  $("saleDateToday").addEventListener("click",setToday);
+  $("saleForm").addEventListener("reset",function(){setTimeout(function(){if(!$("saleDate").value)$("saleDate").value=todayISO();updateDateBanner()},0)});
+  setToday();
+})();
+</script>
 <script id="gb-v8-js">
 (function(){
   var $=function(id){return document.getElementById(id)};
